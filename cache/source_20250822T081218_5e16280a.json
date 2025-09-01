@@ -1,0 +1,825 @@
+{
+  "id": "source_20250822T081218_5e16280a",
+  "kind": "source",
+  "created_at": "2025-08-22T08:12:18.617753Z",
+  "payload": {
+    "file_path": "uploads/normalized/20250822_134216_Laukika_Consultancy_-_Projection__normalized.xlsx",
+    "sheets": {
+      "Notes": {
+        "headers": [
+          "Order of Details to be presented :"
+        ],
+        "dtypes": {
+          "Order of Details to be presented :": "object"
+        },
+        "row_count": 13,
+        "sample_rows": [
+          {
+            "Order of Details to be presented :": "Details of promoters"
+          },
+          {
+            "Order of Details to be presented :": "Details of Project"
+          },
+          {
+            "Order of Details to be presented :": "Locational advantage - Why is this location better"
+          },
+          {
+            "Order of Details to be presented :": "Infrastructure facilities - Land - why is it good; building - proposed to construct, RCC roof, drying, tank, etc"
+          },
+          {
+            "Order of Details to be presented :": "Plant & Machinery - Following machines"
+          },
+          {
+            "Order of Details to be presented :": "Cost of Project"
+          },
+          {
+            "Order of Details to be presented :": "Means of Finance"
+          },
+          {
+            "Order of Details to be presented :": "Financials"
+          },
+          {
+            "Order of Details to be presented :": "Installed Capacity - Production in Tonnes"
+          },
+          {
+            "Order of Details to be presented :": "Raw Materials"
+          }
+        ]
+      },
+      "Project Overview": {
+        "headers": [
+          "LLPIN / Registration Number / CIN",
+          "8090",
+          "Unnamed: 4"
+        ],
+        "dtypes": {
+          "LLPIN / Registration Number / CIN": "object",
+          "8090": "float64",
+          "Unnamed: 4": "object"
+        },
+        "row_count": 65,
+        "sample_rows": [
+          {
+            "LLPIN / Registration Number / CIN": "Address",
+            "8090": NaN,
+            "Unnamed: 4": null
+          },
+          {
+            "LLPIN / Registration Number / CIN": "Date of Commencement of Operations",
+            "8090": NaN,
+            "Unnamed: 4": null
+          },
+          {
+            "LLPIN / Registration Number / CIN": "Sources of Funds Details",
+            "8090": NaN,
+            "Unnamed: 4": null
+          },
+          {
+            "LLPIN / Registration Number / CIN": "Bank Overdraft Interest Rate per annum",
+            "8090": 0.12,
+            "Unnamed: 4": null
+          },
+          {
+            "LLPIN / Registration Number / CIN": "Bank Term Loan Interest Rate per annum",
+            "8090": NaN,
+            "Unnamed: 4": null
+          },
+          {
+            "LLPIN / Registration Number / CIN": "Unsecured Loan Interest Rate per annum",
+            "8090": NaN,
+            "Unnamed: 4": null
+          },
+          {
+            "LLPIN / Registration Number / CIN": "Bank Term Loan Tenure (in Months)",
+            "8090": NaN,
+            "Unnamed: 4": null
+          },
+          {
+            "LLPIN / Registration Number / CIN": "Bank Term Loan Start Date",
+            "8090": NaN,
+            "Unnamed: 4": null
+          },
+          {
+            "LLPIN / Registration Number / CIN": "Promoters' Capital Introduced",
+            "8090": NaN,
+            "Unnamed: 4": null
+          },
+          {
+            "LLPIN / Registration Number / CIN": "Bank Overdraft Amount",
+            "8090": NaN,
+            "Unnamed: 4": null
+          }
+        ]
+      },
+      "Audited or Opening Balances": {
+        "headers": [
+          "Particulars",
+          "Audited / Opening Balance"
+        ],
+        "dtypes": {
+          "Particulars": "object",
+          "Audited / Opening Balance": "float64"
+        },
+        "row_count": 28,
+        "sample_rows": [
+          {
+            "Particulars": "Sources of Funds",
+            "Audited / Opening Balance": NaN
+          },
+          {
+            "Particulars": "Shareholders' Funds",
+            "Audited / Opening Balance": NaN
+          },
+          {
+            "Particulars": "Share Capital",
+            "Audited / Opening Balance": 590000.0
+          },
+          {
+            "Particulars": "Reserves & Surplus",
+            "Audited / Opening Balance": 324190.0
+          },
+          {
+            "Particulars": "Loan Funds",
+            "Audited / Opening Balance": NaN
+          },
+          {
+            "Particulars": "Long Term Bank Loans",
+            "Audited / Opening Balance": 0.0
+          },
+          {
+            "Particulars": "Short Term Bank Loans / Bank Overdrafts",
+            "Audited / Opening Balance": 278730.0
+          },
+          {
+            "Particulars": "Unsecured Loans",
+            "Audited / Opening Balance": 0.0
+          },
+          {
+            "Particulars": "Total",
+            "Audited / Opening Balance": 1192920.0
+          },
+          {
+            "Particulars": "Application Of Funds",
+            "Audited / Opening Balance": NaN
+          }
+        ]
+      },
+      "BS": {
+        "headers": [
+          "Unnamed: 0",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027",
+          "2027-2028",
+          "2028-2029",
+          "2029-2030",
+          "Unnamed: 9",
+          "Unnamed: 10",
+          "Unnamed: 11",
+          "Unnamed: 12",
+          "Unnamed: 13",
+          "Unnamed: 14",
+          "Unnamed: 15"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "object",
+          "2023-2024": "float64",
+          "2024-2025": "float64",
+          "2025-2026": "float64",
+          "2026-2027": "float64",
+          "2027-2028": "float64",
+          "2028-2029": "float64",
+          "2029-2030": "float64",
+          "Unnamed: 9": "float64",
+          "Unnamed: 10": "float64",
+          "Unnamed: 11": "float64",
+          "Unnamed: 12": "float64",
+          "Unnamed: 13": "float64",
+          "Unnamed: 14": "float64",
+          "Unnamed: 15": "float64"
+        },
+        "row_count": 27,
+        "sample_rows": [
+          {
+            "Unnamed: 0": "Sources of Funds",
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": NaN,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN,
+            "Unnamed: 15": NaN
+          },
+          {
+            "Unnamed: 0": "Shareholders' Funds",
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": NaN,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN,
+            "Unnamed: 15": NaN
+          },
+          {
+            "Unnamed: 0": "Share Capital",
+            "2023-2024": 590000.0,
+            "2024-2025": 590000.0,
+            "2025-2026": 590000.0,
+            "2026-2027": 590000.0,
+            "2027-2028": 590000.0,
+            "2028-2029": 590000.0,
+            "2029-2030": 590000.0,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": NaN,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN,
+            "Unnamed: 15": NaN
+          },
+          {
+            "Unnamed: 0": "Reserves & Surplus",
+            "2023-2024": -765430.0,
+            "2024-2025": 2018955.0,
+            "2025-2026": 3570101.5,
+            "2026-2027": 8417794.150000006,
+            "2027-2028": 22810755.46250001,
+            "2028-2029": 51200120.35312501,
+            "2029-2030": 99314367.59140626,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": NaN,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN,
+            "Unnamed: 15": NaN
+          },
+          {
+            "Unnamed: 0": "Loan Funds",
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": NaN,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN,
+            "Unnamed: 15": NaN
+          },
+          {
+            "Unnamed: 0": "Long Term Bank Loans",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": NaN,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN,
+            "Unnamed: 15": NaN
+          },
+          {
+            "Unnamed: 0": "Short Term Bank Loans / Bank Overdrafts",
+            "2023-2024": 1222860.0,
+            "2024-2025": 1122860.0,
+            "2025-2026": 972860.0,
+            "2026-2027": 772860.0,
+            "2027-2028": 522860.0,
+            "2028-2029": 222860.0,
+            "2029-2030": 1000.0,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": NaN,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN,
+            "Unnamed: 15": NaN
+          },
+          {
+            "Unnamed: 0": "Unsecured Loans",
+            "2023-2024": 595750.0,
+            "2024-2025": 457962.0,
+            "2025-2026": 357654.0,
+            "2026-2027": 498542.0,
+            "2027-2028": 175654.0,
+            "2028-2029": 57650.0,
+            "2029-2030": 0.0,
+            "Unnamed: 9": 1580822.0,
+            "Unnamed: 10": 1330514.0,
+            "Unnamed: 11": 1271402.0,
+            "Unnamed: 12": 698514.0,
+            "Unnamed: 13": 280510.0,
+            "Unnamed: 14": 1000.0,
+            "Unnamed: 15": NaN
+          },
+          {
+            "Unnamed: 0": "Total",
+            "2023-2024": 1643180.0,
+            "2024-2025": 4189777.0,
+            "2025-2026": 5490615.5,
+            "2026-2027": 10279196.15000001,
+            "2027-2028": 24099269.46250001,
+            "2028-2029": 52070630.35312501,
+            "2029-2030": 99905367.59140626,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": NaN,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN,
+            "Unnamed: 15": NaN
+          },
+          {
+            "Unnamed: 0": "Application Of Funds",
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": NaN,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN,
+            "Unnamed: 15": NaN
+          }
+        ]
+      },
+      "Production Capacity Statement": {
+        "headers": [
+          "Unnamed: 0",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027",
+          "2027-2028",
+          "2028-2029",
+          "2029-2030",
+          "Unnamed: 8",
+          "nan.1",
+          "nan.2"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "object",
+          "2023-2024": "float64",
+          "2024-2025": "float64",
+          "2025-2026": "float64",
+          "2026-2027": "float64",
+          "2027-2028": "float64",
+          "2028-2029": "float64",
+          "2029-2030": "float64",
+          "Unnamed: 8": "float64",
+          "nan.1": "float64",
+          "nan.2": "float64"
+        },
+        "row_count": 33,
+        "sample_rows": [
+          {
+            "Unnamed: 0": "Installed Capacity per Shift",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0,
+            "Unnamed: 8": 0.0,
+            "nan.1": 0.0,
+            "nan.2": 0.0
+          },
+          {
+            "Unnamed: 0": "(Details)",
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN,
+            "Unnamed: 8": NaN,
+            "nan.1": NaN,
+            "nan.2": NaN
+          },
+          {
+            "Unnamed: 0": "Maximum Number of Shifts per Day",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0,
+            "Unnamed: 8": 0.0,
+            "nan.1": 0.0,
+            "nan.2": 0.0
+          },
+          {
+            "Unnamed: 0": "Maximum Capacity Per Day",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0,
+            "Unnamed: 8": 0.0,
+            "nan.1": 0.0,
+            "nan.2": 0.0
+          },
+          {
+            "Unnamed: 0": "Maximum Capacity Per Month",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0,
+            "Unnamed: 8": 0.0,
+            "nan.1": 0.0,
+            "nan.2": 0.0
+          },
+          {
+            "Unnamed: 0": "Maximum Capacity Per Year",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0,
+            "Unnamed: 8": 0.0,
+            "nan.1": 0.0,
+            "nan.2": 0.0
+          },
+          {
+            "Unnamed: 0": "Used Capacity Details",
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN,
+            "Unnamed: 8": NaN,
+            "nan.1": NaN,
+            "nan.2": NaN
+          },
+          {
+            "Unnamed: 0": "Number of Shifts per Day",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0,
+            "Unnamed: 8": 0.0,
+            "nan.1": 0.0,
+            "nan.2": 0.0
+          },
+          {
+            "Unnamed: 0": "Number of Working Days per Month",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0,
+            "Unnamed: 8": 0.0,
+            "nan.1": 0.0,
+            "nan.2": 0.0
+          },
+          {
+            "Unnamed: 0": "Utilization Percentage Per Shift",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0,
+            "Unnamed: 8": 0.0,
+            "nan.1": 0.0,
+            "nan.2": 0.0
+          }
+        ]
+      },
+      "P&L": {
+        "headers": [
+          "Unnamed: 0",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027",
+          "2027-2028",
+          "2028-2029",
+          "2029-2030"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "object",
+          "2023-2024": "float64",
+          "2024-2025": "float64",
+          "2025-2026": "float64",
+          "2026-2027": "float64",
+          "2027-2028": "float64",
+          "2028-2029": "float64",
+          "2029-2030": "float64"
+        },
+        "row_count": 27,
+        "sample_rows": [
+          {
+            "Unnamed: 0": "Incomes",
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Unnamed: 0": "Domestic Sale of Services",
+            "2023-2024": 20439210.0,
+            "2024-2025": 36000000.0,
+            "2025-2026": 45000000.0,
+            "2026-2027": 58500000.0,
+            "2027-2028": 76050000.0,
+            "2028-2029": 98870000.0,
+            "2029-2030": 128530000.0
+          },
+          {
+            "Unnamed: 0": "International Sale of Services",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 28000000.0,
+            "2026-2027": 42000000.0,
+            "2027-2028": 54600000.0,
+            "2028-2029": 70980000.0,
+            "2029-2030": 92270000.0
+          },
+          {
+            "Unnamed: 0": "Revenue From Operations",
+            "2023-2024": 20439210.0,
+            "2024-2025": 36000000.0,
+            "2025-2026": 73000000.0,
+            "2026-2027": 100500000.0,
+            "2027-2028": 130650000.0,
+            "2028-2029": 169850000.0,
+            "2029-2030": 220800000.0
+          },
+          {
+            "Unnamed: 0": "Interest Incomes",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0
+          },
+          {
+            "Unnamed: 0": "Miscellaneous Incomes",
+            "2023-2024": 7580.0,
+            "2024-2025": 15000.0,
+            "2025-2026": 22500.0,
+            "2026-2027": 33750.0,
+            "2027-2028": 50625.0,
+            "2028-2029": 75937.5,
+            "2029-2030": 113906.25
+          },
+          {
+            "Unnamed: 0": "Other Incomes",
+            "2023-2024": 7580.0,
+            "2024-2025": 15000.0,
+            "2025-2026": 22500.0,
+            "2026-2027": 33750.0,
+            "2027-2028": 50625.0,
+            "2028-2029": 75937.5,
+            "2029-2030": 113906.25
+          },
+          {
+            "Unnamed: 0": "Total Incomes",
+            "2023-2024": 20446790.0,
+            "2024-2025": 36015000.0,
+            "2025-2026": 73022500.0,
+            "2026-2027": 100533750.0,
+            "2027-2028": 130700625.0,
+            "2028-2029": 169925937.5,
+            "2029-2030": 220913906.25
+          },
+          {
+            "Unnamed: 0": "Expenditures",
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Unnamed: 0": "Opening Inventories",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0
+          }
+        ]
+      },
+      "Capital, Reserves & Loans": {
+        "headers": [
+          "Unnamed: 0",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027",
+          "2027-2028",
+          "2028-2029",
+          "2029-2030",
+          "Unnamed: 9"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "object",
+          "2023-2024": "float64",
+          "2024-2025": "float64",
+          "2025-2026": "float64",
+          "2026-2027": "float64",
+          "2027-2028": "float64",
+          "2028-2029": "float64",
+          "2029-2030": "float64",
+          "Unnamed: 9": "float64"
+        },
+        "row_count": 26,
+        "sample_rows": [
+          {
+            "Unnamed: 0": "Opening Balance",
+            "2023-2024": 324190.0,
+            "2024-2025": -765430.0,
+            "2025-2026": 2018955.0,
+            "2026-2027": 3570101.5,
+            "2027-2028": 8417794.150000006,
+            "2028-2029": 22810755.46250001,
+            "2029-2030": 51200120.35312501,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 0": "Add : Profits / (Losses) Transferred During The Year",
+            "2023-2024": -1089620.0,
+            "2024-2025": 2784385.0,
+            "2025-2026": 1551146.5,
+            "2026-2027": 4847692.650000006,
+            "2027-2028": 14392961.3125,
+            "2028-2029": 28389364.890625,
+            "2029-2030": 48114247.23828125,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 0": "Less : Drawings During The Year",
+            "2023-2024": 0.0,
+            "2024-2025": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 0": "Closing Balance",
+            "2023-2024": -765430.0,
+            "2024-2025": 2018955.0,
+            "2025-2026": 3570101.5,
+            "2026-2027": 8417794.150000006,
+            "2027-2028": 22810755.46250001,
+            "2028-2029": 51200120.35312501,
+            "2029-2030": 99314367.59140626,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 0": "INTEREST & REPAYMENT SUMMARY",
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 0": "PARTICULARS",
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 0": "Short Term Borrowings",
+            "2023-2024": NaN,
+            "2024-2025": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 0": "Closing Balance",
+            "2023-2024": 1222860.0,
+            "2024-2025": 1122860.0,
+            "2025-2026": 972860.0,
+            "2026-2027": 772860.0,
+            "2027-2028": 522860.0,
+            "2028-2029": 222860.0,
+            "2029-2030": 1000.0,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 0": "Interest Paid During The Year",
+            "2023-2024": 150430.0,
+            "2024-2025": 134743.0,
+            "2025-2026": 116743.0,
+            "2026-2027": 92743.0,
+            "2027-2028": 62743.0,
+            "2028-2029": 26743.0,
+            "2029-2030": 120.0,
+            "Unnamed: 9": NaN
+          }
+        ]
+      },
+      "New TL EMI Sheet": {
+        "headers": [
+          "Particulars",
+          "Date of Payment",
+          "Principal Portion",
+          "Interest Portion",
+          "Total EMI Paid"
+        ],
+        "dtypes": {
+          "Particulars": "object",
+          "Date of Payment": "object",
+          "Principal Portion": "int64",
+          "Interest Portion": "int64",
+          "Total EMI Paid": "int64"
+        },
+        "row_count": 121,
+        "sample_rows": [
+          {
+            "Particulars": "Instalment Number 1",
+            "Date of Payment": "00:00:00",
+            "Principal Portion": 0,
+            "Interest Portion": 0,
+            "Total EMI Paid": 0
+          },
+          {
+            "Particulars": "Instalment Number 2",
+            "Date of Payment": 

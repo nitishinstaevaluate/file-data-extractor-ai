@@ -1,0 +1,89 @@
+{
+  "id": "source_20250822T071829_1a0bfd64",
+  "kind": "source",
+  "created_at": "2025-08-22T07:18:29.376865Z",
+  "payload": {
+    "file_path": "uploads/normalized/20250822_124829_Bijoy_Valuation_Working_1__normalized.xlsx",
+    "sheets": {
+      "Valuation Summary": {
+        "headers": [
+          "Bijoy Hans Limited",
+          "Unnamed: 1",
+          "Unnamed: 2",
+          "Unnamed: 3",
+          "Unnamed: 4",
+          "Unnamed: 5"
+        ],
+        "dtypes": {
+          "Bijoy Hans Limited": "object",
+          "Unnamed: 1": "object",
+          "Unnamed: 2": "object",
+          "Unnamed: 3": "float64",
+          "Unnamed: 4": "float64",
+          "Unnamed: 5": "float64"
+        },
+        "row_count": 6,
+        "sample_rows": [
+          {
+            "Bijoy Hans Limited": "Valuation Summary",
+            "Unnamed: 1": null,
+            "Unnamed: 2": null,
+            "Unnamed: 3": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": NaN
+          },
+          {
+            "Bijoy Hans Limited": null,
+            "Unnamed: 1": "Approach",
+            "Unnamed: 2": "Method",
+            "Unnamed: 3": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": NaN
+          },
+          {
+            "Bijoy Hans Limited": null,
+            "Unnamed: 1": "Cost Approach",
+            "Unnamed: 2": "Net Asset Value Method",
+            "Unnamed: 3": 11.38495349199222,
+            "Unnamed: 4": 0.25,
+            "Unnamed: 5": 2.846238372998056
+          },
+          {
+            "Bijoy Hans Limited": null,
+            "Unnamed: 1": "Income Approach",
+            "Unnamed: 2": "Discounted Cash Flow Method",
+            "Unnamed: 3": 15.15665528085015,
+            "Unnamed: 4": 0.5,
+            "Unnamed: 5": 7.578327640425073
+          },
+          {
+            "Bijoy Hans Limited": null,
+            "Unnamed: 1": "Market Approach",
+            "Unnamed: 2": "Comparable Companies Method",
+            "Unnamed: 3": 9.320181680728236,
+            "Unnamed: 4": 0.25,
+            "Unnamed: 5": 2.330045420182059
+          },
+          {
+            "Bijoy Hans Limited": null,
+            "Unnamed: 1": null,
+            "Unnamed: 2": null,
+            "Unnamed: 3": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": 12.75461143360519
+          }
+        ]
+      },
+      "NAV": {
+        "headers": [
+          "Particulars",
+          "2024-06-30 00:00:00"
+        ],
+        "dtypes": {
+          "Particulars": "object",
+          "2024-06-30 00:00:00": "float64"
+        },
+        "row_count": 23,
+        "sample_rows": [
+          {
+            "Particulars": null

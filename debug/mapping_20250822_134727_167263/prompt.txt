@@ -1,0 +1,563 @@
+
+You are a financial Excel mapping expert.
+
+TASK:
+- Read SOURCE metadata/samples and map values into TEMPLATE rows and year columns.
+- For each TEMPLATE sheet:
+  - Use its exact label header (label_header).
+  - Only produce rows whose label equals one from required_rows.
+  - Use year_headers exactly, with numeric values only.
+
+Row Glossary Hints (by sheet kind) to resolve synonyms:
+{
+  "BS": {
+    "Equity share capital": [
+      "share capital",
+      "equity capital",
+      "paid up share capital",
+      "issued capital",
+      "shareholder's funds",
+      "equity share capital"
+    ],
+    "Other equity": [
+      "reserves and surplus",
+      "retained earnings",
+      "reserves",
+      "surplus",
+      "other equity",
+      "reserves & surplus"
+    ],
+    "Non-current borrowings": [
+      "long term borrowings",
+      "long-term borrowings",
+      "term loans (non current)",
+      "noncurrent borrowings"
+    ],
+    "Current borrowings": [
+      "short-term borrowings",
+      "short term borrowings",
+      "working capital loans",
+      "cash credit"
+    ],
+    "Trade payables": [
+      "trade creditors",
+      "accounts payable",
+      "creditors"
+    ],
+    "Trade receivables": [
+      "debtors",
+      "accounts receivable",
+      "sundry debtors"
+    ],
+    "Inventories": [
+      "stock",
+      "inventory",
+      "closing stock",
+      "finished goods",
+      "wip",
+      "work in progress",
+      "closing stock of finished goods",
+      "closing stock of raw material",
+      "closing stock of packaging material"
+    ],
+    "Cash and cash equivalents": [
+      "cash and bank balances",
+      "cash at bank",
+      "cash in hand",
+      "bank balances",
+      "cash & bank balances",
+      "cash & bank"
+    ],
+    "Property, plant and equipment": [
+      "ppe",
+      "fixed assets",
+      "tangible assets",
+      "plant and machinery",
+      "property plant equipment",
+      "property, plant and equipments",
+      "property, plant and equiments and intangible assets",
+      "property plant & equipment"
+    ],
+    "Intangible assets": [
+      "intangibles",
+      "software",
+      "goodwill",
+      "intangible assets"
+    ],
+    "Capital work-in-progress": [
+      "cwip",
+      "capital work in progress"
+    ],
+    "Other current assets": [
+      "other current assets",
+      "advances",
+      "prepaid expenses",
+      "balance with revenue authorities",
+      "tax deducted at source",
+      "interest receivable",
+      "prepaid insurance",
+      "advance to suppliers"
+    ],
+    "Other current liabilities": [
+      "other current liabilities",
+      "statutory dues",
+      "duties and tax payable",
+      "creditor for expenses",
+      "advance from customers",
+      "bank overdraft",
+      "others"
+    ],
+    "Deferred tax assets (net)": [
+      "deferred tax asset",
+      "dta"
+    ],
+    "Deferred tax liabilities (net)": [
+      "deferred tax liability",
+      "dtl"
+    ],
+    "Short-term provisions": [
+      "short term provisions",
+      "provisions",
+      "provision for expenses",
+      "provision for damaged goods",
+      "provision for gratuity"
+    ],
+    "Long-term provisions": [
+      "long term provisions",
+      "provision for gratuity (non current)",
+      "non current provisions"
+    ],
+    "Other financial liabilities": [
+      "other financial liabilities (current)",
+      "creditor for expenses (current)",
+      "other payables"
+    ],
+    "Total Assets": [
+      "total of assets",
+      "total asset"
+    ],
+    "Total Equity and Liabilities": [
+      "total equity & liabilities",
+      "total liabilities and equity",
+      "total of liabilities and equity"
+    ]
+  },
+  "P&L": {
+    "Revenue from Operations": [
+      "sales",
+      "turnover",
+      "operating revenue",
+      "revenue",
+      "sale of products",
+      "revenue from operations (gross)",
+      "revenue from operations/sales"
+    ],
+    "Other Operating Income": [
+      "operating other income",
+      "other operating income"
+    ],
+    "Other Income": [
+      "non operating income",
+      "other non operating income",
+      "misc income",
+      "other non-operating income",
+      "miscellaneous income",
+      "investment income",
+      "interest income",
+      "profit on sale of property, plant & equipment",
+      "profit on sale of intangible asset",
+      "franchise fees",
+      "profit on sale of equipment",
+      "export sales"
+    ],
+    "Cost of materials consumed": [
+      "raw materials consumed",
+      "consumption of raw materials",
+      "cost of good sold",
+      "cost of goods sold",
+      "cogs"
+    ],
+    "Purchase of Stock-in-Trade": [
+      "purchase of traded goods",
+      "purchase of stock in trade"
+    ],
+    "Changes in inventories of finished goods, work-in-progress and stock-in-trade": [
+      "changes in inventories",
+      "inventory change",
+      "stock adjustments",
+      "change in stock",
+      "changes in inventory"
+    ],
+    "Employee benefits expense": [
+      "salaries and wages",
+      "staff cost",
+      "employee cost",
+      "personnel expenses",
+      "employee benefit expense"
+    ],
+    "Finance costs": [
+      "interest cost",
+      "interest expense",
+      "finance cost",
+      "finance costs"
+    ],
+    "Depreciation and amortisation expense": [
+      "depreciation",
+      "amortization",
+      "depreciation & amortization",
+      "depreciation and amortisation expenses"
+    ],
+    "Other expenses": [
+      "administrative expenses",
+      "selling expenses",
+      "overheads",
+      "misc expenses"
+    ],
+    "Total Income": [
+      "total revenue",
+      "revenue (total)",
+      "total income"
+    ],
+    "Total Expense": [
+      "total expenses",
+      "total expense"
+    ],
+    "Profit before tax": [
+      "pbt",
+      "profit before taxation",
+      "profit before tax and exceptional items",
+      "profit before tax, prior period items and exceptional items"
+    ],
+    "Profit for the year": [
+      "pat",
+      "profit after tax",
+      "net profit"
+    ],
+    "Earnings per equity share": [
+      "eps",
+      "earnings per share"
+    ]
+  },
+  "Cash Flow": {
+    "Profit before Interest tax and exceptional items": [
+      "profit before interest and tax",
+      "ebit before exceptional items",
+      "operating profit before working capital",
+      "profit before interest tax and exceptional items"
+    ],
+    "Depreciation & Amortization": [
+      "depreciation and amortisation",
+      "depreciation",
+      "amortization"
+    ],
+    "Finance cost": [
+      "interest paid",
+      "finance costs",
+      "interest expense"
+    ],
+    "(Increase) / Decrease in inventories": [
+      "change in inventories",
+      "inventory movement"
+    ],
+    "(Increase) / Decrease in trade receivables": [
+      "change in debtors",
+      "change in accounts receivable"
+    ],
+    "Increase / (Decrease) in trade payables": [
+      "change in creditors",
+      "change in accounts payable"
+    ],
+    "(Increase) / Decrease in Other Current Assets": [
+      "change in other current assets",
+      "change in advances"
+    ],
+    "(Increase) / Decrease in Loans & Advances": [
+      "change in loans and advances"
+    ],
+    "(Increase) / Decrease in Tax Assets": [
+      "change in tax assets"
+    ],
+    "Increase / (Decrease) in  other payables": [
+      "change in other payables"
+    ],
+    "Increase / (Decrease) in provisions and other current Liabilities": [
+      "change in provisions and other current liabilities"
+    ],
+    "Increase / (Decrease) in Non-Current Liabilities": [
+      "change in non-current liabilities"
+    ],
+    "Increase / (Decrease) in Tax Liabilities": [
+      "change in tax liabilities"
+    ],
+    "Income taxes paid": [
+      "tax paid",
+      "income tax paid"
+    ],
+    "Purchase/Sale of property, plant & equipment": [
+      "capex",
+      "purchase of ppe",
+      "sale of fixed assets"
+    ],
+    "Proceeds/Repayment from long-term borrowings": [
+      "long term loans (net)",
+      "term loans (net)"
+    ],
+    "Proceeds/Repayment Short-term borrowings": [
+      "short term loans (net)",
+      "working capital loans (net)"
+    ],
+    "Net cash from operating activities": [
+      "net cash from operations",
+      "cfo"
+    ],
+    "Net cash used in investing activities": [
+      "cfi",
+      "net cash from investing"
+    ],
+    "Net cash used in financing activities": [
+      "cff",
+      "net cash from financing"
+    ],
+    "Cash and cash equivalents at end of period (IV+V)": [
+      "closing cash and cash equivalents",
+      "cash at end"
+    ]
+  },
+  "Generic": {}
+}
+
+Sheet kinds for this TEMPLATE:
+{
+  "P&L": "Generic",
+  "BS": "BS",
+  "Cash Flow": "Cash Flow"
+}
+
+ FEW-SHOT LABEL MAPPING HINTS (use as guidance, not strict rules):
+ [
+  {
+    "source_label": "Revenue from operations (Gross)",
+    "maps_to": "Revenue from Operations"
+  },
+  {
+    "source_label": "Cost of good sold",
+    "maps_to": "Cost of materials consumed"
+  },
+  {
+    "source_label": "Employee Benefit Expense",
+    "maps_to": "Employee benefits expense"
+  },
+  {
+    "source_label": "Finance Cost",
+    "maps_to": "Finance costs"
+  },
+  {
+    "source_label": "Depreciation and Amortisation expenses",
+    "maps_to": "Depreciation and amortisation expense"
+  },
+  {
+    "source_label": "Trade Receivables",
+    "maps_to": "Trade receivables"
+  },
+  {
+    "source_label": "Cash and Bank Balances",
+    "maps_to": "Cash and cash equivalents"
+  }
+]
+
+ SOURCE CANDIDATE LABELS (per sheet):
+ {}
+
+RETURN ONLY VALID JSON:
+{
+  "sheets": {
+    "<TemplateSheetName>": [
+      {
+        "<LABEL_HEADER_FROM_TEMPLATE>": "<one of required_rows>",
+        "<YEAR_HEADER_1>": <number>,
+        "<YEAR_HEADER_2>": <number>,
+        ...
+      }
+    ]
+  }
+}
+
+Rules:
+- Never invent rows that are not present in required_rows.
+- If uncertain, omit the row or the specific year key.
+- Prefer totals/summaries if the required row implies aggregation (e.g., 'Total Assets').
+ - Map source labels to the nearest required row using the hints and candidate labels.
+
+SOURCE (metadata + samples):
+{
+  "sheets": {}
+}
+
+SOURCE_AGGREGATES:
+{}
+
+TEMPLATE_SCHEMA:
+{
+  "P&L": {
+    "label_header": "Sr no.",
+    "required_rows": [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI",
+      "VII",
+      "VIII",
+      "IX",
+      "X",
+      "XI",
+      "XII",
+      "XIII",
+      "XIV",
+      "XV"
+    ],
+    "year_headers": [
+      "2023-2024",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Sr no.",
+      "Particulars",
+      "2023-2024",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  },
+  "BS": {
+    "label_header": "Particulars",
+    "required_rows": [
+      "Assets",
+      "Non-current assets",
+      "(a) property, plant and equipment",
+      "(i) moveable",
+      "(ii) immoveable",
+      "- Land & Building",
+      "- Plant & Machinery",
+      "(b) capital work in progress",
+      "(c) investment property",
+      "(d) goodwill",
+      "(e) other intangible assets",
+      "(f) intangible assets under development",
+      "(g) biological assets other than bearer plants",
+      "(h) right of use of assets",
+      "(i) financial assets",
+      "(i)Investments in Subsidiary/JV/Associate",
+      "(ii)Other Non-Current Investments",
+      "(iii)long term loans and advances",
+      "(iv) deferred tax assets(net)",
+      "(j) other non-current assets",
+      "Other Non-Operating Assets",
+      "Deposits",
+      "Total non current assets",
+      "Current assets",
+      "(a) inventories",
+      "(b) financial assets",
+      "(i)Current investment",
+      "(ii) trade receivables",
+      "(iii) cash and cash equivalents",
+      "(iv) bank balance other than (iii)above",
+      "(v) short term loans & advances",
+      "(vii) current tax assets (net)",
+      "(c) other current assets",
+      "Total current assets",
+      "Total Assets",
+      "EQUITY AND LIABILITIES",
+      "Equity",
+      "(a) Equity share capital",
+      "(b) Preference share capital",
+      "(c) Equity Infusion",
+      "(d) Share Application Money Pending Allotment",
+      "(e) other equity",
+      "(i) Securities Premium",
+      "(ii) revaluation Reserve",
+      "(iii) General Reserves",
+      "(iv) Retained Earnings",
+      "Total Equity",
+      "Liabilities",
+      "Non-current liabilities",
+      "(a)financial liabilities",
+      "(i)borrowings",
+      "(ii) other financial liabilities",
+      "(iii) lease liabilities",
+      "(b) provision",
+      "(c) deferred tax liabilities(net)",
+      "(d) other non current liabilities",
+      "(e) other non operating liabilities",
+      "Total Non - current Liabilities",
+      "Current liabilities",
+      "(a) financial liabilities",
+      "(i) borrowings",
+      "(ii) trade payables",
+      "(iii) other financial liabilities(other than these specified in item (c))",
+      "(b) other current liabilities",
+      "(c) provisions",
+      "(d) current tax liabilities(net)",
+      "Total Current Liabilities",
+      "Total Equity and Liabilities",
+      "Check"
+    ],
+    "year_headers": [
+      "2023-2024",
+      "2024",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Particulars",
+      "2023-2024",
+      "20245-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  },
+  "Cash Flow": {
+    "label_header": "Sr No",
+    "required_rows": [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI"
+    ],
+    "year_headers": [
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Sr No",
+      "Particulars",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  }
+}

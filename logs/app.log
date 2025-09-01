@@ -1,0 +1,72 @@
+2025-08-26 10:33:47,875 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-08-26 10:33:47,880 - root - INFO - Anthropic client initialized successfully
+2025-08-26 10:33:47,886 - root - INFO - Excel processor initialized successfully
+2025-08-26 10:33:47,888 - root - INFO - Starting Flask application
+2025-08-26 10:33:47,938 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.1.104:5001
+2025-08-26 10:33:47,938 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-26 10:33:47,939 - werkzeug - INFO -  * Restarting with stat
+2025-08-26 10:33:48,983 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-08-26 10:33:48,990 - root - INFO - Anthropic client initialized successfully
+2025-08-26 10:33:48,996 - root - INFO - Excel processor initialized successfully
+2025-08-26 10:33:48,997 - root - INFO - Starting Flask application
+2025-08-26 10:33:49,014 - werkzeug - WARNING -  * Debugger is active!
+2025-08-26 10:33:49,021 - werkzeug - INFO -  * Debugger PIN: 783-331-910
+2025-08-26 10:33:52,990 - root - INFO - Request: GET http://127.0.0.1:5001/ from 127.0.0.1
+2025-08-26 10:33:52,993 - root - INFO - Response: 200 for GET http://127.0.0.1:5001/
+2025-08-26 10:33:52,993 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:33:52] "GET / HTTP/1.1" 200 -
+2025-08-26 10:33:53,910 - root - INFO - Request: GET http://127.0.0.1:5001/favicon.ico from 127.0.0.1
+2025-08-26 10:33:53,911 - root - INFO - Response: 404 for GET http://127.0.0.1:5001/favicon.ico
+2025-08-26 10:33:53,911 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:33:53] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-26 10:34:04,635 - root - INFO - Request: GET http://127.0.0.1:5001/ from 127.0.0.1
+2025-08-26 10:34:04,636 - root - INFO - Response: 200 for GET http://127.0.0.1:5001/
+2025-08-26 10:34:04,636 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:34:04] "GET / HTTP/1.1" 200 -
+2025-08-26 10:34:04,690 - root - INFO - Request: GET http://127.0.0.1:5001/favicon.ico from 127.0.0.1
+2025-08-26 10:34:04,691 - root - INFO - Response: 404 for GET http://127.0.0.1:5001/favicon.ico
+2025-08-26 10:34:04,691 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:34:04] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-26 10:34:07,047 - root - INFO - Request: GET http://127.0.0.1:5001/health from 127.0.0.1
+2025-08-26 10:34:07,047 - root - INFO - Health check endpoint accessed
+2025-08-26 10:34:07,048 - root - INFO - Response: 200 for GET http://127.0.0.1:5001/health
+2025-08-26 10:34:07,048 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:34:07] "GET /health HTTP/1.1" 200 -
+2025-08-26 10:34:31,444 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/source from 127.0.0.1
+2025-08-26 10:34:31,633 - excel_processor - INFO - Extracting source metadata from: uploads/normalized/20250826_103431_Input_Aesthetic_Limited-_Projection_3__normalized.xlsx
+2025-08-26 10:34:31,654 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/source
+2025-08-26 10:34:31,654 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:34:31] "POST /api/upload/source HTTP/1.1" 200 -
+2025-08-26 10:34:58,992 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/template from 127.0.0.1
+2025-08-26 10:34:58,996 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250826_103458_Template-1751197782855.xlsx
+2025-08-26 10:34:59,032 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/template
+2025-08-26 10:34:59,032 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:34:59] "POST /api/upload/template HTTP/1.1" 200 -
+2025-08-26 10:35:00,213 - root - INFO - Request: POST http://127.0.0.1:5001/api/map from 127.0.0.1
+2025-08-26 10:36:19,753 - excel_processor - INFO - [LLM] mapping start; debug=debug/mapping_20250826_103619_029853
+2025-08-26 10:36:37,725 - httpx - INFO - HTTP Request: POST https://pavingptai.openai.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-02-15-preview "HTTP/1.1 200 OK"
+2025-08-26 10:36:38,085 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250826_103458_Template-1751197782855.xlsx
+2025-08-26 10:36:38,116 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/map
+2025-08-26 10:36:38,116 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:36:38] "POST /api/map HTTP/1.1" 200 -
+2025-08-26 10:49:05,120 - werkzeug - INFO -  * Detected change in '/Users/anirudhmalik/Desktop/test_dextra/test-new-approach/excel_processor.py', reloading
+2025-08-26 10:49:05,625 - werkzeug - INFO -  * Restarting with stat
+2025-08-26 10:49:07,245 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-08-26 10:49:07,250 - root - INFO - Anthropic client initialized successfully
+2025-08-26 10:49:07,257 - root - INFO - Excel processor initialized successfully
+2025-08-26 10:49:07,259 - root - INFO - Starting Flask application
+2025-08-26 10:49:07,283 - werkzeug - WARNING -  * Debugger is active!
+2025-08-26 10:49:07,298 - werkzeug - INFO -  * Debugger PIN: 783-331-910
+2025-08-26 10:50:06,914 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/source from 127.0.0.1
+2025-08-26 10:50:07,120 - excel_processor - INFO - Extracting source metadata from: uploads/normalized/20250826_105006_Input_Balance_Sheet-Nov_24_BLP_11UA__normalized.xlsx
+2025-08-26 10:50:07,144 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/source
+2025-08-26 10:50:07,144 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:50:07] "POST /api/upload/source HTTP/1.1" 200 -
+2025-08-26 10:50:17,264 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/source from 127.0.0.1
+2025-08-26 10:50:17,439 - excel_processor - INFO - Extracting source metadata from: uploads/normalized/20250826_105017_Input_Balance_Sheet-Nov_24_BLP_11UA__normalized.xlsx
+2025-08-26 10:50:17,463 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/source
+2025-08-26 10:50:17,463 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:50:17] "POST /api/upload/source HTTP/1.1" 200 -
+2025-08-26 10:50:18,335 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/template from 127.0.0.1
+2025-08-26 10:50:18,336 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250826_105018_Template-1751197782855.xlsx
+2025-08-26 10:50:18,345 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/template
+2025-08-26 10:50:18,345 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:50:18] "POST /api/upload/template HTTP/1.1" 200 -
+2025-08-26 10:50:28,069 - root - INFO - Request: POST http://127.0.0.1:5001/api/map from 127.0.0.1
+2025-08-26 10:51:44,288 - excel_processor - INFO - [LLM] mapping start; debug=debug/mapping_20250826_105144_412556
+2025-08-26 10:51:53,819 - httpx - INFO - HTTP Request: POST https://pavingptai.openai.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-02-15-preview "HTTP/1.1 200 OK"
+2025-08-26 10:51:54,018 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250826_105018_Template-1751197782855.xlsx
+2025-08-26 10:51:54,032 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/map
+2025-08-26 10:51:54,033 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:51:54] "POST /api/map HTTP/1.1" 200 -

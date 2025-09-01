@@ -1,0 +1,1342 @@
+{
+  "id": "source_20250822T081227_6ac8c3e2",
+  "kind": "source",
+  "created_at": "2025-08-22T08:12:27.168151Z",
+  "payload": {
+    "file_path": "uploads/normalized/20250822_134221_Dynamic_Provisional_Balance_Sheet_Oct_24_11UA__normalized.xlsx",
+    "sheets": {
+      "BS": {
+        "headers": [
+          "Particulars",
+          "Unnamed: 2",
+          "Note",
+          "As at",
+          "As at.1"
+        ],
+        "dtypes": {
+          "Particulars": "float64",
+          "Unnamed: 2": "object",
+          "Note": "object",
+          "As at": "float64",
+          "As at.1": "float64"
+        },
+        "row_count": 40,
+        "sample_rows": [
+          {
+            "Particulars": NaN,
+            "Unnamed: 2": null,
+            "Note": "No",
+            "As at": NaN,
+            "As at.1": NaN
+          },
+          {
+            "Particulars": NaN,
+            "Unnamed: 2": "EQUITY AND LIABILITIES",
+            "Note": null,
+            "As at": NaN,
+            "As at.1": NaN
+          },
+          {
+            "Particulars": 1.0,
+            "Unnamed: 2": "Shareholder's Funds",
+            "Note": null,
+            "As at": NaN,
+            "As at.1": NaN
+          },
+          {
+            "Particulars": NaN,
+            "Unnamed: 2": "(a) Share Capital",
+            "Note": 2,
+            "As at": 14.8888,
+            "As at.1": 14.8888
+          },
+          {
+            "Particulars": NaN,
+            "Unnamed: 2": "(b) Reserves and Surplus",
+            "Note": 3,
+            "As at": 557.409118861644,
+            "As at.1": 544.4800813
+          },
+          {
+            "Particulars": 2.0,
+            "Unnamed: 2": "Non-Current Liabilities",
+            "Note": null,
+            "As at": NaN,
+            "As at.1": NaN
+          },
+          {
+            "Particulars": NaN,
+            "Unnamed: 2": "(a) Long Term Borrowings",
+            "Note": 4,
+            "As at": 3.22,
+            "As at.1": 3.22
+          },
+          {
+            "Particulars": NaN,
+            "Unnamed: 2": "(a) Other Long term liabilities",
+            "Note": 5,
+            "As at": 8.93412,
+            "As at.1": 8.93412
+          },
+          {
+            "Particulars": 3.0,
+            "Unnamed: 2": "Current Liabilities",
+            "Note": null,
+            "As at": NaN,
+            "As at.1": NaN
+          },
+          {
+            "Particulars": NaN,
+            "Unnamed: 2": "(a) Short term Liabilities",
+            "Note": null,
+            "As at": 0.0,
+            "As at.1": 0.0
+          }
+        ]
+      },
+      "Sheet2": {
+        "headers": [],
+        "dtypes": {},
+        "row_count": 0,
+        "sample_rows": []
+      },
+      "Cash Flow": {
+        "headers": [
+          "Particulars",
+          "Year ended",
+          "Unnamed: 3",
+          "Year ended.1",
+          "Unnamed: 5",
+          "Year ended.2",
+          "Unnamed: 7",
+          "Unnamed: 8"
+        ],
+        "dtypes": {
+          "Particulars": "object",
+          "Year ended": "float64",
+          "Unnamed: 3": "float64",
+          "Year ended.1": "float64",
+          "Unnamed: 5": "float64",
+          "Year ended.2": "float64",
+          "Unnamed: 7": "float64",
+          "Unnamed: 8": "float64"
+        },
+        "row_count": 38,
+        "sample_rows": [
+          {
+            "Particulars": null,
+            "Year ended": NaN,
+            "Unnamed: 3": NaN,
+            "Year ended.1": NaN,
+            "Unnamed: 5": NaN,
+            "Year ended.2": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "CASH FLOW FROM OPERATING ACTIVITIES",
+            "Year ended": NaN,
+            "Unnamed: 3": NaN,
+            "Year ended.1": NaN,
+            "Unnamed: 5": NaN,
+            "Year ended.2": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Net Profit before Tax for the year",
+            "Year ended": NaN,
+            "Unnamed: 3": 12.9290375616438,
+            "Year ended.1": NaN,
+            "Unnamed: 5": 18.3413468,
+            "Year ended.2": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Adjustments for :",
+            "Year ended": NaN,
+            "Unnamed: 3": NaN,
+            "Year ended.1": NaN,
+            "Unnamed: 5": NaN,
+            "Year ended.2": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Interest Received",
+            "Year ended": NaN,
+            "Unnamed: 3": NaN,
+            "Year ended.1": NaN,
+            "Unnamed: 5": NaN,
+            "Year ended.2": -228332.0,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Exceptional Item- impairement of wip",
+            "Year ended": NaN,
+            "Unnamed: 3": NaN,
+            "Year ended.1": NaN,
+            "Unnamed: 5": NaN,
+            "Year ended.2": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Exceptional Item- balance written back",
+            "Year ended": NaN,
+            "Unnamed: 3": NaN,
+            "Year ended.1": NaN,
+            "Unnamed: 5": NaN,
+            "Year ended.2": 2317844.0,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": null,
+            "Year ended": NaN,
+            "Unnamed: 3": 0.0,
+            "Year ended.1": NaN,
+            "Unnamed: 5": 0.0,
+            "Year ended.2": NaN,
+            "Unnamed: 7": 2089512.0,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Operating Profit before Working Capital change",
+            "Year ended": NaN,
+            "Unnamed: 3": 12.9290375616438,
+            "Year ended.1": NaN,
+            "Unnamed: 5": 18.3413468,
+            "Year ended.2": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Adjustments for :",
+            "Year ended": NaN,
+            "Unnamed: 3": NaN,
+            "Year ended.1": NaN,
+            "Unnamed: 5": NaN,
+            "Year ended.2": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN
+          }
+        ]
+      },
+      "P&L": {
+        "headers": [
+          "Particulars",
+          "Unnamed: 1",
+          "Note",
+          "Unnamed: 3",
+          "Year Ended",
+          "Unnamed: 5",
+          "Unnamed: 6"
+        ],
+        "dtypes": {
+          "Particulars": "float64",
+          "Unnamed: 1": "object",
+          "Note": "object",
+          "Unnamed: 3": "float64",
+          "Year Ended": "float64",
+          "Unnamed: 5": "float64",
+          "Unnamed: 6": "float64"
+        },
+        "row_count": 38,
+        "sample_rows": [
+          {
+            "Particulars": NaN,
+            "Unnamed: 1": null,
+            "Note": "No.",
+            "Unnamed: 3": NaN,
+            "Year Ended": NaN,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN
+          },
+          {
+            "Particulars": 1.0,
+            "Unnamed: 1": "Revenue from operations",
+            "Note": 12,
+            "Unnamed: 3": 0.0,
+            "Year Ended": 0.0,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": 0.0
+          },
+          {
+            "Particulars": 2.0,
+            "Unnamed: 1": "Other Income",
+            "Note": 13,
+            "Unnamed: 3": 20.84615,
+            "Year Ended": 35.7881536,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN
+          },
+          {
+            "Particulars": NaN,
+            "Unnamed: 1": "Total Revenue",
+            "Note": null,
+            "Unnamed: 3": 20.84615,
+            "Year Ended": 35.7881536,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN
+          },
+          {
+            "Particulars": 3.0,
+            "Unnamed: 1": "Expenses:",
+            "Note": null,
+            "Unnamed: 3": NaN,
+            "Year Ended": NaN,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN
+          },
+          {
+            "Particulars": NaN,
+            "Unnamed: 1": "Employee Benefit Expense",
+            "Note": 14,
+            "Unnamed: 3": 1.36277,
+            "Year Ended": 3.19332,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN
+          },
+          {
+            "Particulars": NaN,
+            "Unnamed: 1": "Depreciation and amortization expense",
+            "Note": 7,
+            "Unnamed: 3": 2.79409573835616,
+            "Year Ended": 4.7656268,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN
+          },
+          {
+            "Particulars": NaN,
+            "Unnamed: 1": "Other expenses",
+            "Note": 15,
+            "Unnamed: 3": 3.7602467,
+            "Year Ended": 1.95639,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN
+          },
+          {
+            "Particulars": NaN,
+            "Unnamed: 1": "Total Expenses",
+            "Note": null,
+            "Unnamed: 3": 7.91711243835616,
+            "Year Ended": 9.9153368,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN
+          },
+          {
+            "Particulars": 4.0,
+            "Unnamed: 1": "Profit before exceptional and extraordinary items and tax",
+            "Note": null,
+            "Unnamed: 3": 12.9290375616438,
+            "Year Ended": 25.8728168,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": 1292903.75616438
+          }
+        ]
+      },
+      "Ac policy": {
+        "headers": [],
+        "dtypes": {},
+        "row_count": 0,
+        "sample_rows": []
+      },
+      "Notes Bsh": {
+        "headers": [
+          "Unnamed: 0",
+          "Particulars",
+          "Unnamed: 2",
+          "Unnamed: 3",
+          "As at",
+          "As at.1",
+          "Unnamed: 6",
+          "Unnamed: 7",
+          "Unnamed: 8",
+          "Unnamed: 9",
+          "Unnamed: 10",
+          "Unnamed: 11",
+          "Unnamed: 12",
+          "Unnamed: 13",
+          "Unnamed: 14"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "object",
+          "Particulars": "object",
+          "Unnamed: 2": "object",
+          "Unnamed: 3": "object",
+          "As at": "float64",
+          "As at.1": "float64",
+          "Unnamed: 6": "float64",
+          "Unnamed: 7": "float64",
+          "Unnamed: 8": "float64",
+          "Unnamed: 9": "float64",
+          "Unnamed: 10": "object",
+          "Unnamed: 11": "float64",
+          "Unnamed: 12": "float64",
+          "Unnamed: 13": "float64",
+          "Unnamed: 14": "float64"
+        },
+        "row_count": 159,
+        "sample_rows": [
+          {
+            "Unnamed: 0": null,
+            "Particulars": null,
+            "Unnamed: 2": null,
+            "Unnamed: 3": null,
+            "As at": NaN,
+            "As at.1": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": null,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Authorised",
+            "Unnamed: 2": null,
+            "Unnamed: 3": null,
+            "As at": NaN,
+            "As at.1": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": null,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "1,50,000 (Previous year 1,50,000) equity shares of Rs. 10/- each",
+            "Unnamed: 2": null,
+            "Unnamed: 3": null,
+            "As at": 15.0,
+            "As at.1": 15.0,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": null,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": null,
+            "Unnamed: 2": null,
+            "Unnamed: 3": null,
+            "As at": 15.0,
+            "As at.1": 15.0,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": null,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Issued Subscribed & Fully paid up",
+            "Unnamed: 2": null,
+            "Unnamed: 3": null,
+            "As at": NaN,
+            "As at.1": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": null,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "1,48,888 (Previous year 1,48,888 Lakhs) equity shares of Rs. 10/- each",
+            "Unnamed: 2": null,
+            "Unnamed: 3": null,
+            "As at": 14.8888,
+            "As at.1": 14.8888,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": null,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Total",
+            "Unnamed: 2": null,
+            "Unnamed: 3": null,
+            "As at": 14.8888,
+            "As at.1": 14.8888,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": null,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN
+          },
+          {
+            "Unnamed: 0": "2.b",
+            "Particulars": "Reconciliation of the number of shares",
+            "Unnamed: 2": null,
+            "Unnamed: 3": null,
+            "As at": NaN,
+            "As at.1": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": null,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Particulars",
+            "Unnamed: 2": "As at",
+            "Unnamed: 3": "As at",
+            "As at": NaN,
+            "As at.1": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": null,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": null,
+            "Unnamed: 2": "31st Oct 2024",
+            "Unnamed: 3": "31st Oct 2024",
+            "As at": NaN,
+            "As at.1": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": NaN,
+            "Unnamed: 9": NaN,
+            "Unnamed: 10": null,
+            "Unnamed: 11": NaN,
+            "Unnamed: 12": NaN,
+            "Unnamed: 13": NaN,
+            "Unnamed: 14": NaN
+          }
+        ]
+      },
+      "Fixed Assets": {
+        "headers": [
+          "(a)Building",
+          "2.76687",
+          "0",
+          "0.1",
+          "7668",
+          "1.40838",
+          "0.04812",
+          "0.2",
+          "1.4565",
+          "1.31037",
+          "1.35849"
+        ],
+        "dtypes": {
+          "(a)Building": "object",
+          "2.76687": "float64",
+          "0": "float64",
+          "0.1": "float64",
+          "7668": "float64",
+          "1.40838": "float64",
+          "0.04812": "float64",
+          "0.2": "float64",
+          "1.4565": "float64",
+          "1.31037": "float64",
+          "1.35849": "float64"
+        },
+        "row_count": 9,
+        "sample_rows": [
+          {
+            "(a)Building": "(b)Freehold Land",
+            "2.76687": 2.1209,
+            "0": 0.0,
+            "0.1": 0.0,
+            "7668": 2.1209,
+            "1.40838": 0.0,
+            "0.04812": NaN,
+            "0.2": 0.0,
+            "1.4565": 0.0,
+            "1.31037": 2.1209,
+            "1.35849": 2.1209
+          },
+          {
+            "(a)Building": "(c)Storage Godown",
+            "2.76687": 140.2262475,
+            "0": 0.0,
+            "0.1": 0.0,
+            "7668": 140.2262475,
+            "1.40838": 8.2002,
+            "0.04812": 2.74597573835616,
+            "0.2": 0.0,
+            "1.4565": 10.9461757383562,
+            "1.31037": 129.280071761644,
+            "1.35849": 132.0260475
+          },
+          {
+            "(a)Building": "TOTAL",
+            "2.76687": 145.1140175,
+            "0": 0.0,
+            "0.1": 0.0,
+            "7668": 145.1140175,
+            "1.40838": 9.60858,
+            "0.04812": 2.79409573835616,
+            "0.2": 0.0,
+            "1.4565": 12.4026757383562,
+            "1.31037": 132.711341761644,
+            "1.35849": 135.5054375
+          },
+          {
+            "(a)Building": "Previous year",
+            "2.76687": 145.11402,
+            "0": 140.22625,
+            "0.1": 0.0,
+            "7668": 145.11402,
+            "1.40838": 4.84295,
+            "0.04812": 4.7656268,
+            "0.2": 0.0,
+            "1.4565": 9.6085768,
+            "1.31037": 135.5054432,
+            "1.35849": 140.27107
+          },
+          {
+            "(a)Building": null,
+            "2.76687": NaN,
+            "0": NaN,
+            "0.1": NaN,
+            "7668": NaN,
+            "1.40838": NaN,
+            "0.04812": NaN,
+            "0.2": NaN,
+            "1.4565": NaN,
+            "1.31037": NaN,
+            "1.35849": NaN
+          },
+          {
+            "(a)Building": "Note7(a)- CWIP aging schedule",
+            "2.76687": NaN,
+            "0": NaN,
+            "0.1": NaN,
+            "7668": NaN,
+            "1.40838": NaN,
+            "0.04812": NaN,
+            "0.2": NaN,
+            "1.4565": NaN,
+            "1.31037": NaN,
+            "1.35849": NaN
+          },
+          {
+            "(a)Building": "CWIP",
+            "2.76687": NaN,
+            "0": NaN,
+            "0.1": NaN,
+            "7668": NaN,
+            "1.40838": NaN,
+            "0.04812": NaN,
+            "0.2": NaN,
+            "1.4565": NaN,
+            "1.31037": NaN,
+            "1.35849": NaN
+          },
+          {
+            "(a)Building": null,
+            "2.76687": NaN,
+            "0": NaN,
+            "0.1": NaN,
+            "7668": NaN,
+            "1.40838": NaN,
+            "0.04812": NaN,
+            "0.2": NaN,
+            "1.4565": NaN,
+            "1.31037": NaN,
+            "1.35849": NaN
+          },
+          {
+            "(a)Building": "Warehouse",
+            "2.76687": 23.28739,
+            "0": 17.9175,
+            "0.1": NaN,
+            "7668": NaN,
+            "1.40838": 41.20489,
+            "0.04812": NaN,
+            "0.2": NaN,
+            "1.4565": NaN,
+            "1.31037": NaN,
+            "1.35849": NaN
+          }
+        ]
+      },
+      "Notes P&L": {
+        "headers": [
+          "Unnamed: 0",
+          "Particulars",
+          "Unnamed: 2",
+          "Year Ended",
+          "Unnamed: 4"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "object",
+          "Particulars": "object",
+          "Unnamed: 2": "float64",
+          "Year Ended": "float64",
+          "Unnamed: 4": "float64"
+        },
+        "row_count": 40,
+        "sample_rows": [
+          {
+            "Unnamed: 0": null,
+            "Particulars": null,
+            "Unnamed: 2": NaN,
+            "Year Ended": NaN,
+            "Unnamed: 4": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": null,
+            "Unnamed: 2": NaN,
+            "Year Ended": NaN,
+            "Unnamed: 4": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Job Work charges received",
+            "Unnamed: 2": 0.0,
+            "Year Ended": 0.0,
+            "Unnamed: 4": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Total",
+            "Unnamed: 2": 0.0,
+            "Year Ended": 0.0,
+            "Unnamed: 4": NaN
+          },
+          {
+            "Unnamed: 0": "Note:13 Other Income",
+            "Particulars": null,
+            "Unnamed: 2": NaN,
+            "Year Ended": NaN,
+            "Unnamed: 4": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Particulars",
+            "Unnamed: 2": NaN,
+            "Year Ended": NaN,
+            "Unnamed: 4": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": null,
+            "Unnamed: 2": NaN,
+            "Year Ended": NaN,
+            "Unnamed: 4": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Rental Income",
+            "Unnamed: 2": 20.84628,
+            "Year Ended": 35.73648,
+            "Unnamed: 4": 2084628.0
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Interest on FDR",
+            "Unnamed: 2": NaN,
+            "Year Ended": 0.05165,
+            "Unnamed: 4": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Interest on IT refund",
+            "Unnamed: 2": 0.0,
+            "Year Ended": 0.0,
+            "Unnamed: 4": NaN
+          }
+        ]
+      },
+      "Grpings": {
+        "headers": [
+          "Unnamed: 0",
+          "Particulars",
+          "As at",
+          "As at.1",
+          "Unnamed: 4",
+          "Unnamed: 5"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "float64",
+          "Particulars": "object",
+          "As at": "float64",
+          "As at.1": "float64",
+          "Unnamed: 4": "float64",
+          "Unnamed: 5": "object"
+        },
+        "row_count": 43,
+        "sample_rows": [
+          {
+            "Unnamed: 0": NaN,
+            "Particulars": null,
+            "As at": NaN,
+            "As at.1": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null
+          },
+          {
+            "Unnamed: 0": 1.0,
+            "Particulars": "Devansh khandelwal",
+            "As at": 0.0,
+            "As at.1": 0.0,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null
+          },
+          {
+            "Unnamed: 0": 2.0,
+            "Particulars": "Mamta khandelwal",
+            "As at": 3.22,
+            "As at.1": 3.22,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Particulars": null,
+            "As at": 3.22,
+            "As at.1": 3.22,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null
+          },
+          {
+            "Unnamed: 0": 5.0,
+            "Particulars": "Rent Deposit",
+            "As at": NaN,
+            "As at.1": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Particulars": null,
+            "As at": NaN,
+            "As at.1": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Particulars": "Particulars",
+            "As at": NaN,
+            "As at.1": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Particulars": null,
+            "As at": NaN,
+            "As at.1": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null
+          },
+          {
+            "Unnamed: 0": 1.0,
+            "Particulars": "Rent Deposite (Ineos)",
+            "As at": 0.0,
+            "As at.1": 0.0,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null
+          },
+          {
+            "Unnamed: 0": 2.0,
+            "Particulars": "Rent Deposite (MRF)",
+            "As at": 8.93412,
+            "As at.1": 8.93412,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null
+          }
+        ]
+      },
+      "notes": {
+        "headers": [
+          "Unnamed: 1",
+          "Unnamed: 2",
+          "Unnamed: 3",
+          "Unnamed: 4",
+          "Unnamed: 5",
+          "Unnamed: 6",
+          "Unnamed: 7",
+          "Unnamed: 8",
+          "Unnamed: 9"
+        ],
+        "dtypes": {
+          "Unnamed: 1": "object",
+          "Unnamed: 2": "object",
+          "Unnamed: 3": "object",
+          "Unnamed: 4": "object",
+          "Unnamed: 5": "float64",
+          "Unnamed: 6": "float64",
+          "Unnamed: 7": "float64",
+          "Unnamed: 8": "object",
+          "Unnamed: 9": "float64"
+        },
+        "row_count": 56,
+        "sample_rows": [
+          {
+            "Unnamed: 1": "Note 16 Related Party Disclosure.",
+            "Unnamed: 2": null,
+            "Unnamed: 3": null,
+            "Unnamed: 4": null,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": null,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 1": "(a)",
+            "Unnamed: 2": "Related Party Disclosure (As per AS 18 issued by ICAI):",
+            "Unnamed: 3": null,
+            "Unnamed: 4": null,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": null,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Categories",
+            "Unnamed: 3": null,
+            "Unnamed: 4": null,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": null,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 1": 1,
+            "Unnamed: 2": "Directors",
+            "Unnamed: 3": null,
+            "Unnamed: 4": null,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": null,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Mamta Khandelwal",
+            "Unnamed: 3": null,
+            "Unnamed: 4": null,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": null,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Devansh Khandelwal",
+            "Unnamed: 3": null,
+            "Unnamed: 4": null,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": null,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 1": 2,
+            "Unnamed: 2": "Relative of Key Personnel",
+            "Unnamed: 3": null,
+            "Unnamed: 4": null,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": null,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Sandeep Khandewal",
+            "Unnamed: 3": null,
+            "Unnamed: 4": null,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": null,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 1": 3,
+            "Unnamed: 2": "Enterprise over which there is significant control",
+            "Unnamed: 3": null,
+            "Unnamed: 4": null,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": null,
+            "Unnamed: 9": NaN
+          },
+          {
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Natural Petrochemical Pvt Ltd",
+            "Unnamed: 3": null,
+            "Unnamed: 4": null,
+            "Unnamed: 5": NaN,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": NaN,
+            "Unnamed: 8": null,
+            "Unnamed: 9": NaN
+          }
+        ]
+      },
+      "COM.  AY 20-21": {
+        "headers": [
+          "Particulars",
+          "Amount",
+          "Amount.1",
+          "Unnamed: 4",
+          "Unnamed: 5",
+          "Unnamed: 6",
+          "Unnamed: 7",
+          "Unnamed: 8"
+        ],
+        "dtypes": {
+          "Particulars": "object",
+          "Amount": "float64",
+          "Amount.1": "float64",
+          "Unnamed: 4": "float64",
+          "Unnamed: 5": "object",
+          "Unnamed: 6": "float64",
+          "Unnamed: 7": "object",
+          "Unnamed: 8": "float64"
+        },
+        "row_count": 78,
+        "sample_rows": [
+          {
+            "Particulars": "BUSINESS INCOME",
+            "Amount": NaN,
+            "Amount.1": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": null,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Net Profit as per Profit & Loss a/c",
+            "Amount": 25.8728168,
+            "Amount.1": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": null,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Less: Rent received",
+            "Amount": -35.73648,
+            "Amount.1": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": null,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": null,
+            "Amount": NaN,
+            "Amount.1": -9.8636632,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": null,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Depreciation as per companies Act",
+            "Amount": NaN,
+            "Amount.1": 0.04812,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": null,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Interest on late payment of tds",
+            "Amount": NaN,
+            "Amount.1": 0.0,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": null,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Property tax",
+            "Amount": NaN,
+            "Amount.1": 0.0,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": null,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": null,
+            "Amount": NaN,
+            "Amount.1": -9.8155432,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": null,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Income from House Property",
+            "Amount": NaN,
+            "Amount.1": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": null,
+            "Unnamed: 8": NaN
+          },
+          {
+            "Particulars": "Rent Received from Ineos Composites India LLP",
+            "Amount": 35.73648,
+            "Amount.1": NaN,
+            "Unnamed: 4": NaN,
+            "Unnamed: 5": null,
+            "Unnamed: 6": NaN,
+            "Unnamed: 7": null,
+            "Unnamed: 8": NaN
+          }
+        ]
+      },
+      "Ratio working": {
+        "headers": [
+          "Unnamed: 0",
+          "Particulars",
+          "2024",
+          "2023"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "object",
+          "Particulars": "object",
+          "2024": "float64",
+          "2023": "float64"
+        },
+        "row_count": 77,
+        "sample_rows": [
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Current Assets",
+            "2024": 188.54767,
+            "2023": 190.09077
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Current Liabilities",
+            "2024": 22.3038537,
+            "2023": 12.34728
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Ratio",
+            "2024": 8.4535915871794,
+            "2023": 15.3953559002469
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "% change from previous year",
+            "2024": -0.450899892022383,
+            "2023": NaN
+          },
+          {
+            "Unnamed: 0": "b)",
+            "Particulars": "Debt Equity ratio = Total debt divided by Total equity where total debt refers to sum of current & non current borrowings",
+            "2024": NaN,
+            "2023": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Particulars",
+            "2024": NaN,
+            "2023": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Total Debt",
+            "2024": 3.22,
+            "2023": 3.22
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Total Equity",
+            "2024": 572.297918861644,
+            "2023": 559.3688813
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "Ratio",
+            "2024": 0.00562644017019124,
+            "2023": 0.00575648754810344
+          },
+          {
+            "Unnamed: 0": null,
+            "Particulars": "% change from previous year",
+            "2024": -0.0225914460555105,
+            "2023": NaN
+          }
+        ]
+      },
+      "Dep.": {
+        "headers": [
+          "Ware House -1",
+          "0.0334",
+          "9706747",
+          "9706",
+          "335",
+          "9221409.65",
+          "485337.35",
+          "297558.334747945",
+          "9409188.66525205",
+          "324205.3498",
+          "9084983.31545206",
+          "3242",
+          "214",
+          "190082.040704658",
+          "8894901.2747474"
+        ],
+        "dtypes": {
+          "Ware House -1": "object",
+          "0.0334": "float64",
+          "9706747": "float64",
+          "9706": "float64",
+          "335": "float64",
+          "9221409.65": "float64",
+          "485337.35": "float64",
+          "297558.334747945": "float64",
+          "9409188.66525205": "float64",
+          "324205.3498": "float64",
+          "9084983.31545206": "float64",
+          "3242": "float64",
+          "214": "float64",
+          "190082.040704658": "float64",
+          "8894901.2747474": "float64"
+        },
+        "row_count": 3,
+        "sample_rows": [
+          {
+            "Ware House -1": "Ware House -1",
+            "0.0334": 0.0334,
+            "9706747": 4315878.0,
+            "9706": 4315878.0,
+            "335": 137.0,
+            "9221409.65": 4100084.1,
+            "485337.35": 215793.9,
+            "297558.334747945": 54105.738499726,
+            "9409188.66525205": 4261772.26150027,
+            "324205.3498": 144150.3252,
+            "9084983.31545206": 4117621.93630027,
+            "3242": 144150.3252,
+            "214": 214.0,
+            "190082.040704658": 84515.5331309589,
+            "8894901.2747474": 4033106.40316932
+          },
+          {
+            "Ware House -1": "Total",
+            "0.0334": NaN,
+            "9706747": 14022625.0,
+            "9706": 14022625.0,
+            "335": NaN,
+            "9221409.65": 13321493.75,
+            "485337.35": 701131.25,
+            "297558.334747945": 351664.073247671,
+            "9409188.66525205": 13670960.9267523,
+            "324205.3498": 468355.675,
+            "9084983.31545206": 13202605.2517523,
+            "3242": 468355.675,
+            "214": NaN,
+            "190082.040704658": 274597.573835616,
+            "8894901.2747474": 12928007.6779167
+          },
+          {
+            "Ware House -1": null,
+            "0.0334": NaN,
+            "9706747": NaN,
+            "9706": NaN,
+            "335": NaN,
+            "9221409.65": 1451140.175,
+            "485337.35": NaN,
+            "297558.334747945": NaN,
+            "9409188.66525205": NaN,
+            "324205.3498": NaN,
+            "9084983.31545206": NaN,
+            "3242": NaN,
+            "214": NaN,
+            "190082.040704658": NaN,
+            "8894901.2747474": NaN
+          }
+        ]
+      },
+      "Sheet1": {
+        "headers": [
+          "0.00249"
+        ],
+        "dtypes": {
+          "0.00249": "float64"
+        },
+        "row_count": 1,
+        "sample_rows": [
+          {
+            "0.00249": 0.00249
+          }
+        ]
+      }
+    },
+    "original_file_path": "uploads/20250822_134221_Dynamic_Provisional_Balance_Sheet_Oct_24_11UA.xlsx",
+    "normalized_file_path": "uploads/normalized/20250822_134221_Dynamic_Provisional_Balance_Sheet_Oct_24_11UA__normalized.xlsx"
+  },
+  "source_path": "uploads/normalized/20250822_134221_Dynamic_Provisional_Balance_Sheet_Oct_24_11UA__normalized.xlsx"
+}

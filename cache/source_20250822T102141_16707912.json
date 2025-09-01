@@ -1,0 +1,1018 @@
+{
+  "id": "source_20250822T102141_16707912",
+  "kind": "source",
+  "created_at": "2025-08-22T10:21:41.086777Z",
+  "payload": {
+    "file_path": "uploads/normalized/20250822_155140_Balance_Sheet-Nov_24_BLP_11UA__normalized.xlsx",
+    "sheets": {
+      "P&L": {
+        "headers": [
+          "Particulars",
+          "Unnamed: 1",
+          "Note No.",
+          "As at November30",
+          "As at March 31,"
+        ],
+        "dtypes": {
+          "Particulars": "object",
+          "Unnamed: 1": "object",
+          "Note No.": "float64",
+          "As at November30": "float64",
+          "As at March 31,": "float64"
+        },
+        "row_count": 31,
+        "sample_rows": [
+          {
+            "Particulars": null,
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "I",
+            "Unnamed: 1": "Revenue from operations (Gross)",
+            "Note No.": 15.0,
+            "As at November30": 639465915.73,
+            "As at March 31,": 154609064.88
+          },
+          {
+            "Particulars": "II",
+            "Unnamed: 1": "Other Income",
+            "Note No.": 16.0,
+            "As at November30": 206269.0,
+            "As at March 31,": 2886184.48
+          },
+          {
+            "Particulars": "III",
+            "Unnamed: 1": "Total Revenue",
+            "Note No.": NaN,
+            "As at November30": 639672184.73,
+            "As at March 31,": 157495249.36
+          },
+          {
+            "Particulars": "IV",
+            "Unnamed: 1": "Expenses:",
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Cost of good Sold",
+            "Note No.": 17.0,
+            "As at November30": 147077161.0,
+            "As at March 31,": 36800839.90000001
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Employee Benefit Expense",
+            "Note No.": 18.0,
+            "As at November30": 30586463.64,
+            "As at March 31,": 33846646.6
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Finance Cost",
+            "Note No.": 19.0,
+            "As at November30": 195378.41,
+            "As at March 31,": 120261.4
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Depreciation and Amortisation expenses",
+            "Note No.": 10.0,
+            "As at November30": 270020.8510877626,
+            "As at March 31,": 485249.0810522374
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Other expenses",
+            "Note No.": 20.0,
+            "As at November30": 398955380.26,
+            "As at March 31,": 135242017.44
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Total Expenses",
+            "Note No.": NaN,
+            "As at November30": 577084404.1610878,
+            "As at March 31,": 206495014.4210522
+          },
+          {
+            "Particulars": "V",
+            "Unnamed: 1": "Profit before tax, Prior Period Items and Exceptional items",
+            "Note No.": NaN,
+            "As at November30": 62587780.56891227,
+            "As at March 31,": -48999765.06105229
+          },
+          {
+            "Particulars": "VI",
+            "Unnamed: 1": "Prior Period Expenses/(Income)",
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "VII",
+            "Unnamed: 1": "Profit before tax and Exceptional items",
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "VIII",
+            "Unnamed: 1": "Impairment of Property, Plant and Equipment",
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "IX",
+            "Unnamed: 1": "Profit before tax",
+            "Note No.": NaN,
+            "As at November30": 30586463.64,
+            "As at March 31,": -48999765.06105229
+          },
+          {
+            "Particulars": "X",
+            "Unnamed: 1": "Tax expense:",
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Current tax",
+            "Note No.": NaN,
+            "As at November30": 0.0,
+            "As at March 31,": 0.0
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Earlier Year Tax",
+            "Note No.": NaN,
+            "As at November30": 0.0,
+            "As at March 31,": 0.0
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Deferred tax",
+            "Note No.": NaN,
+            "As at November30": 0.0,
+            "As at March 31,": 0.0
+          },
+          {
+            "Particulars": "IX",
+            "Unnamed: 1": "Profit for the period",
+            "Note No.": NaN,
+            "As at November30": 47576622.13891232,
+            "As at March 31,": -48999765.06105229
+          },
+          {
+            "Particulars": "X",
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "Significant Accounting Policies",
+            "Unnamed: 1": null,
+            "Note No.": 2.1,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "The accompanying notes are an integral part of the financial statements.",
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "As per our report of even date attached.",
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "For KPMR & Co.",
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "Chartered Accountants.",
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "Firm Registration No. 104497W",
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "CA Rishika Khandelwal",
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "Partner",
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "M. No.",
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          }
+        ]
+      },
+      "BS": {
+        "headers": [
+          "Unnamed: 0",
+          "Unnamed: 1",
+          "Unnamed: 2",
+          "-1.087842974811792e-06",
+          "-0.001000000003841706",
+          "-0.00108790397644043",
+          "-2.000000014901161"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "object",
+          "Unnamed: 1": "object",
+          "Unnamed: 2": "float64",
+          "-1.087842974811792e-06": "float64",
+          "-0.001000000003841706": "float64",
+          "-0.00108790397644043": "float64",
+          "-2.000000014901161": "float64"
+        },
+        "row_count": 41,
+        "sample_rows": [
+          {
+            "Unnamed: 0": "BAYPURE LIFESTYLE PRIVATE LIMITED",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "(CIN:U51909KA2020PTC133781)",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "Balance Sheet as at October 31, 2024",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "Particulars",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "I",
+            "Unnamed: 1": "EQUITY AND LIABILITIES",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": 1,
+            "Unnamed: 1": "Shareholder's Funds",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "Share Capital",
+            "Unnamed: 2": 3.0,
+            "-1.087842974811792e-06": 166.72,
+            "-0.001000000003841706": 166.82,
+            "-0.00108790397644043": 166720.0,
+            "-2.000000014901161": 166820.0
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "(b) Reserves and Surplus",
+            "Unnamed: 2": 4.0,
+            "-1.087842974811792e-06": 101291.79,
+            "-0.001000000003841706": 38704.010845536,
+            "-0.00108790397644043": 101291790.0,
+            "-2.000000014901161": 38704010.84553599
+          },
+          {
+            "Unnamed: 0": 2,
+            "Unnamed: 1": "Share application money pending allotment",
+            "Unnamed: 2": 5.0,
+            "-1.087842974811792e-06": 0.065,
+            "-0.001000000003841706": 0.065,
+            "-0.00108790397644043": 65.0,
+            "-2.000000014901161": 65.0
+          },
+          {
+            "Unnamed: 0": 3,
+            "Unnamed: 1": "Non Current Liabilities",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "Long Term Provisions",
+            "Unnamed: 2": 6.0,
+            "-1.087842974811792e-06": 791.324,
+            "-0.001000000003841706": 790.479,
+            "-0.00108790397644043": 791324.0,
+            "-2.000000014901161": 790479.0
+          },
+          {
+            "Unnamed: 0": 4,
+            "Unnamed: 1": "Current Liabilities",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "(a) Trade Payables",
+            "Unnamed: 2": 7.0,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "- To Micro, Small and Medium Enterprises",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": 0.0,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": 0.0,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "- To Other than Micro, Small and Medium Enterprises",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": 74914.50637999993,
+            "-0.001000000003841706": 24123.35922000001,
+            "-0.00108790397644043": 74914506.37999994,
+            "-2.000000014901161": 24123359.22000001
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "(b) Short-term provisions",
+            "Unnamed: 2": 8.0,
+            "-1.087842974811792e-06": 1150.311,
+            "-0.001000000003841706": 4373.14616,
+            "-0.00108790397644043": 1150311.0,
+            "-2.000000014901161": 4373146.16
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "(c) Other Current Liabilities",
+            "Unnamed: 2": 9.0,
+            "-1.087842974811792e-06": 158221.20471,
+            "-0.001000000003841706": 7216.83809,
+            "-0.00108790397644043": 158221204.71,
+            "-2.000000014901161": 7216838.09
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "Total",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": 336535.92109,
+            "-0.001000000003841706": 75374.71831553601,
+            "-0.00108790397644043": 336535921.0899999,
+            "-2.000000014901161": 75374718.315536
+          },
+          {
+            "Unnamed: 0": "II",
+            "Unnamed: 1": "ASSETS",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": 1,
+            "Unnamed: 1": "Non-current assets",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "(a) Property, Plant and Equiments and Intangible Assets",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "Property, Plant and Equipments",
+            "Unnamed: 2": 10.0,
+            "-1.087842974811792e-06": 690.7561955360726,
+            "-0.001000000003841706": 960.7870455360726,
+            "-0.00108790397644043": 690766.1955360726,
+            "-2.000000014901161": 960787.0455360726
+          },
+          {
+            "Unnamed: 0": 2,
+            "Unnamed: 1": "Current assets",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "(a) Closing Stock",
+            "Unnamed: 2": 10.0,
+            "-1.087842974811792e-06": 66529.897,
+            "-0.001000000003841706": 18983.774,
+            "-0.00108790397644043": 66529897.0,
+            "-2.000000014901161": 18983774.0
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "(b) Short Term Loans & Advances",
+            "Unnamed: 2": 11.0,
+            "-1.087842974811792e-06": 29245.496,
+            "-0.001000000003841706": 31576.461,
+            "-0.00108790397644043": 29245496.0,
+            "-2.000000014901161": 31576461.0
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "(c) Trade Receivables",
+            "Unnamed: 2": 12.0,
+            "-1.087842974811792e-06": 69358.78159891219,
+            "-0.001000000003841706": 7150.63722,
+            "-0.00108790397644043": 69358781.5989122,
+            "-2.000000014901161": 7150637.22
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "(d) Cash and Bank Balances",
+            "Unnamed: 2": 13.0,
+            "-1.087842974811792e-06": 30897.874,
+            "-0.001000000003841706": 3926.66868,
+            "-0.00108790397644043": 30897874.0,
+            "-2.000000014901161": 3926668.68
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "(e) Other Current assets",
+            "Unnamed: 2": 14.0,
+            "-1.087842974811792e-06": 139813.1057,
+            "-0.001000000003841706": 12776.38976000001,
+            "-0.00108790397644043": 139813105.7,
+            "-2.000000014901161": 12776389.76000001
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "Total",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": 336535.9104944483,
+            "-0.001000000003841706": 75374.71770553608,
+            "-0.00108790397644043": 336535920.4944483,
+            "-2.000000014901161": 75374717.70553607
+          },
+          {
+            "Unnamed: 0": "Significant Accounting Policies",
+            "Unnamed: 1": null,
+            "Unnamed: 2": 2.0,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": 0.00108790397644043,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "The accompanying notes are an integral part of the financial statements.",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "As per our report of even date attached.",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "For KPMR & Co.",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "Chartered Accountants.",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "Firm Registration No. 104497W",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "CA Rishika Khandelwal",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "Partner",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "M. No.",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "Place : Mumbai",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "Date : 1st September, 2023",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          }
+        ]
+      },
+      "Notes BS and P&L": {
+        "headers": [
+          "Unnamed: 0",
+          "Unnamed: 1",
+          "Unnamed: 2",
+          "2024"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "float64",
+          "Unnamed: 1": "object",
+          "Unnamed: 2": "object",
+          "2024": "float64"
+        },
+        "row_count": 83,
+        "sample_rows": [
+          {
+            "Unnamed: 0": 4.0,
+            "Unnamed: 1": "Reserves & Surplus",
+            "Unnamed: 2": null,
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": "(a)",
+            "Unnamed: 2": "Security Premium",
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Opening Balance",
+            "2024": 38704.010845536
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Add: Premium on issue of Shares during the year",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Closing Balance",
+            "2024": 38704.010845536
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": "(b)",
+            "Unnamed: 2": "Surplus in Statement of Profit & Loss",
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Opening Balance",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Add: Profit for the year",
+            "2024": 47576.62213891232
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Closing Balance",
+            "2024": 47576.62213891232
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Opening Balance",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Add: Additions/(Deductions) during the year",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Closing Balance",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Total (a+b+c)",
+            "2024": 86280.63298444831
+          },
+          {
+            "Unnamed: 0": 5.0,
+            "Unnamed: 1": "Share Application Money pending allotment",
+            "Unnamed: 2": null,
+            "2024": 0.065
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": null,
+            "2024": 0.065
+          },
+          {
+            "Unnamed: 0": 6.0,
+            "Unnamed: 1": "Non Current Liabilities",
+            "Unnamed: 2": null,
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Long Term Provisions(Provision for Gratuity)",
+            "2024": 791.324
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": null,
+            "2024": 790.479
+          },
+          {
+            "Unnamed: 0": 7.0,
+            "Unnamed: 1": "Trade Payables",
+            "Unnamed: 2": null,
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "For Goods and Services",
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Due to Micro and Small Enterprises",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Due to Other Enterprises",
+            "2024": 74914.50637999993
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Total",
+            "2024": 74914.50637999993
+          },
+          {
+            "Unnamed: 0": 8.0,
+            "Unnamed: 1": "Short Term Provisions",
+            "Unnamed: 2": null,
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": "(a)",
+            "Unnamed: 2": "Others",
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "i)Provision for Damaged Goods",
+            "2024": 1212.57
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "ii) Provision for Gratuity",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "ii) Provision for Expenses",
+            "2024": -62.259
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": null,
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Total",
+            "2024": 1150.311
+          },
+          {
+            "Unnamed: 0": 9.0,
+            "Unnamed: 1": "Other Current Liabilities",
+            "Unnamed: 2": null,
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Duties and Tax Payable",
+            "2024": 131875.97339
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Creditor for Expenses",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Advance from Customers",
+            "2024": 5133.071400000001
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Bank Overdraft",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Others",
+            "2024": 21212.15992
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Total",
+            "2024": 158221.20471
+          },
+          {
+            "Unnamed: 0": 10.0,
+            "Unnamed: 1": "Inventories",
+            "Unnamed: 2": null,
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Finished Goods",
+            "2024": 56258.223
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Packaging Material",
+            "2024": 5800.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Raw Material",
+            "2024": 500.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Stock-in-Transit",
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Total",
+            "2024": 62558.223
+          },
+          {
+            "Unnamed: 0": 11.0,
+            "Unnamed: 1": "Short Term Loans & Advances",
+            "Unnamed: 2": null,
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Deposits",
+            "2024": 29235.496
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Others",
+            "2024": 10.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Total",
+            "2024": 29245.496
+          },
+          {
+            "Unnamed: 0": 12.0,
+            "Unnamed: 1": "Trade Receivables",
+            "Unnamed: 2": null,
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Over six months from the date they were due for payment",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Others",
+            "2024": 69358.78159891219
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Total",
+            "2024": 69358.78159891219
+          },
+          {
+            "Unnamed: 0": 13.0,
+            "Unnamed: 1": "Cash & Bank Balances",
+            "Unnamed: 2": null,
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": "(a)",
+            "Unnamed: 2": "Cash and Cash equivalents",
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "i) Balances with Banks in Current Accounts",
+            "2024": 19858.39158
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "ii) Deposits with maturity of less than 3 Months",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Total",
+            "2024": 19858.39158
+          },
+          {
+            "Unnamed: 0": 14.0,
+            "Unnamed: 1": "Other Current assets",
+            "Unnamed: 2": null,
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Balance with revenue authorities",
+            "2024": 132013.3861
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Tax Deducted at Source",
+            "2024": 2866.07087
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Interest Receivable",
+            "2024": 258.215
+          }
+        ]
+      }
+    },
+    "original_file_path": "uploads/20250822_155140_Balance_Sheet-Nov_24_BLP_11UA.xlsx",
+    "normalized_file_path": "uploads/normalized/20250822_155140_Balance_Sheet-Nov_24_BLP_11UA__normalized.xlsx"
+  },
+  "source_path": "uploads/normalized/20250822_155140_Balance_Sheet-Nov_24_BLP_11UA__normalized.xlsx"
+}

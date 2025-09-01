@@ -1,0 +1,64 @@
+{
+  "sheets": {
+    "P&L": [],
+    "BS": [
+      {
+        "Particulars": "(a) Equity share capital",
+        "2024": 5000000.0
+      },
+      {
+        "Particulars": "Equity",
+        "2024": 79930375.18
+      },
+      {
+        "Particulars": "(i)borrowings",
+        "2024": 286267934.18
+      },
+      {
+        "Particulars": "(i)borrowings",
+        "2024": 143177089.01
+      },
+      {
+        "Particulars": "(ii) trade payables",
+        "2024": 427797173.87
+      },
+      {
+        "Particulars": "Assets",
+        "2024": 108158.0
+      },
+      {
+        "Particulars": "(a) inventories",
+        "2024": 34154874.0
+      },
+      {
+        "Particulars": "(ii) trade receivables",
+        "2024": 683752666.37
+      },
+      {
+        "Particulars": "(iii) cash and cash equivalents",
+        "2024": 6475993.92
+      },
+      {
+        "Particulars": "(a) property, plant and equipment",
+        "2024": 35534742.31
+      },
+      {
+        "Particulars": "(a) property, plant and equipment",
+        "2024": 31963.61
+      },
+      {
+        "Particulars": "(b) other current liabilities",
+        "2024": 14114271.76
+      },
+      {
+        "Particulars": "Total Assets",
+        "2024": 886798025.25
+      },
+      {
+        "Particulars": "Total Equity and Liabilities",
+        "2024": 886798025.25
+      }
+    ],
+    "Cash Flow": []
+  }
+}

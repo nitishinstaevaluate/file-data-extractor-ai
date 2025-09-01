@@ -1,0 +1,292 @@
+{
+  "id": "source_20250822T100109_01a2e73d",
+  "kind": "source",
+  "created_at": "2025-08-22T10:01:09.830376Z",
+  "payload": {
+    "file_path": "uploads/normalized/20250822_153109_Balance_Sheet-Nov_24_BLP_11UA__normalized.xlsx",
+    "sheets": {
+      "P&L": {
+        "headers": [
+          "Particulars",
+          "Unnamed: 1",
+          "Note No.",
+          "As at November30",
+          "As at March 31,"
+        ],
+        "dtypes": {
+          "Particulars": "object",
+          "Unnamed: 1": "object",
+          "Note No.": "float64",
+          "As at November30": "float64",
+          "As at March 31,": "float64"
+        },
+        "row_count": 31,
+        "sample_rows": [
+          {
+            "Particulars": null,
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "I",
+            "Unnamed: 1": "Revenue from operations (Gross)",
+            "Note No.": 15.0,
+            "As at November30": 639465915.73,
+            "As at March 31,": 154609064.88
+          },
+          {
+            "Particulars": "II",
+            "Unnamed: 1": "Other Income",
+            "Note No.": 16.0,
+            "As at November30": 206269.0,
+            "As at March 31,": 2886184.48
+          },
+          {
+            "Particulars": "III",
+            "Unnamed: 1": "Total Revenue",
+            "Note No.": NaN,
+            "As at November30": 639672184.73,
+            "As at March 31,": 157495249.36
+          },
+          {
+            "Particulars": "IV",
+            "Unnamed: 1": "Expenses:",
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Cost of good Sold",
+            "Note No.": 17.0,
+            "As at November30": 147077161.0,
+            "As at March 31,": 36800839.90000001
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Employee Benefit Expense",
+            "Note No.": 18.0,
+            "As at November30": 30586463.64,
+            "As at March 31,": 33846646.6
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Finance Cost",
+            "Note No.": 19.0,
+            "As at November30": 195378.41,
+            "As at March 31,": 120261.4
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Depreciation and Amortisation expenses",
+            "Note No.": 10.0,
+            "As at November30": 270020.8510877626,
+            "As at March 31,": 485249.0810522374
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Other expenses",
+            "Note No.": 20.0,
+            "As at November30": 398955380.26,
+            "As at March 31,": 135242017.44
+          }
+        ]
+      },
+      "BS": {
+        "headers": [
+          "Unnamed: 0",
+          "Unnamed: 1",
+          "Unnamed: 2",
+          "-1.087842974811792e-06",
+          "-0.001000000003841706",
+          "-0.00108790397644043",
+          "-2.000000014901161"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "object",
+          "Unnamed: 1": "object",
+          "Unnamed: 2": "float64",
+          "-1.087842974811792e-06": "float64",
+          "-0.001000000003841706": "float64",
+          "-0.00108790397644043": "float64",
+          "-2.000000014901161": "float64"
+        },
+        "row_count": 41,
+        "sample_rows": [
+          {
+            "Unnamed: 0": "BAYPURE LIFESTYLE PRIVATE LIMITED",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "(CIN:U51909KA2020PTC133781)",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "Balance Sheet as at October 31, 2024",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "Particulars",
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": null,
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": "I",
+            "Unnamed: 1": "EQUITY AND LIABILITIES",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": 1,
+            "Unnamed: 1": "Shareholder's Funds",
+            "Unnamed: 2": NaN,
+            "-1.087842974811792e-06": NaN,
+            "-0.001000000003841706": NaN,
+            "-0.00108790397644043": NaN,
+            "-2.000000014901161": NaN
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "Share Capital",
+            "Unnamed: 2": 3.0,
+            "-1.087842974811792e-06": 166.72,
+            "-0.001000000003841706": 166.82,
+            "-0.00108790397644043": 166720.0,
+            "-2.000000014901161": 166820.0
+          },
+          {
+            "Unnamed: 0": null,
+            "Unnamed: 1": "(b) Reserves and Surplus",
+            "Unnamed: 2": 4.0,
+            "-1.087842974811792e-06": 101291.79,
+            "-0.001000000003841706": 38704.010845536,
+            "-0.00108790397644043": 101291790.0,
+            "-2.000000014901161": 38704010.84553599
+          },
+          {
+            "Unnamed: 0": 2,
+            "Unnamed: 1": "Share application money pending allotment",
+            "Unnamed: 2": 5.0,
+            "-1.087842974811792e-06": 0.065,
+            "-0.001000000003841706": 0.065,
+            "-0.00108790397644043": 65.0,
+            "-2.000000014901161": 65.0
+          }
+        ]
+      },
+      "Notes BS and P&L": {
+        "headers": [
+          "Unnamed: 0",
+          "Unnamed: 1",
+          "Unnamed: 2",
+          "2024"
+        ],
+        "dtypes": {
+          "Unnamed: 0": "float64",
+          "Unnamed: 1": "object",
+          "Unnamed: 2": "object",
+          "2024": "float64"
+        },
+        "row_count": 83,
+        "sample_rows": [
+          {
+            "Unnamed: 0": 4.0,
+            "Unnamed: 1": "Reserves & Surplus",
+            "Unnamed: 2": null,
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": "(a)",
+            "Unnamed: 2": "Security Premium",
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Opening Balance",
+            "2024": 38704.010845536
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Add: Premium on issue of Shares during the year",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Closing Balance",
+            "2024": 38704.010845536
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": "(b)",
+            "Unnamed: 2": "Surplus in Statement of Profit & Loss",
+            "2024": NaN
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Opening Balance",
+            "2024": 0.0
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Add: Profit for the year",
+            "2024": 47576.62213891232
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Closing Balance",
+            "2024": 47576.62213891232
+          },
+          {
+            "Unnamed: 0": NaN,
+            "Unnamed: 1": null,
+            "Unnamed: 2": "Opening Balance",
+            "2024": 0.0
+          }
+        ]
+      }
+    },
+    "original_file_path": "uploads/20250822_153109_Balance_Sheet-Nov_24_BLP_11UA.xlsx",
+    "normalized_file_path": "uploads/normalized/20250822_153109_Balance_Sheet-Nov_24_BLP_11UA__normalized.xlsx"
+  },
+  "source_path": "uploads/normalized/20250822_153109_Balance_Sheet-Nov_24_BLP_11UA__normalized.xlsx"
+}

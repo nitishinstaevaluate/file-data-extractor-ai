@@ -1,0 +1,158 @@
+2025-08-21 12:36:05,530 - root - INFO - OpenAI client initialized successfully (provider: openai)
+2025-08-21 12:36:05,530 - root - WARNING - Anthropic client not initialized: anthropic SDK not installed. pip install anthropic>=0.33.0
+2025-08-21 12:36:05,536 - root - INFO - Excel processor initialized successfully
+2025-08-21 12:36:05,538 - root - INFO - Starting Flask application
+2025-08-21 12:36:05,574 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.199:5001
+2025-08-21 12:36:05,575 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 12:36:05,576 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 12:36:06,361 - root - INFO - OpenAI client initialized successfully (provider: openai)
+2025-08-21 12:36:06,361 - root - WARNING - Anthropic client not initialized: anthropic SDK not installed. pip install anthropic>=0.33.0
+2025-08-21 12:36:06,367 - root - INFO - Excel processor initialized successfully
+2025-08-21 12:36:06,369 - root - INFO - Starting Flask application
+2025-08-21 12:36:06,384 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 12:36:06,396 - werkzeug - INFO -  * Debugger PIN: 317-345-074
+2025-08-21 12:36:11,119 - root - INFO - Request: GET http://127.0.0.1:5001/ from 127.0.0.1
+2025-08-21 12:36:11,123 - root - INFO - Response: 200 for GET http://127.0.0.1:5001/
+2025-08-21 12:36:11,123 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:36:11] "GET / HTTP/1.1" 200 -
+2025-08-21 12:36:11,869 - root - INFO - Request: GET http://127.0.0.1:5001/favicon.ico from 127.0.0.1
+2025-08-21 12:36:11,871 - root - INFO - Response: 404 for GET http://127.0.0.1:5001/favicon.ico
+2025-08-21 12:36:11,871 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:36:11] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-21 12:36:14,818 - root - INFO - Request: GET http://127.0.0.1:5001/health from 127.0.0.1
+2025-08-21 12:36:14,819 - root - INFO - Health check endpoint accessed
+2025-08-21 12:36:14,819 - root - INFO - Response: 200 for GET http://127.0.0.1:5001/health
+2025-08-21 12:36:14,820 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:36:14] "GET /health HTTP/1.1" 200 -
+2025-08-21 12:36:27,254 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/source from 127.0.0.1
+2025-08-21 12:36:27,362 - excel_processor - INFO - Extracting source metadata from: uploads/normalized/20250821_123627_Aesthetic_Limited-_Projection_3__normalized.xlsx
+2025-08-21 12:36:27,420 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/source
+2025-08-21 12:36:27,420 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:36:27] "POST /api/upload/source HTTP/1.1" 200 -
+2025-08-21 12:36:58,741 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/template from 127.0.0.1
+2025-08-21 12:36:58,746 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250821_123658_Template-1751197782855.xlsx
+2025-08-21 12:36:58,793 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/template
+2025-08-21 12:36:58,793 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:36:58] "POST /api/upload/template HTTP/1.1" 200 -
+2025-08-21 12:37:01,183 - root - INFO - Request: POST http://127.0.0.1:5001/api/map from 127.0.0.1
+2025-08-21 12:37:01,263 - excel_processor - INFO - [LLM] mapping start; debug=debug/mapping_20250821_123701_331795
+2025-08-21 12:37:03,234 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2025-08-21 12:37:03,249 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:37:03] "[35m[1mPOST /api/map HTTP/1.1[0m" 500 -
+2025-08-21 12:42:11,275 - root - INFO - OpenAI client initialized successfully (provider: openai)
+2025-08-21 12:42:11,275 - root - WARNING - Anthropic client not initialized: anthropic SDK not installed. pip install anthropic>=0.33.0
+2025-08-21 12:42:11,281 - root - INFO - Excel processor initialized successfully
+2025-08-21 12:42:11,283 - root - INFO - Starting Flask application
+2025-08-21 12:42:11,314 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.199:5001
+2025-08-21 12:42:11,314 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 12:42:11,315 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 12:42:12,142 - root - INFO - OpenAI client initialized successfully (provider: openai)
+2025-08-21 12:42:12,142 - root - WARNING - Anthropic client not initialized: anthropic SDK not installed. pip install anthropic>=0.33.0
+2025-08-21 12:42:12,147 - root - INFO - Excel processor initialized successfully
+2025-08-21 12:42:12,149 - root - INFO - Starting Flask application
+2025-08-21 12:42:12,168 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 12:42:12,180 - werkzeug - INFO -  * Debugger PIN: 317-345-074
+2025-08-21 12:42:17,724 - root - INFO - Request: GET http://127.0.0.1:5001/ from 127.0.0.1
+2025-08-21 12:42:17,731 - root - INFO - Response: 200 for GET http://127.0.0.1:5001/
+2025-08-21 12:42:17,732 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:42:17] "GET / HTTP/1.1" 200 -
+2025-08-21 12:42:19,201 - root - INFO - Request: GET http://127.0.0.1:5001/health from 127.0.0.1
+2025-08-21 12:42:19,201 - root - INFO - Health check endpoint accessed
+2025-08-21 12:42:19,201 - root - INFO - Response: 200 for GET http://127.0.0.1:5001/health
+2025-08-21 12:42:19,202 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:42:19] "GET /health HTTP/1.1" 200 -
+2025-08-21 12:42:24,494 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/source from 127.0.0.1
+2025-08-21 12:42:24,664 - excel_processor - INFO - Extracting source metadata from: uploads/normalized/20250821_124224_Template-1751197782855__normalized.xlsx
+2025-08-21 12:42:24,695 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/source
+2025-08-21 12:42:24,696 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:42:24] "POST /api/upload/source HTTP/1.1" 200 -
+2025-08-21 12:42:34,553 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/template from 127.0.0.1
+2025-08-21 12:42:34,556 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250821_124234_Template-1751197782855.xlsx
+2025-08-21 12:42:34,593 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/template
+2025-08-21 12:42:34,593 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:42:34] "POST /api/upload/template HTTP/1.1" 200 -
+2025-08-21 12:42:50,022 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/source from 127.0.0.1
+2025-08-21 12:42:50,113 - excel_processor - INFO - Extracting source metadata from: uploads/normalized/20250821_124250_Aesthetic_Limited-_Projection_3__normalized.xlsx
+2025-08-21 12:42:50,130 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/source
+2025-08-21 12:42:50,130 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:42:50] "POST /api/upload/source HTTP/1.1" 200 -
+2025-08-21 12:42:54,718 - root - INFO - Request: POST http://127.0.0.1:5001/api/map from 127.0.0.1
+2025-08-21 12:42:54,775 - excel_processor - INFO - [LLM] mapping start; debug=debug/mapping_20250821_124254_868912
+2025-08-21 12:42:55,923 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-21 12:42:55,925 - openai._base_client - INFO - Retrying request to /chat/completions in 0.413547 seconds
+2025-08-21 12:42:57,440 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-21 12:42:57,444 - openai._base_client - INFO - Retrying request to /chat/completions in 0.934172 seconds
+2025-08-21 12:42:59,521 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-21 12:42:59,539 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:42:59] "[35m[1mPOST /api/map HTTP/1.1[0m" 500 -
+2025-08-21 12:46:55,174 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-08-21 12:46:55,174 - root - WARNING - Anthropic client not initialized: anthropic SDK not installed. pip install anthropic>=0.33.0
+2025-08-21 12:46:55,179 - root - INFO - Excel processor initialized successfully
+2025-08-21 12:46:55,181 - root - INFO - Starting Flask application
+2025-08-21 12:47:21,735 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-08-21 12:47:21,736 - root - WARNING - Anthropic client not initialized: anthropic SDK not installed. pip install anthropic>=0.33.0
+2025-08-21 12:47:21,741 - root - INFO - Excel processor initialized successfully
+2025-08-21 12:47:21,743 - root - INFO - Starting Flask application
+2025-08-21 12:47:21,771 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.199:5001
+2025-08-21 12:47:21,771 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 12:47:21,772 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 12:47:22,502 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-08-21 12:47:22,502 - root - WARNING - Anthropic client not initialized: anthropic SDK not installed. pip install anthropic>=0.33.0
+2025-08-21 12:47:22,507 - root - INFO - Excel processor initialized successfully
+2025-08-21 12:47:22,509 - root - INFO - Starting Flask application
+2025-08-21 12:47:22,525 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 12:47:22,532 - werkzeug - INFO -  * Debugger PIN: 317-345-074
+2025-08-21 12:47:28,309 - root - INFO - Request: GET http://127.0.0.1:5001/ from 127.0.0.1
+2025-08-21 12:47:28,314 - root - INFO - Response: 200 for GET http://127.0.0.1:5001/
+2025-08-21 12:47:28,315 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:47:28] "GET / HTTP/1.1" 200 -
+2025-08-21 12:47:48,687 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/source from 127.0.0.1
+2025-08-21 12:47:48,785 - excel_processor - INFO - Extracting source metadata from: uploads/normalized/20250821_124748_Aesthetic_Limited-_Projection_3__normalized.xlsx
+2025-08-21 12:47:48,829 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/source
+2025-08-21 12:47:48,829 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:47:48] "POST /api/upload/source HTTP/1.1" 200 -
+2025-08-21 12:47:49,889 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/template from 127.0.0.1
+2025-08-21 12:47:49,891 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250821_124749_Template-1751197782855.xlsx
+2025-08-21 12:47:49,919 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/template
+2025-08-21 12:47:49,919 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:47:49] "POST /api/upload/template HTTP/1.1" 200 -
+2025-08-21 12:47:51,306 - root - INFO - Request: POST http://127.0.0.1:5001/api/map from 127.0.0.1
+2025-08-21 12:47:51,361 - excel_processor - INFO - [LLM] mapping start; debug=debug/mapping_20250821_124751_482901
+2025-08-21 12:48:05,464 - httpx - INFO - HTTP Request: POST https://pavingptai.openai.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-02-15-preview "HTTP/1.1 200 OK"
+2025-08-21 12:48:05,546 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250821_124749_Template-1751197782855.xlsx
+2025-08-21 12:48:05,577 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/map
+2025-08-21 12:48:05,577 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 12:48:05] "POST /api/map HTTP/1.1" 200 -
+2025-08-21 17:46:01,869 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-08-21 17:46:01,869 - root - WARNING - Anthropic client not initialized: anthropic SDK not installed. pip install anthropic>=0.33.0
+2025-08-21 17:46:01,874 - root - INFO - Excel processor initialized successfully
+2025-08-21 17:46:01,876 - root - INFO - Starting Flask application
+2025-08-21 17:46:01,907 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.199:5001
+2025-08-21 17:46:01,907 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-21 17:46:01,908 - werkzeug - INFO -  * Restarting with stat
+2025-08-21 17:46:02,662 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-08-21 17:46:02,662 - root - WARNING - Anthropic client not initialized: anthropic SDK not installed. pip install anthropic>=0.33.0
+2025-08-21 17:46:02,667 - root - INFO - Excel processor initialized successfully
+2025-08-21 17:46:02,669 - root - INFO - Starting Flask application
+2025-08-21 17:46:02,685 - werkzeug - WARNING -  * Debugger is active!
+2025-08-21 17:46:02,693 - werkzeug - INFO -  * Debugger PIN: 317-345-074
+2025-08-21 17:46:07,319 - root - INFO - Request: GET http://127.0.0.1:5001/ from 127.0.0.1
+2025-08-21 17:46:07,327 - root - INFO - Response: 200 for GET http://127.0.0.1:5001/
+2025-08-21 17:46:07,330 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 17:46:07] "GET / HTTP/1.1" 200 -
+2025-08-21 17:46:07,549 - root - INFO - Request: GET http://127.0.0.1:5001/favicon.ico from 127.0.0.1
+2025-08-21 17:46:07,550 - root - INFO - Response: 404 for GET http://127.0.0.1:5001/favicon.ico
+2025-08-21 17:46:07,550 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 17:46:07] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-21 17:46:09,321 - root - INFO - Request: GET http://127.0.0.1:5001/health from 127.0.0.1
+2025-08-21 17:46:09,321 - root - INFO - Health check endpoint accessed
+2025-08-21 17:46:09,321 - root - INFO - Response: 200 for GET http://127.0.0.1:5001/health
+2025-08-21 17:46:09,322 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 17:46:09] "GET /health HTTP/1.1" 200 -
+2025-08-21 17:46:26,758 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/source from 127.0.0.1
+2025-08-21 17:46:26,858 - excel_processor - INFO - Extracting source metadata from: uploads/normalized/20250821_174626_Aesthetic_Limited-_Projection_3__normalized.xlsx
+2025-08-21 17:46:26,903 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/source
+2025-08-21 17:46:26,903 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 17:46:26] "POST /api/upload/source HTTP/1.1" 200 -
+2025-08-21 17:46:37,521 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/template from 127.0.0.1
+2025-08-21 17:46:37,523 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250821_174637_Template-1751197782855.xlsx
+2025-08-21 17:46:37,562 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/template
+2025-08-21 17:46:37,562 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 17:46:37] "POST /api/upload/template HTTP/1.1" 200 -
+2025-08-21 17:46:41,034 - root - INFO - Request: POST http://127.0.0.1:5001/api/map from 127.0.0.1
+2025-08-21 17:46:41,094 - excel_processor - INFO - [LLM] mapping start; debug=debug/mapping_20250821_174641_896426
+2025-08-21 17:46:57,455 - httpx - INFO - HTTP Request: POST https://pavingptai.openai.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-02-15-preview "HTTP/1.1 200 OK"
+2025-08-21 17:46:57,559 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250821_174637_Template-1751197782855.xlsx
+2025-08-21 17:46:57,587 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/map
+2025-08-21 17:46:57,588 - werkzeug - INFO - 127.0.0.1 - - [21/Aug/2025 17:46:57] "POST /api/map HTTP/1.1" 200 -

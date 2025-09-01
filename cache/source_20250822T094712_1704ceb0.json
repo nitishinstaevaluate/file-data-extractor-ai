@@ -1,0 +1,14 @@
+{
+  "id": "source_20250822T094712_1704ceb0",
+  "kind": "source",
+  "created_at": "2025-08-22T09:47:12.577509Z",
+  "payload": {
+    "file_path": "uploads/20250822_151712_BAL-SHEET_KPE_FY_23-24.pdf",
+    "sheets": {},
+    "pdf_text": "",
+    "pages": 0,
+    "original_file_path": "uploads/20250822_151712_BAL-SHEET_KPE_FY_23-24.pdf",
+    "normalized_file_path": "uploads/20250822_151712_BAL-SHEET_KPE_FY_23-24.pdf"
+  },
+  "source_path": "uploads/20250822_151712_BAL-SHEET_KPE_FY_23-24.pdf"
+}

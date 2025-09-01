@@ -1,0 +1,400 @@
+{
+  "id": "source_20250821T071224_ddc6b82c",
+  "kind": "source",
+  "created_at": "2025-08-21T07:12:24.695006Z",
+  "payload": {
+    "file_path": "uploads/normalized/20250821_124224_Template-1751197782855__normalized.xlsx",
+    "sheets": {
+      "P&L": {
+        "headers": [
+          "Sr no.",
+          "Particulars",
+          "2023-2024",
+          "'{{Add provisional financial date in DD-MM-YYYY}} format",
+          "2025-2026",
+          "2026-2027",
+          "2027-2028",
+          "2028-2029",
+          "2029-2030"
+        ],
+        "dtypes": {
+          "Sr no.": "object",
+          "Particulars": "object",
+          "2023-2024": "float64",
+          "'{{Add provisional financial date in DD-MM-YYYY}} format": "float64",
+          "2025-2026": "float64",
+          "2026-2027": "float64",
+          "2027-2028": "float64",
+          "2028-2029": "float64",
+          "2029-2030": "float64"
+        },
+        "row_count": 49,
+        "sample_rows": [
+          {
+            "Sr no.": null,
+            "Particulars": "Income",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Sr no.": "I",
+            "Particulars": "Revenue From Operations/Sales",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Sr no.": "II",
+            "Particulars": "Other Operating Income:",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Sr no.": "III",
+            "Particulars": "Other Non-Operating Income",
+            "2023-2024": 0.0,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Commission earned",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Investment Income",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Interest Income",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Profit on sale of property, plant & equipment",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Profit on sale of Intangible asset",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Frachise fees",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          }
+        ]
+      },
+      "BS": {
+        "headers": [
+          "Particulars",
+          "2023-2024",
+          "'{{Add provisional financial date in DD-MM-YYYY}} format",
+          "2025-2026",
+          "2026-2027",
+          "2027-2028",
+          "2028-2029",
+          "2029-2030"
+        ],
+        "dtypes": {
+          "Particulars": "object",
+          "2023-2024": "float64",
+          "'{{Add provisional financial date in DD-MM-YYYY}} format": "float64",
+          "2025-2026": "float64",
+          "2026-2027": "float64",
+          "2027-2028": "float64",
+          "2028-2029": "float64",
+          "2029-2030": "float64"
+        },
+        "row_count": 69,
+        "sample_rows": [
+          {
+            "Particulars": "Assets",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Particulars": "Non-current assets",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Particulars": "(a) property, plant and equipment",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Particulars": "(i) moveable",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Particulars": "(ii) immoveable",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Particulars": "- Land & Building",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Particulars": "- Plant & Machinery",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Particulars": "(b) capital work in progress",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Particulars": "(c) investment property",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Particulars": "(d) goodwill",
+            "2023-2024": NaN,
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          }
+        ]
+      },
+      "Cash Flow": {
+        "headers": [
+          "Sr no.",
+          "Particulars",
+          "'{{Add provisional financial date in DD-MM-YYYY}} format",
+          "2025-2026",
+          "2026-2027",
+          "2027-2028",
+          "2028-2029",
+          "2029-2030"
+        ],
+        "dtypes": {
+          "Sr no.": "object",
+          "Particulars": "object",
+          "'{{Add provisional financial date in DD-MM-YYYY}} format": "float64",
+          "2025-2026": "float64",
+          "2026-2027": "float64",
+          "2027-2028": "float64",
+          "2028-2029": "float64",
+          "2029-2030": "float64"
+        },
+        "row_count": 40,
+        "sample_rows": [
+          {
+            "Sr no.": "I",
+            "Particulars": "Operating Cash Flow:",
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Profit before Interest tax and exceptional items",
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Adjustments for:",
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Depreciation & Amortization",
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Investment income",
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Finance cost",
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Profit / (Loss) on the sale of property, plant & equipment",
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Profit / (Loss) on the sale of intangible assets",
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": 0.0,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "Working capital changes:",
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": NaN,
+            "2026-2027": NaN,
+            "2027-2028": NaN,
+            "2028-2029": NaN,
+            "2029-2030": NaN
+          },
+          {
+            "Sr no.": null,
+            "Particulars": "(Increase) / Decrease in trade and other receivables",
+            "'{{Add provisional financial date in DD-MM-YYYY}} format": NaN,
+            "2025-2026": 0.0,
+            "2026-2027": 0.0,
+            "2027-2028": 0.0,
+            "2028-2029": 0.0,
+            "2029-2030": 0.0
+          }
+        ]
+      }
+    },
+    "original_file_path": "uploads/20250821_124224_Template-1751197782855.xlsx",
+    "normalized_file_path": "uploads/normalized/20250821_124224_Template-1751197782855__normalized.xlsx"
+  },
+  "source_path": "uploads/normalized/20250821_124224_Template-1751197782855__normalized.xlsx"
+}

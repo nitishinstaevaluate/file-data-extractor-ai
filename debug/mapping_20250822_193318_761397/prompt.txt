@@ -1,0 +1,755 @@
+
+You are a financial statement mapping expert.
+
+TASK:
+- Parse the following unstructured PDF text (financial statements) and map values into the TEMPLATE rows and year columns.
+- For each TEMPLATE sheet:
+  - Use its exact label header (label_header).
+  - Only produce rows whose label equals one from required_rows.
+  - Use year_headers exactly, with numeric values only.
+
+Important parsing rules:
+- Numbers may appear with Indian digit groupings and commas (e.g., 1,23,45,678.90) or as (1,234) for negatives; convert to plain numbers.
+- If multiple periods are present (e.g., 'As at March 31, 2024', 'FY 2024-25'), align them to TEMPLATE year_headers by fiscal normalization (Apr-Mar).
+- Do not invent rows not in required_rows. If uncertain, omit.
+
+Row Glossary Hints (by sheet kind) to resolve synonyms:
+{
+  "BS": {
+    "Equity share capital": [
+      "share capital",
+      "equity capital",
+      "paid up share capital",
+      "issued capital",
+      "shareholder's funds",
+      "equity share capital"
+    ],
+    "Other equity": [
+      "reserves and surplus",
+      "retained earnings",
+      "reserves",
+      "surplus",
+      "other equity",
+      "reserves & surplus"
+    ],
+    "Non-current borrowings": [
+      "long term borrowings",
+      "long-term borrowings",
+      "term loans (non current)",
+      "noncurrent borrowings"
+    ],
+    "Current borrowings": [
+      "short-term borrowings",
+      "short term borrowings",
+      "working capital loans",
+      "cash credit"
+    ],
+    "Trade payables": [
+      "trade creditors",
+      "accounts payable",
+      "creditors"
+    ],
+    "Trade receivables": [
+      "debtors",
+      "accounts receivable",
+      "sundry debtors"
+    ],
+    "Inventories": [
+      "stock",
+      "inventory",
+      "closing stock",
+      "finished goods",
+      "wip",
+      "work in progress",
+      "closing stock of finished goods",
+      "closing stock of raw material",
+      "closing stock of packaging material"
+    ],
+    "Cash and cash equivalents": [
+      "cash and bank balances",
+      "cash at bank",
+      "cash in hand",
+      "bank balances",
+      "cash & bank balances",
+      "cash & bank"
+    ],
+    "Property, plant and equipment": [
+      "ppe",
+      "fixed assets",
+      "tangible assets",
+      "plant and machinery",
+      "property plant equipment",
+      "property, plant and equipments",
+      "property, plant and equiments and intangible assets",
+      "property plant & equipment"
+    ],
+    "Intangible assets": [
+      "intangibles",
+      "software",
+      "goodwill",
+      "intangible assets"
+    ],
+    "Capital work-in-progress": [
+      "cwip",
+      "capital work in progress"
+    ],
+    "Other current assets": [
+      "other current assets",
+      "advances",
+      "prepaid expenses",
+      "balance with revenue authorities",
+      "tax deducted at source",
+      "interest receivable",
+      "prepaid insurance",
+      "advance to suppliers"
+    ],
+    "Other current liabilities": [
+      "other current liabilities",
+      "statutory dues",
+      "duties and tax payable",
+      "creditor for expenses",
+      "advance from customers",
+      "bank overdraft",
+      "others"
+    ],
+    "Deferred tax assets (net)": [
+      "deferred tax asset",
+      "dta"
+    ],
+    "Deferred tax liabilities (net)": [
+      "deferred tax liability",
+      "dtl"
+    ],
+    "Short-term provisions": [
+      "short term provisions",
+      "provisions",
+      "provision for expenses",
+      "provision for damaged goods",
+      "provision for gratuity"
+    ],
+    "Long-term provisions": [
+      "long term provisions",
+      "provision for gratuity (non current)",
+      "non current provisions"
+    ],
+    "Other financial liabilities": [
+      "other financial liabilities (current)",
+      "creditor for expenses (current)",
+      "other payables"
+    ],
+    "Total Assets": [
+      "total of assets",
+      "total asset"
+    ],
+    "Total Equity and Liabilities": [
+      "total equity & liabilities",
+      "total liabilities and equity",
+      "total of liabilities and equity"
+    ]
+  },
+  "P&L": {
+    "Revenue from Operations": [
+      "sales",
+      "turnover",
+      "operating revenue",
+      "revenue",
+      "sale of products",
+      "revenue from operations (gross)",
+      "revenue from operations/sales"
+    ],
+    "Other Operating Income": [
+      "operating other income",
+      "other operating income"
+    ],
+    "Other Income": [
+      "non operating income",
+      "other non operating income",
+      "misc income",
+      "other non-operating income",
+      "miscellaneous income",
+      "investment income",
+      "interest income",
+      "profit on sale of property, plant & equipment",
+      "profit on sale of intangible asset",
+      "franchise fees",
+      "profit on sale of equipment",
+      "export sales"
+    ],
+    "Cost of materials consumed": [
+      "raw materials consumed",
+      "consumption of raw materials",
+      "cost of good sold",
+      "cost of goods sold",
+      "cogs"
+    ],
+    "Purchase of Stock-in-Trade": [
+      "purchase of traded goods",
+      "purchase of stock in trade"
+    ],
+    "Changes in inventories of finished goods, work-in-progress and stock-in-trade": [
+      "changes in inventories",
+      "inventory change",
+      "stock adjustments",
+      "change in stock",
+      "changes in inventory"
+    ],
+    "Employee benefits expense": [
+      "salaries and wages",
+      "staff cost",
+      "employee cost",
+      "personnel expenses",
+      "employee benefit expense"
+    ],
+    "Finance costs": [
+      "interest cost",
+      "interest expense",
+      "finance cost",
+      "finance costs"
+    ],
+    "Depreciation and amortisation expense": [
+      "depreciation",
+      "amortization",
+      "depreciation & amortization",
+      "depreciation and amortisation expenses"
+    ],
+    "Other expenses": [
+      "administrative expenses",
+      "selling expenses",
+      "overheads",
+      "misc expenses"
+    ],
+    "Total Income": [
+      "total revenue",
+      "revenue (total)",
+      "total income"
+    ],
+    "Total Expense": [
+      "total expenses",
+      "total expense"
+    ],
+    "Profit before tax": [
+      "pbt",
+      "profit before taxation",
+      "profit before tax and exceptional items",
+      "profit before tax, prior period items and exceptional items"
+    ],
+    "Profit for the year": [
+      "pat",
+      "profit after tax",
+      "net profit"
+    ],
+    "Earnings per equity share": [
+      "eps",
+      "earnings per share"
+    ]
+  },
+  "Cash Flow": {
+    "Profit before Interest tax and exceptional items": [
+      "profit before interest and tax",
+      "ebit before exceptional items",
+      "operating profit before working capital",
+      "profit before interest tax and exceptional items"
+    ],
+    "Depreciation & Amortization": [
+      "depreciation and amortisation",
+      "depreciation",
+      "amortization"
+    ],
+    "Finance cost": [
+      "interest paid",
+      "finance costs",
+      "interest expense"
+    ],
+    "(Increase) / Decrease in inventories": [
+      "change in inventories",
+      "inventory movement"
+    ],
+    "(Increase) / Decrease in trade receivables": [
+      "change in debtors",
+      "change in accounts receivable"
+    ],
+    "Increase / (Decrease) in trade payables": [
+      "change in creditors",
+      "change in accounts payable"
+    ],
+    "(Increase) / Decrease in Other Current Assets": [
+      "change in other current assets",
+      "change in advances"
+    ],
+    "(Increase) / Decrease in Loans & Advances": [
+      "change in loans and advances"
+    ],
+    "(Increase) / Decrease in Tax Assets": [
+      "change in tax assets"
+    ],
+    "Increase / (Decrease) in  other payables": [
+      "change in other payables"
+    ],
+    "Increase / (Decrease) in provisions and other current Liabilities": [
+      "change in provisions and other current liabilities"
+    ],
+    "Increase / (Decrease) in Non-Current Liabilities": [
+      "change in non-current liabilities"
+    ],
+    "Increase / (Decrease) in Tax Liabilities": [
+      "change in tax liabilities"
+    ],
+    "Income taxes paid": [
+      "tax paid",
+      "income tax paid"
+    ],
+    "Purchase/Sale of property, plant & equipment": [
+      "capex",
+      "purchase of ppe",
+      "sale of fixed assets"
+    ],
+    "Proceeds/Repayment from long-term borrowings": [
+      "long term loans (net)",
+      "term loans (net)"
+    ],
+    "Proceeds/Repayment Short-term borrowings": [
+      "short term loans (net)",
+      "working capital loans (net)"
+    ],
+    "Net cash from operating activities": [
+      "net cash from operations",
+      "cfo"
+    ],
+    "Net cash used in investing activities": [
+      "cfi",
+      "net cash from investing"
+    ],
+    "Net cash used in financing activities": [
+      "cff",
+      "net cash from financing"
+    ],
+    "Cash and cash equivalents at end of period (IV+V)": [
+      "closing cash and cash equivalents",
+      "cash at end"
+    ]
+  },
+  "Generic": {}
+}
+
+Sheet kinds for this TEMPLATE:
+{
+  "P&L": "Generic",
+  "BS": "BS",
+  "Cash Flow": "Cash Flow"
+}
+
+FEW-SHOT LABEL MAPPING HINTS:
+[
+  {
+    "source_label": "Revenue from operations (Gross)",
+    "maps_to": "Revenue from Operations"
+  },
+  {
+    "source_label": "Cost of good sold",
+    "maps_to": "Cost of materials consumed"
+  },
+  {
+    "source_label": "Employee Benefit Expense",
+    "maps_to": "Employee benefits expense"
+  },
+  {
+    "source_label": "Finance Cost",
+    "maps_to": "Finance costs"
+  },
+  {
+    "source_label": "Depreciation and Amortisation expenses",
+    "maps_to": "Depreciation and amortisation expense"
+  },
+  {
+    "source_label": "Trade Receivables",
+    "maps_to": "Trade receivables"
+  },
+  {
+    "source_label": "Cash and Bank Balances",
+    "maps_to": "Cash and cash equivalents"
+  }
+]
+
+RETURN ONLY VALID JSON:
+{
+  "sheets": {
+    "<TemplateSheetName>": [
+      {
+        "<LABEL_HEADER_FROM_TEMPLATE>": "<one of required_rows>",
+        "<YEAR_HEADER_1>": <number>,
+        "<YEAR_HEADER_2>": <number>
+      }
+    ]
+  }
+}
+
+SOURCE_PDF_TEXT:
+=== Page 1 ===
+(AMOUNT - RS. IN LACS)
+PARTICULARS AUDITED AUDITED AUDITED Projected Projected Projected PROJECTED PROJECTED PROJECTED
+2021-22 2022-23 2023-24 2024-25 2025-26 2026-27 2027-28 2028-29 2029-30
+1 GROSS SALES
+(I) DOMESTIC SALES - 74.80 327.20 1,416.00 3,540.00 4,248.00 5,097.60 6,117.12 7,340.54
+(II) LUCKNOW UNIT SALES - - - - - 5,400.00 9,000.00 10,800.00 12,960.00
+(III) OTHER OP INCOME 0.20 2.08 0.22 2.29 2.41 2.53 2.65 2.92 -
+TOTAL 0 .20 7 6.88 327.42 1,418.29 3,542.41 9,650.53 14,100.25 16,920.04 20,300.54
+2LESS GST - 11.41 49.91 216.00 540.00 1,471.73 2,150.48 2,580.58 3,096.69
+3NET SALES (1-2) 0.20 65.47 277.51 1,202.29 3,002.41 8,178.80 11,949.77 14,339.46 17,203.85
+4% AGE RISE (+) OR FALL(-) IN (99.99) 38,340.10 325.88 333.17 149.77 172.43 46.11 20.00 19.98
+NET SALES AS COMPARED TO
+PREVIOUS YEAR
+5COST OF SALES
+(I) RAW MATERIAL ( INCLUDING
+STORES AND OTHER ITEMS USED
+IN THE PROCESS OF MANUFACTURE)
+(a) IMPORTED - - - - - - - - -
+( b) INDIGENOUS - 124.18 233.16 821.38 1,642.75 4,036.15 5,588.63 6,556.36 7,917.63
+TOTAL - 124.18 233.16 821.38 1,642.75 4,036.15 5,588.63 6,556.36 7,917.63
+(II) OTHER SPARES & CONSUMABLES - - - - - - - - -
+- 124.18 233.16 821.38 1,642.75 4,036.15 5,588.63 6,556.36 7,917.63
+COST OF RM TO SALES(%) - 161.52 71.21 57.91 46.37 41.82 39.63 38.75 39.00
+(III) POWER AND FUEL - - - 9.62 14.43 287.32 470.80 564.96 677.95
+COST OF POWER TO SALES(%) - - - 0.68 0.41 2.98 3.34 3.34 3.34
+(IV) DIRECT LABOUR - 4.39 52.34 113.76 187.70 525.24 787.87 945.44 1,134.53
+( FACTORY WAGES& SALARIES) - 5.71 15.99 8.02 5.30 5.44 5.59 5.59 5.59
+(V) OTHER MFG. EXPENSES - 5.60 8.62 12.07 18.10 359.22 588.50 706.20 847.44
+- 7.28 2.63 0.85 0.51 3.72 4.17 4.17 4.17
+(VI)GOODS TRADED - - - - - - - - -
+(VII) DEPRECATION - 6.37 52.18 57.98 57.98 407.98 407.98 407.98 407.98
+(VII) SUB TOTAL (I TO VI ) - 1 40.54 346.30 1,014.80 1,920.97 5,615.91 7,843.78 9,180.94 10,985.53
+(VIII) ADD: OPENING STOCK
+RAW MATERIAL+PACK. MAT.+STORES - - 12.77 46.43 139.29 167.15 459.33 688.99 826.79
+SUB TOTAL - 1 40.54 359.07 1,061.23 2,060.26 5,783.06 8,303.10 9,869.93 11,812.32
+(IX) DEDUCT : CLOSING STOCK
+RAW MATERIAL+PACK. MAT.+STORES - 12.77 46.43 139.29 167.15 459.33 688.99 826.79 992.15
+(X) COST OF PRODUCTION - 1 27.77 312.64 921.94 1,893.11 5,323.73 7,614.11 9,043.14 10,820.17
+(XI) ADD : OPENING STOCK OF
+FG+WIP+STOCK IN TRADE - - 104.49 184.80 412.00 494.40 741.60 889.92 1,067.90
+SUB TOTAL - 1 27.77 417.13 1,106.74 2,305.11 5,818.13 8,355.71 9,933.06 11,888.07
+(XII) DEDUCT : CLOSING STOCK
+FG - 104.49 184.80 412.00 494.40 741.60 889.92 1,067.90 1,281.48
+(XIII) SUB TOTAL ( TOTAL COST OF S A L E ) - 2 3.28 232.33 694.74 1,810.71 5,076.53 7,465.79 8,865.15 10,606.59
+6SELLING , GENERAL AND -
+ADMINISTRATIVE EXPENSES 0.59 16.85 45.89 234.48 468.95 755.85 1,133.77 1,360.52 1,632.63
+295.00 21.92 14.02 - 13.24 7.83 8.04 8.04 8.04
+7 SUB TOTAL ( 5+6) 0.59 40.13 278.22 929.22 2,279.66 5,832.38 8,599.56 10,225.68 12,239.21
+8OPERATING PROFIT BEFORE (0.39) 25.34 (0.71) 273.07 722.75 2,346.42 3,350.21 4,113.79 4,964.64
+INTEREST (3-7) 20.40 24.31 23.76 24.31 24.46
+9INTEREST - 9.88 28.77 58.97 137.82 176.82 151.87 129.16 105.82
+10OPERATING PROFIT AFTER (0.39) 15.46 (29.48) 214.11 584.93 2,169.60 3,198.35 3,984.63 4,858.82
+INTEREST (8-9)
+11 (I)ADD OTHER NON OPERATING
+INCOME
+(a) Rental Income Panki - - - - - - - - -
+(b) Provision written back
+SUB TOTAL (INCOME) - - - - - - - - -
+(II)DEDUCT OTHER NON OPERATING
+EXPENSES
+(a) - - - - - - - - -
+(b)
+SUB TOTAL (EXPENSES) - - - - - - - - -
+(III) NET OF OTHER NON OPERATING - - - - - - - - -
+INCOME /EXPENSES
+( NET OF 11(I) & 11(2) )
+12PROFIT BEFORE TAX /LOSS (0.39) 15.46 (29.48) 214.11 584.93 2,169.60 3,198.35 3,984.63 4,858.82
+( 10+11(III) )
+13PROVISION FOR TAXES - 2.41 0.30 53.53 146.23 542.40 799.59 996.16 1,214.70
+Provision for Deferred Assets - 3.31 (0.03) 3.31 3.31 3.31 3.31 3.31 -
+14NET PROFIT/ LOSS (12-13) (0.39) 9 .74 (29.75) 160.58 438.69 1,627.20 2,398.76 2,988.47 3,644.11
+- 12.67 (9.09) 11.32 12.38 16.86 17.01 17.66 17.95
+15(a) PROFIT & LOSS B/F - (0.39) 9.35 (20.40) 140.18 578.87 2,206.08 4,604.83 7,593.31
+- - - - - - - - -
+16 RETAINED PROFIT (14-15) (0.39) 9.35 (20.40) 140.18 578.87 2,206.08 4,604.83 7,593.31 11,237.42
+17RETAINED PROFIT /NET PROFIT( % ) 100.00% 104.17% 145.83% 114.55% 75.78% 73.76% 52.09% 39.36% 32.43%
+Cash Accrual (0.39) 16.11 22.43 218.56 496.67 2,035.18 2,806.74 3,396.45 4,052.09
+(195.00) 20.95 6.85 15.41 14.02 21.09 19.91 20.07 19.96
+
+=== Page 2 ===
+FORM III
+LIABILITIES AUDITED AUDITED AUDITED Projected Projected Projected PROJECTED PROJECTED PROJECTED
+2021-22 2022-23 2023-24 2024-25 2025-26 2026-27 2027-28 2028-29 2029-30
+- - - - - - - - -
+CURRENT LIABILITIES
+1SHORT -TERM BORROWING FROM
+BANKS ( INCLUDING BILLS
+PURCHASED , DISCOUNTED &
+EXCESS BORROWINGS PLACED ON
+REPAYMENT BASIS )
+(I) FROM APPLICANT BANKS - 31.64 65.05 300.00 300.00 300.00 300.00 300.00 300.00
+(II) FROM OTHER BANKS - - - - - - - - -
+SUB TOTAL (A) - 3 1.64 6 5.05 300.00 300.00 300.00 300.00 300.00 300.00
+2SHORT -TERM BORROWING FROM
+OTHERS - - - - - - - - -
+SUNDRY CREDITORS (CAPITAL GOOD S ) - - - - - - - - -
+3SUNDRY CREDITORS (TRADE) 0.64 44.06 65.54 131.08 157.30 173.03 207.63 249.16 298.99
+-
+4 ADVANCES PAYMENT FROM
+CUSTOMERS /DEPOSITS FROM DEALE R - 22.01 69.00 82.80 91.08 100.19 110.21 121.23 133.35
+5PROVISION FOR TAXATION - - - - - - - - -
+6DIVIDEND PAYABLE - - - - - - - - -
+7OTHER STATUTORY LIABILITIES
+( DUE WITH IN ONE YEAR ) - - - - -
+8DEPOSITS / INSTALLMENTS OF TL - - - - - - - - -
+INSTALLMENTS OF LAND UPSIDA LKO 10.51 21.02 21.02 21.02 21.02 21.02
+9OTHER CURRENT LIABILITIES & 2.29 38.56 60.29 135.58 255.90 307.08 368.49 442.19 530.63
+PROVISIONS (DUE WITHIN ONE YEAR ) - - - - - -
+( SPECIFY MAJOR ITEMS) - - - - - - - - -
+SUB TOTAL (B) 2 .93 1 04.63 194.83 359.97 525.29 601.31 707.34 833.59 983.98
+10TOTAL CURRENT LIABILITIES 2.93 136.27 259.88 659.97 825.29 901.31 1,007.34 1,133.59 1,283.98
+(TOTAL 1 TO 9)
+TERM LIABILITIES
+11DEBENTURES ( NOT MATURING WITH - - - - - - - - -
+IN ONE TEAR )
+12PREFERENCE SHARES ( REDEEMABLE
+AFTER ONE YEAR - - - - - - - - -
+13TERM LOANS ( EXCLUDING INSTALLM E N1T3S8.16 120.43 312.22 260.06 1,325.95 1,098.24 902.49 704.65 501.54
+PAYABLE WITHIN ONE YEAR)
+14OTHER DEPOSITS (dealers) - - - - - - - - -
+15TERM DEPOSITS ( REPAYABLE AFTER O N E -YEAR) - - - - -
+UNSECURED LOANS - 225.82 460.42 460.42 785.42 785.42 785.42 785.42 785.42
+16OTHER UNSECURED TERM LIABILITIE S - - - - - - - - -
+17TOTAL TERM LIABILITIES - - - - - - - - -
+(TOTAL OF 11 TO16) 138.16 346.25 772.64 720.48 2,111.37 1,883.66 1,687.91 1,490.07 1,286.96
+18TOTAL OUTSIDE LIABILITIES (10+17) 1 41.09 4 82.52 1,032.52 1,380.45 2,936.66 2,784.96 2,695.26 2,623.66 2,570.94
+NET WORTH
+19ORDINARY SHARE CAPITAL 1.62 30.00 30.00 30.00 30.00 30.00 30.00 30.00 30.00
+SHARE APPLICATION MONEY - - - - - - - - -
+20GENERAL RESERVES
+21EQUITY INVESTMENT - - - - 2,000.00 2,000.00 2,000.00 2,000.00 2,000.00
+22OTHER RESERVES( EXCLUDING - - - - - - - - -
+22.A DEFFERRED TAX LIABILITY - 3.31 3.28 3.31 3.31 3.31 3.31 3.31 3.31
+23SURPLUS (+) OR DEFICIT (-)IN PROFIT (0.97) 8.77 (20.98) 139.60 578.29 2,205.50 4,604.25 7,592.73 11,236.84
+& LOSS ACCOUNT
+24NET WORTH 0.65 42.08 12.30 172.91 2,611.60 4,238.81 6,637.56 9,626.04 13,270.15
+25TOTAL LIABILITIES( 18+24) 1 41.74 5 24.60 1,044.82 1,553.36 5,548.27 7,023.77 9,332.82 12,249.70 15,841.09
+NOTEExport bills purchased / discounted
+are not included in bill purchased under
+Current Liabilities/Assets
+
+=== Page 3 ===
+CURRENT ASSETS
+26CASH AND BANK BALANCES (INCLUDI N G 1F2D.R7'2S) 3.45 12.94 25.81 130.60 266.92 326.47 361.58 450.20
+27INVESTMENTS & (OTHER THAN LONG TERM
+INVESTMENTS )
+EQUITY CAPITAL CA
+SECURITIES)
+(II) MARGIN MONEY WITH BANKS - - - - - - - - -
+28(I) RECEIVABLES OTHER THAN 0.21 4.32 9.27 118.00 345.00 1,215.12 2,350.04 2,820.01 3,383.42
+DEFERRED & EXPORTS ( INCLUDING
+BILLS PURCHASED & DISCOUNTED
+BY BANKS)
+(II) EXPORT RECEIVABLES ( EXCLUDIN G - - - - - - - - -
+BILLS PURCHASED/ DISCOUNTED BY
+BANKS
+29INSTALLMENTS OF DEFERRED RECEI V A B L E-S - - - - - - - -
+RECEIVABLES( DUE WITH IN ONE YEAR )
+30INVENTORIES (RAW MATERIAL)
+(I) IMPORTED - - - - - - - - -
+(II) INDIGENEOUS - 12.77 46.43 139.29 167.15 459.33 688.99 826.79 992.15
+OF MANUFACTURE
+(II) STOCK OF FURNACE OIL - - - - - - - - -
+(III) FINISHED GOODS - 104.49 184.80 412.00 494.40 741.60 889.92 1,067.90 1,281.48
+(IV) OTHER CONSUMABLE SPARES - - - - - - - - -
+31ADVANCE TO SUPPLIER OF RAW 88.66 78.51 289.93 131.94 158.33 216.25 302.06 392.17 486.77
+MATERIAL & STORES / SPARES &
+OTHER ADVANCES TO BE
+RECOVERABLE
+32OTHER DEPOSITS - - - - - 896.91 3,082.05 5,637.22
+33OTHER CURRENT ASSETS 18.16 0.44 75.16 99.41 141.83 379.54 499.36 686.09 962.75
+( SPECIFY MAJOR ITEMS)
+34TOTAL CURRENT ASSETS 1 19.75 2 03.98 618.53 926.45 1,437.31 3,278.76 5,953.76 9,236.58 13,194.00
+( TOTAL OF 26 TO 33)
+FIXED ASSETS
+35GROSS BLOCK (LAND & BUILDING - 323.37 481.24 539.24 539.24 4,039.24 4,039.24 4,039.24 4,039.24
+MACHINERY ,WORK IN PROGRESS )
+35A CAPITAL WORK IN PROGRESS 18.38 - - - 3,500.00 - - - -
+36DEPRECIATION TO DATE - 6.37 58.55 116.53 174.51 582.49 990.47 1,398.45 1,806.43
+37NET BLOCK (35-36) 1 8.38 3 17.00 4 22.69 4 22.71 3 ,864.73 3 ,456.75 3 ,048.77 2 ,640.79 2,232.81
+OTHER NON CURRENT ASSETS
+38INVESTMENTS /BOOK DEBTS 3.51 3.54 3.54 3.54 3.54 3.54 3.54 3.54 3.54
+ADVANCES /DEPOSITS WHICH ARE
+NOT CURRENT ASSETS
+(I)a INVESTMENTS IN SUBSIDIARY
+COMPANIES /AFFILIATES
+b OTHERS (SECURITY DEPOSIT) - - - - - - - - -
+(II) ADVANCES TO SUPPLIERS OF 100.58 121.59 142.61 163.63 184.64 205.66
+CAPITAL & CONTRACTORS
+(III )DEFEREED RECEIVABLES - - - - - - - - -
+(MATURITY EXCEEDING ONE YEAR ) - - - - - - - - -
+(IV) OTHERS (FIXED DEPOSITS)
+39ADVANCE TO UPSIDA - 100.00 121.02 142.03 163.05 184.07 205.08
+40OTHER NON CURRENT ASSETS 0.10 0.08 0.06 0.08 0.08 0.08 0.08 0.08 -
+INCLUDING DUES FROM DIRECTORS
+41TOTAL OTHER NON CURRENT ASSE T S 3 .61 3 .62 3 .60 204.20 246.23 288.26 330.30 372.33 414.28
+( TOTAL OF 38 TO 40)
+42INTANGIBLE ASSETS ( PATENTS , - - - - - - - - -
+GOODWILL, PRELIMINARY EXPENSES ,
+BAD / DOUBTFUL DEBTS NOT PROVIDED
+FOR ETC.
+43TOTAL ASSETS ( TOTAL OF 34,37,41& 4 2 ) 1 41.74 5 24.60 1,044.82 1,553.36 5,548.27 7,023.77 9,332.82 12,249.70 15,841.09
+
+TEMPLATE_SCHEMA:
+{
+  "P&L": {
+    "label_header": "Sr no.",
+    "required_rows": [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI",
+      "VII",
+      "VIII",
+      "IX",
+      "X",
+      "XI",
+      "XII",
+      "XIII",
+      "XIV",
+      "XV"
+    ],
+    "year_headers": [
+      "2023-2024",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Sr no.",
+      "Particulars",
+      "2023-2024",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  },
+  "BS": {
+    "label_header": "Particulars",
+    "required_rows": [
+      "Assets",
+      "Non-current assets",
+      "(a) property, plant and equipment",
+      "(i) moveable",
+      "(ii) immoveable",
+      "- Land & Building",
+      "- Plant & Machinery",
+      "(b) capital work in progress",
+      "(c) investment property",
+      "(d) goodwill",
+      "(e) other intangible assets",
+      "(f) intangible assets under development",
+      "(g) biological assets other than bearer plants",
+      "(h) right of use of assets",
+      "(i) financial assets",
+      "(i)Investments in Subsidiary/JV/Associate",
+      "(ii)Other Non-Current Investments",
+      "(iii)long term loans and advances",
+      "(iv) deferred tax assets(net)",
+      "(j) other non-current assets",
+      "Other Non-Operating Assets",
+      "Deposits",
+      "Total non current assets",
+      "Current assets",
+      "(a) inventories",
+      "(b) financial assets",
+      "(i)Current investment",
+      "(ii) trade receivables",
+      "(iii) cash and cash equivalents",
+      "(iv) bank balance other than (iii)above",
+      "(v) short term loans & advances",
+      "(vii) current tax assets (net)",
+      "(c) other current assets",
+      "Total current assets",
+      "Total Assets",
+      "EQUITY AND LIABILITIES",
+      "Equity",
+      "(a) Equity share capital",
+      "(b) Preference share capital",
+      "(c) Equity Infusion",
+      "(d) Share Application Money Pending Allotment",
+      "(e) other equity",
+      "(i) Securities Premium",
+      "(ii) revaluation Reserve",
+      "(iii) General Reserves",
+      "(iv) Retained Earnings",
+      "Total Equity",
+      "Liabilities",
+      "Non-current liabilities",
+      "(a)financial liabilities",
+      "(i)borrowings",
+      "(ii) other financial liabilities",
+      "(iii) lease liabilities",
+      "(b) provision",
+      "(c) deferred tax liabilities(net)",
+      "(d) other non current liabilities",
+      "(e) other non operating liabilities",
+      "Total Non - current Liabilities",
+      "Current liabilities",
+      "(a) financial liabilities",
+      "(i) borrowings",
+      "(ii) trade payables",
+      "(iii) other financial liabilities(other than these specified in item (c))",
+      "(b) other current liabilities",
+      "(c) provisions",
+      "(d) current tax liabilities(net)",
+      "Total Current Liabilities",
+      "Total Equity and Liabilities",
+      "Check"
+    ],
+    "year_headers": [
+      "2023-2024",
+      "2024",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Particulars",
+      "2023-2024",
+      "20245-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  },
+  "Cash Flow": {
+    "label_header": "Sr No",
+    "required_rows": [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI"
+    ],
+    "year_headers": [
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Sr No",
+      "Particulars",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  }
+}

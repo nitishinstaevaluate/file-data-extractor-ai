@@ -1,0 +1,60 @@
+{
+  "id": "source_20250822T130408_ee82c06b",
+  "kind": "source",
+  "created_at": "2025-08-22T13:04:08.907795Z",
+  "payload": {
+    "file_path": "uploads/normalized/20250822_183408_Bijoy_Valuation_Working_1__normalized.xlsx",
+    "sheets": {
+      "Valuation Summary": {
+        "headers": [
+          "Cost Approach",
+          "Net Asset Value Method",
+          "11.38495349199222",
+          "0.25",
+          "2.846238372998056"
+        ],
+        "dtypes": {
+          "Cost Approach": "object",
+          "Net Asset Value Method": "object",
+          "11.38495349199222": "float64",
+          "0.25": "float64",
+          "2.846238372998056": "float64"
+        },
+        "row_count": 3,
+        "sample_rows": [
+          {
+            "Cost Approach": "Income Approach",
+            "Net Asset Value Method": "Discounted Cash Flow Method",
+            "11.38495349199222": 15.15665528085015,
+            "0.25": 0.5,
+            "2.846238372998056": 7.578327640425073
+          },
+          {
+            "Cost Approach": "Market Approach",
+            "Net Asset Value Method": "Comparable Companies Method",
+            "11.38495349199222": 9.320181680728236,
+            "0.25": 0.25,
+            "2.846238372998056": 2.330045420182059
+          },
+          {
+            "Cost Approach": null,
+            "Net Asset Value Method": null,
+            "11.38495349199222": NaN,
+            "0.25": NaN,
+            "2.846238372998056": 12.75461143360519
+          }
+        ]
+      },
+      "NAV": {
+        "headers": [
+          "Particulars",
+          "2024-06-30 00:00:00"
+        ],
+        "dtypes": {
+          "Particulars": "object",
+          "2024-06-30 00:00:00": "float64"
+        },
+        "row_count": 23,
+        "sample_rows": [
+          {
+            "Particulars": null

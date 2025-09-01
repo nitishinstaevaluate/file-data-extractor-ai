@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Excel Mapper</title>
+    <style>body{font-family:system-ui;margin:24px;max-width:960px}</style>
+  </head>
+  <body>
+    <h1>Excel Mapper</h1>
+
+    <h2>Health</h2>
+    <button onclick="fetch('/health').then(r=>r.json()).then(x=>alert(JSON.stringify(x,null,2)))">Check</button>
+
+    <h2>Upload Source</h2>
+    <form id="srcForm">
+      <input type="file" name="file" accept=".xlsx,.xls,.pdf" multiple required />
+      <button>Upload Source(s)</button>
+    </form>
+    <pre id="srcOut"></pre>
+
+    <h2>Upload Template</h2>
+    <form id="tplForm">
+      <input type="file" name="file" accept=".xlsx,.xls" required />
+      <button>Upload Template</button>
+    </form>
+    <pre id="tplOut"></pre>
+
+    <h2>Map</h2>
+    <label>metadata_id(s) <input id="metaId" placeholder="single id or comma-separated" /></label>
+    <label>template_id <input id="tplId" /></label>
+    <button id="mapBtn">Run Map</button>
+    <pre id="mapOut"></pre>
+
+    <script>
+      const srcForm = document.getElementById('srcForm');
+      srcForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(srcForm);
+        const res = await fetch('/api/upload/source', { method:'POST', body:fd });
+        const json = await res.json();
+        document.getElementById('srcOut').textContent = JSON.stringify(json, null, 2);
+        // Handle single or multi response
+        if (json.metadata_id) {
+          document.getElementById('metaId').value = json.metadata_id;
+        } else if (Array.isArray(json.items)) {
+          const ids = json.items.map(it => it.metadata_id).filter(Boolean);
+          if (ids.length) document.getElementById('metaId').value = ids.join(',');
+        }
+      });
+      const tplForm = document.getElementById('tplForm');
+      tplForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(tplForm);
+        const res = await fetch('/api/upload/template', { method:'POST', body:fd });
+        const json = await res.json();
+        document.getElementById('tplOut').textContent = JSON.stringify(json, null, 2);
+        if (json.template_id) document.getElementById('tplId').value = json.template_id;
+      });
+      document.getElementById('mapBtn').addEventListener('click', async () => {
+        const metaRaw = document.getElementById('metaId').value;
+        let metadata_id = metaRaw;
+        if (metaRaw.includes(',')) {
+          metadata_id = metaRaw.split(',').map(s => s.trim()).filter(Boolean);
+        }
+        const template_id = document.getElementById('tplId').value;
+        const res = await fetch('/api/map', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ metadata_id, template_id })
+        });
+        const json = await res.json();
+        document.getElementById('mapOut').textContent = JSON.stringify(json, null, 2);
+      });
+    </script>
+  </body>
+</html>

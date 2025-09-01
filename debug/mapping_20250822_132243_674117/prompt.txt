@@ -1,0 +1,969 @@
+
+You are a financial Excel mapping expert.
+
+TASK:
+- Read SOURCE metadata/samples and map values into TEMPLATE rows and year columns.
+- For each TEMPLATE sheet:
+  - Use its exact label header (label_header).
+  - Only produce rows whose label equals one from required_rows.
+  - Use year_headers exactly, with numeric values only.
+
+Row Glossary Hints (by sheet kind) to resolve synonyms:
+{
+  "BS": {
+    "Equity share capital": [
+      "share capital",
+      "equity capital",
+      "paid up share capital",
+      "issued capital",
+      "shareholder's funds",
+      "equity share capital"
+    ],
+    "Other equity": [
+      "reserves and surplus",
+      "retained earnings",
+      "reserves",
+      "surplus",
+      "other equity",
+      "reserves & surplus"
+    ],
+    "Non-current borrowings": [
+      "long term borrowings",
+      "long-term borrowings",
+      "term loans (non current)",
+      "noncurrent borrowings"
+    ],
+    "Current borrowings": [
+      "short-term borrowings",
+      "short term borrowings",
+      "working capital loans",
+      "cash credit"
+    ],
+    "Trade payables": [
+      "trade creditors",
+      "accounts payable",
+      "creditors"
+    ],
+    "Trade receivables": [
+      "debtors",
+      "accounts receivable",
+      "sundry debtors"
+    ],
+    "Inventories": [
+      "stock",
+      "inventory",
+      "closing stock",
+      "finished goods",
+      "wip",
+      "work in progress",
+      "closing stock of finished goods",
+      "closing stock of raw material",
+      "closing stock of packaging material"
+    ],
+    "Cash and cash equivalents": [
+      "cash and bank balances",
+      "cash at bank",
+      "cash in hand",
+      "bank balances",
+      "cash & bank balances",
+      "cash & bank"
+    ],
+    "Property, plant and equipment": [
+      "ppe",
+      "fixed assets",
+      "tangible assets",
+      "plant and machinery",
+      "property plant equipment",
+      "property, plant and equipments",
+      "property, plant and equiments and intangible assets",
+      "property plant & equipment"
+    ],
+    "Intangible assets": [
+      "intangibles",
+      "software",
+      "goodwill",
+      "intangible assets"
+    ],
+    "Capital work-in-progress": [
+      "cwip",
+      "capital work in progress"
+    ],
+    "Other current assets": [
+      "other current assets",
+      "advances",
+      "prepaid expenses",
+      "balance with revenue authorities",
+      "tax deducted at source",
+      "interest receivable",
+      "prepaid insurance",
+      "advance to suppliers"
+    ],
+    "Other current liabilities": [
+      "other current liabilities",
+      "statutory dues",
+      "duties and tax payable",
+      "creditor for expenses",
+      "advance from customers",
+      "bank overdraft",
+      "others"
+    ],
+    "Deferred tax assets (net)": [
+      "deferred tax asset",
+      "dta"
+    ],
+    "Deferred tax liabilities (net)": [
+      "deferred tax liability",
+      "dtl"
+    ],
+    "Short-term provisions": [
+      "short term provisions",
+      "provisions",
+      "provision for expenses",
+      "provision for damaged goods",
+      "provision for gratuity"
+    ],
+    "Long-term provisions": [
+      "long term provisions",
+      "provision for gratuity (non current)",
+      "non current provisions"
+    ],
+    "Other financial liabilities": [
+      "other financial liabilities (current)",
+      "creditor for expenses (current)",
+      "other payables"
+    ],
+    "Total Assets": [
+      "total of assets",
+      "total asset"
+    ],
+    "Total Equity and Liabilities": [
+      "total equity & liabilities",
+      "total liabilities and equity",
+      "total of liabilities and equity"
+    ]
+  },
+  "P&L": {
+    "Revenue from Operations": [
+      "sales",
+      "turnover",
+      "operating revenue",
+      "revenue",
+      "sale of products",
+      "revenue from operations (gross)",
+      "revenue from operations/sales"
+    ],
+    "Other Operating Income": [
+      "operating other income",
+      "other operating income"
+    ],
+    "Other Income": [
+      "non operating income",
+      "other non operating income",
+      "misc income",
+      "other non-operating income",
+      "miscellaneous income",
+      "investment income",
+      "interest income",
+      "profit on sale of property, plant & equipment",
+      "profit on sale of intangible asset",
+      "franchise fees",
+      "profit on sale of equipment",
+      "export sales"
+    ],
+    "Cost of materials consumed": [
+      "raw materials consumed",
+      "consumption of raw materials",
+      "cost of good sold",
+      "cost of goods sold",
+      "cogs"
+    ],
+    "Purchase of Stock-in-Trade": [
+      "purchase of traded goods",
+      "purchase of stock in trade"
+    ],
+    "Changes in inventories of finished goods, work-in-progress and stock-in-trade": [
+      "changes in inventories",
+      "inventory change",
+      "stock adjustments",
+      "change in stock",
+      "changes in inventory"
+    ],
+    "Employee benefits expense": [
+      "salaries and wages",
+      "staff cost",
+      "employee cost",
+      "personnel expenses",
+      "employee benefit expense"
+    ],
+    "Finance costs": [
+      "interest cost",
+      "interest expense",
+      "finance cost",
+      "finance costs"
+    ],
+    "Depreciation and amortisation expense": [
+      "depreciation",
+      "amortization",
+      "depreciation & amortization",
+      "depreciation and amortisation expenses"
+    ],
+    "Other expenses": [
+      "administrative expenses",
+      "selling expenses",
+      "overheads",
+      "misc expenses"
+    ],
+    "Total Income": [
+      "total revenue",
+      "revenue (total)",
+      "total income"
+    ],
+    "Total Expense": [
+      "total expenses",
+      "total expense"
+    ],
+    "Profit before tax": [
+      "pbt",
+      "profit before taxation",
+      "profit before tax and exceptional items",
+      "profit before tax, prior period items and exceptional items"
+    ],
+    "Profit for the year": [
+      "pat",
+      "profit after tax",
+      "net profit"
+    ],
+    "Earnings per equity share": [
+      "eps",
+      "earnings per share"
+    ]
+  },
+  "Cash Flow": {
+    "Profit before Interest tax and exceptional items": [
+      "profit before interest and tax",
+      "ebit before exceptional items",
+      "operating profit before working capital",
+      "profit before interest tax and exceptional items"
+    ],
+    "Depreciation & Amortization": [
+      "depreciation and amortisation",
+      "depreciation",
+      "amortization"
+    ],
+    "Finance cost": [
+      "interest paid",
+      "finance costs",
+      "interest expense"
+    ],
+    "(Increase) / Decrease in inventories": [
+      "change in inventories",
+      "inventory movement"
+    ],
+    "(Increase) / Decrease in trade receivables": [
+      "change in debtors",
+      "change in accounts receivable"
+    ],
+    "Increase / (Decrease) in trade payables": [
+      "change in creditors",
+      "change in accounts payable"
+    ],
+    "(Increase) / Decrease in Other Current Assets": [
+      "change in other current assets",
+      "change in advances"
+    ],
+    "(Increase) / Decrease in Loans & Advances": [
+      "change in loans and advances"
+    ],
+    "(Increase) / Decrease in Tax Assets": [
+      "change in tax assets"
+    ],
+    "Increase / (Decrease) in  other payables": [
+      "change in other payables"
+    ],
+    "Increase / (Decrease) in provisions and other current Liabilities": [
+      "change in provisions and other current liabilities"
+    ],
+    "Increase / (Decrease) in Non-Current Liabilities": [
+      "change in non-current liabilities"
+    ],
+    "Increase / (Decrease) in Tax Liabilities": [
+      "change in tax liabilities"
+    ],
+    "Income taxes paid": [
+      "tax paid",
+      "income tax paid"
+    ],
+    "Purchase/Sale of property, plant & equipment": [
+      "capex",
+      "purchase of ppe",
+      "sale of fixed assets"
+    ],
+    "Proceeds/Repayment from long-term borrowings": [
+      "long term loans (net)",
+      "term loans (net)"
+    ],
+    "Proceeds/Repayment Short-term borrowings": [
+      "short term loans (net)",
+      "working capital loans (net)"
+    ],
+    "Net cash from operating activities": [
+      "net cash from operations",
+      "cfo"
+    ],
+    "Net cash used in investing activities": [
+      "cfi",
+      "net cash from investing"
+    ],
+    "Net cash used in financing activities": [
+      "cff",
+      "net cash from financing"
+    ],
+    "Cash and cash equivalents at end of period (IV+V)": [
+      "closing cash and cash equivalents",
+      "cash at end"
+    ]
+  },
+  "Generic": {}
+}
+
+Sheet kinds for this TEMPLATE:
+{
+  "P&L": "Generic",
+  "BS": "BS",
+  "Cash Flow": "Cash Flow"
+}
+
+ FEW-SHOT LABEL MAPPING HINTS (use as guidance, not strict rules):
+ [
+  {
+    "source_label": "Revenue from operations (Gross)",
+    "maps_to": "Revenue from Operations"
+  },
+  {
+    "source_label": "Cost of good sold",
+    "maps_to": "Cost of materials consumed"
+  },
+  {
+    "source_label": "Employee Benefit Expense",
+    "maps_to": "Employee benefits expense"
+  },
+  {
+    "source_label": "Finance Cost",
+    "maps_to": "Finance costs"
+  },
+  {
+    "source_label": "Depreciation and Amortisation expenses",
+    "maps_to": "Depreciation and amortisation expense"
+  },
+  {
+    "source_label": "Trade Receivables",
+    "maps_to": "Trade receivables"
+  },
+  {
+    "source_label": "Cash and Bank Balances",
+    "maps_to": "Cash and cash equivalents"
+  }
+]
+
+ SOURCE CANDIDATE LABELS (per sheet):
+ {
+  "P&L": {
+    "candidate_label_header": "Particulars",
+    "example_labels": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "headers": [
+      "Particulars",
+      "Unnamed: 1",
+      "Note No.",
+      "As at November30",
+      "As at March 31,"
+    ]
+  },
+  "BS": {
+    "candidate_label_header": "Particulars",
+    "example_labels": [
+      "I",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "headers": [
+      "Particulars",
+      "Unnamed: 1",
+      "Note No.",
+      "As at October 31,",
+      "As at March 31,",
+      "As at October 31,.1",
+      "As at March 31,.1"
+    ]
+  },
+  "Notes BS and P&L": {
+    "candidate_label_header": "Particulars",
+    "example_labels": [
+      "Security Premium",
+      "Opening Balance",
+      "Add: Premium on issue of Shares during the year",
+      "Closing Balance",
+      "Surplus in Statement of Profit & Loss",
+      "Add: Profit for the year"
+    ],
+    "headers": [
+      "Note No.",
+      "Unnamed: 1",
+      "Particulars",
+      "As at October 31,",
+      "As at March 31,",
+      "As at October 31'",
+      "As at March 31,.1"
+    ]
+  }
+}
+
+RETURN ONLY VALID JSON:
+{
+  "sheets": {
+    "<TemplateSheetName>": [
+      {
+        "<LABEL_HEADER_FROM_TEMPLATE>": "<one of required_rows>",
+        "<YEAR_HEADER_1>": <number>,
+        "<YEAR_HEADER_2>": <number>,
+        ...
+      }
+    ]
+  }
+}
+
+Rules:
+- Never invent rows that are not present in required_rows.
+- If uncertain, omit the row or the specific year key.
+- Prefer totals/summaries if the required row implies aggregation (e.g., 'Total Assets').
+ - Map source labels to the nearest required row using the hints and candidate labels.
+
+SOURCE (metadata + samples):
+{
+  "sheets": {
+    "P&L": {
+      "headers": [
+        "Particulars",
+        "Unnamed: 1",
+        "Note No.",
+        "As at November30",
+        "As at March 31,"
+      ],
+      "dtypes": {
+        "Particulars": "object",
+        "Unnamed: 1": "object",
+        "Note No.": "float64",
+        "As at November30": "float64",
+        "As at March 31,": "float64"
+      },
+      "row_count": 31,
+      "sample_rows": [
+        {
+          "Particulars": null,
+          "Unnamed: 1": null,
+          "Note No.": NaN,
+          "As at November30": NaN,
+          "As at March 31,": NaN
+        },
+        {
+          "Particulars": "I",
+          "Unnamed: 1": "Revenue from operations (Gross)",
+          "Note No.": 15.0,
+          "As at November30": 639465915.73,
+          "As at March 31,": 154609064.88
+        },
+        {
+          "Particulars": "II",
+          "Unnamed: 1": "Other Income",
+          "Note No.": 16.0,
+          "As at November30": 206269.0,
+          "As at March 31,": 2886184.48
+        },
+        {
+          "Particulars": "III",
+          "Unnamed: 1": "Total Revenue",
+          "Note No.": NaN,
+          "As at November30": 639672184.73,
+          "As at March 31,": 157495249.36
+        },
+        {
+          "Particulars": "IV",
+          "Unnamed: 1": "Expenses:",
+          "Note No.": NaN,
+          "As at November30": NaN,
+          "As at March 31,": NaN
+        },
+        {
+          "Particulars": null,
+          "Unnamed: 1": "Cost of good Sold",
+          "Note No.": 17.0,
+          "As at November30": 147077161.0,
+          "As at March 31,": 36800839.90000001
+        },
+        {
+          "Particulars": null,
+          "Unnamed: 1": "Employee Benefit Expense",
+          "Note No.": 18.0,
+          "As at November30": 30586463.64,
+          "As at March 31,": 33846646.6
+        },
+        {
+          "Particulars": null,
+          "Unnamed: 1": "Finance Cost",
+          "Note No.": 19.0,
+          "As at November30": 195378.41,
+          "As at March 31,": 120261.4
+        },
+        {
+          "Particulars": null,
+          "Unnamed: 1": "Depreciation and Amortisation expenses",
+          "Note No.": 10.0,
+          "As at November30": 270020.8510877626,
+          "As at March 31,": 485249.0810522374
+        },
+        {
+          "Particulars": null,
+          "Unnamed: 1": "Other expenses",
+          "Note No.": 20.0,
+          "As at November30": 398955380.26,
+          "As at March 31,": 135242017.44
+        }
+      ]
+    },
+    "BS": {
+      "headers": [
+        "Particulars",
+        "Unnamed: 1",
+        "Note No.",
+        "As at October 31,",
+        "As at March 31,",
+        "As at October 31,.1",
+        "As at March 31,.1"
+      ],
+      "dtypes": {
+        "Particulars": "object",
+        "Unnamed: 1": "object",
+        "Note No.": "float64",
+        "As at October 31,": "float64",
+        "As at March 31,": "float64",
+        "As at October 31,.1": "float64",
+        "As at March 31,.1": "float64"
+      },
+      "row_count": 37,
+      "sample_rows": [
+        {
+          "Particulars": null,
+          "Unnamed: 1": null,
+          "Note No.": NaN,
+          "As at October 31,": NaN,
+          "As at March 31,": NaN,
+          "As at October 31,.1": NaN,
+          "As at March 31,.1": NaN
+        },
+        {
+          "Particulars": "I",
+          "Unnamed: 1": "EQUITY AND LIABILITIES",
+          "Note No.": NaN,
+          "As at October 31,": NaN,
+          "As at March 31,": NaN,
+          "As at October 31,.1": NaN,
+          "As at March 31,.1": NaN
+        },
+        {
+          "Particulars": 1,
+          "Unnamed: 1": "Shareholder's Funds",
+          "Note No.": NaN,
+          "As at October 31,": NaN,
+          "As at March 31,": NaN,
+          "As at October 31,.1": NaN,
+          "As at March 31,.1": NaN
+        },
+        {
+          "Particulars": null,
+          "Unnamed: 1": "Share Capital",
+          "Note No.": 3.0,
+          "As at October 31,": 166.72,
+          "As at March 31,": 166.82,
+          "As at October 31,.1": 166720.0,
+          "As at March 31,.1": 166820.0
+        },
+        {
+          "Particulars": null,
+          "Unnamed: 1": "(b) Reserves and Surplus",
+          "Note No.": 4.0,
+          "As at October 31,": 101291.79,
+          "As at March 31,": 38704.010845536,
+          "As at October 31,.1": 101291790.0,
+          "As at March 31,.1": 38704010.84553599
+        },
+        {
+          "Particulars": 2,
+          "Unnamed: 1": "Share application money pending allotment",
+          "Note No.": 5.0,
+          "As at October 31,": 0.065,
+          "As at March 31,": 0.065,
+          "As at October 31,.1": 65.0,
+          "As at March 31,.1": 65.0
+        },
+        {
+          "Particulars": 3,
+          "Unnamed: 1": "Non Current Liabilities",
+          "Note No.": NaN,
+          "As at October 31,": NaN,
+          "As at March 31,": NaN,
+          "As at October 31,.1": NaN,
+          "As at March 31,.1": NaN
+        },
+        {
+          "Particulars": null,
+          "Unnamed: 1": "Long Term Provisions",
+          "Note No.": 6.0,
+          "As at October 31,": 791.324,
+          "As at March 31,": 790.479,
+          "As at October 31,.1": 791324.0,
+          "As at March 31,.1": 790479.0
+        },
+        {
+          "Particulars": 4,
+          "Unnamed: 1": "Current Liabilities",
+          "Note No.": NaN,
+          "As at October 31,": NaN,
+          "As at March 31,": NaN,
+          "As at October 31,.1": NaN,
+          "As at March 31,.1": NaN
+        },
+        {
+          "Particulars": null,
+          "Unnamed: 1": "(a) Trade Payables",
+          "Note No.": 7.0,
+          "As at October 31,": NaN,
+          "As at March 31,": NaN,
+          "As at October 31,.1": NaN,
+          "As at March 31,.1": NaN
+        }
+      ]
+    },
+    "Notes BS and P&L": {
+      "headers": [
+        "Note No.",
+        "Unnamed: 1",
+        "Particulars",
+        "As at October 31,",
+        "As at March 31,",
+        "As at October 31'",
+        "As at March 31,.1"
+      ],
+      "dtypes": {
+        "Note No.": "float64",
+        "Unnamed: 1": "object",
+        "Particulars": "object",
+        "As at October 31,": "float64",
+        "As at March 31,": "float64",
+        "As at October 31'": "float64",
+        "As at March 31,.1": "float64"
+      },
+      "row_count": 84,
+      "sample_rows": [
+        {
+          "Note No.": NaN,
+          "Unnamed: 1": null,
+          "Particulars": null,
+          "As at October 31,": NaN,
+          "As at March 31,": NaN,
+          "As at October 31'": NaN,
+          "As at March 31,.1": NaN
+        },
+        {
+          "Note No.": 4.0,
+          "Unnamed: 1": "Reserves & Surplus",
+          "Particulars": null,
+          "As at October 31,": NaN,
+          "As at March 31,": NaN,
+          "As at October 31'": NaN,
+          "As at March 31,.1": NaN
+        },
+        {
+          "Note No.": NaN,
+          "Unnamed: 1": "(a)",
+          "Particulars": "Security Premium",
+          "As at October 31,": NaN,
+          "As at March 31,": NaN,
+          "As at October 31'": NaN,
+          "As at March 31,.1": NaN
+        },
+        {
+          "Note No.": NaN,
+          "Unnamed: 1": null,
+          "Particulars": "Opening Balance",
+          "As at October 31,": 38704.010845536,
+          "As at March 31,": 26248.612,
+          "As at October 31'": 38704010.84553599,
+          "As at March 31,.1": 26248612.0
+        },
+        {
+          "Note No.": NaN,
+          "Unnamed: 1": null,
+          "Particulars": "Add: Premium on issue of Shares during the year",
+          "As at October 31,": 0.0,
+          "As at March 31,": 149990.3,
+          "As at October 31'": 0.0,
+          "As at March 31,.1": 149990300.0
+        },
+        {
+          "Note No.": NaN,
+          "Unnamed: 1": null,
+          "Particulars": "Closing Balance",
+          "As at October 31,": 38704.010845536,
+          "As at March 31,": 176238.912,
+          "As at October 31'": 38704010.84553599,
+          "As at March 31,.1": 176238912.0
+        },
+        {
+          "Note No.": NaN,
+          "Unnamed: 1": "(b)",
+          "Particulars": "Surplus in Statement of Profit & Loss",
+          "As at October 31,": NaN,
+          "As at March 31,": NaN,
+          "As at October 31'": NaN,
+          "As at March 31,.1": NaN
+        },
+        {
+          "Note No.": NaN,
+          "Unnamed: 1": null,
+          "Particulars": "Opening Balance",
+          "As at October 31,": 0.0,
+          "As at March 31,": -89430.7170934117,
+          "As at October 31'": NaN,
+          "As at March 31,.1": -89430717.0934117
+        },
+        {
+          "Note No.": NaN,
+          "Unnamed: 1": null,
+          "Particulars": "Add: Profit for the year",
+          "As at October 31,": 47576.62213891232,
+          "As at March 31,": -48999.76506105229,
+          "As at October 31'": 62587780.0,
+          "As at March 31,.1": -48999765.06105229
+        },
+        {
+          "Note No.": NaN,
+          "Unnamed: 1": null,
+          "Particulars": "Closing Balance",
+          "As at October 31,": 47576.62213891232,
+          "As at March 31,": -138430.482154464,
+          "As at October 31'": NaN,
+          "As at March 31,.1": -138430482.154464
+        }
+      ]
+    }
+  }
+}
+
+SOURCE_AGGREGATES:
+{
+  "sheets": {
+    "P&L": {
+      "year_columns": [],
+      "column_totals": {
+        "Note No.": 117.1,
+        "As at November30": 2574264044.13,
+        "As at March 31,": 580981232.3789476
+      },
+      "by_particulars": []
+    },
+    "BS": {
+      "year_columns": [],
+      "column_totals": {
+        "Particulars": 13.0,
+        "Note No.": 114.0,
+        "As at October 31,": 1346143.6631688965,
+        "As at March 31,": 301498.8720421442,
+        "As at October 31,.1": 1346143683.1699843,
+        "As at March 31,.1": 301498872.0421442
+      },
+      "by_particulars": []
+    },
+    "Notes BS and P&L": {
+      "year_columns": [],
+      "column_totals": {
+        "Note No.": 147.0,
+        "As at October 31,": 2842931.4226411693,
+        "As at March 31,": 745411.612371072,
+        "As at October 31'": 2825377116.2244325,
+        "As at March 31,.1": 745411612.371072
+      },
+      "by_particulars": []
+    }
+  }
+}
+
+TEMPLATE_SCHEMA:
+{
+  "P&L": {
+    "label_header": "Sr no.",
+    "required_rows": [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI",
+      "VII",
+      "VIII",
+      "IX",
+      "X",
+      "XI",
+      "XII",
+      "XIII",
+      "XIV",
+      "XV"
+    ],
+    "year_headers": [
+      "2023-2024",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Sr no.",
+      "Particulars",
+      "2023-2024",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  },
+  "BS": {
+    "label_header": "Particulars",
+    "required_rows": [
+      "Assets",
+      "Non-current assets",
+      "(a) property, plant and equipment",
+      "(i) moveable",
+      "(ii) immoveable",
+      "- Land & Building",
+      "- Plant & Machinery",
+      "(b) capital work in progress",
+      "(c) investment property",
+      "(d) goodwill",
+      "(e) other intangible assets",
+      "(f) intangible assets under development",
+      "(g) biological assets other than bearer plants",
+      "(h) right of use of assets",
+      "(i) financial assets",
+      "(i)Investments in Subsidiary/JV/Associate",
+      "(ii)Other Non-Current Investments",
+      "(iii)long term loans and advances",
+      "(iv) deferred tax assets(net)",
+      "(j) other non-current assets",
+      "Other Non-Operating Assets",
+      "Deposits",
+      "Total non current assets",
+      "Current assets",
+      "(a) inventories",
+      "(b) financial assets",
+      "(i)Current investment",
+      "(ii) trade receivables",
+      "(iii) cash and cash equivalents",
+      "(iv) bank balance other than (iii)above",
+      "(v) short term loans & advances",
+      "(vii) current tax assets (net)",
+      "(c) other current assets",
+      "Total current assets",
+      "Total Assets",
+      "EQUITY AND LIABILITIES",
+      "Equity",
+      "(a) Equity share capital",
+      "(b) Preference share capital",
+      "(c) Equity Infusion",
+      "(d) Share Application Money Pending Allotment",
+      "(e) other equity",
+      "(i) Securities Premium",
+      "(ii) revaluation Reserve",
+      "(iii) General Reserves",
+      "(iv) Retained Earnings",
+      "Total Equity",
+      "Liabilities",
+      "Non-current liabilities",
+      "(a)financial liabilities",
+      "(i)borrowings",
+      "(ii) other financial liabilities",
+      "(iii) lease liabilities",
+      "(b) provision",
+      "(c) deferred tax liabilities(net)",
+      "(d) other non current liabilities",
+      "(e) other non operating liabilities",
+      "Total Non - current Liabilities",
+      "Current liabilities",
+      "(a) financial liabilities",
+      "(i) borrowings",
+      "(ii) trade payables",
+      "(iii) other financial liabilities(other than these specified in item (c))",
+      "(b) other current liabilities",
+      "(c) provisions",
+      "(d) current tax liabilities(net)",
+      "Total Current Liabilities",
+      "Total Equity and Liabilities",
+      "Check"
+    ],
+    "year_headers": [
+      "2023-2024",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Particulars",
+      "2023-2024",
+      "20245-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  },
+  "Cash Flow": {
+    "label_header": "Sr No",
+    "required_rows": [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI"
+    ],
+    "year_headers": [
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Sr No",
+      "Particulars",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  }
+}

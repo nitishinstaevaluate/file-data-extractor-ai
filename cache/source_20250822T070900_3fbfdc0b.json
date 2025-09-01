@@ -1,0 +1,328 @@
+{
+  "id": "source_20250822T070900_3fbfdc0b",
+  "kind": "source",
+  "created_at": "2025-08-22T07:09:00.347452Z",
+  "payload": {
+    "file_path": "uploads/normalized/20250822_123900_Balance_Sheet-Nov_24_BLP_11UA__normalized.xlsx",
+    "sheets": {
+      "P&L": {
+        "headers": [
+          "Particulars",
+          "Unnamed: 1",
+          "Note No.",
+          "As at November30",
+          "As at March 31,"
+        ],
+        "dtypes": {
+          "Particulars": "object",
+          "Unnamed: 1": "object",
+          "Note No.": "float64",
+          "As at November30": "float64",
+          "As at March 31,": "float64"
+        },
+        "row_count": 31,
+        "sample_rows": [
+          {
+            "Particulars": null,
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": "I",
+            "Unnamed: 1": "Revenue from operations (Gross)",
+            "Note No.": 15.0,
+            "As at November30": 639465915.73,
+            "As at March 31,": 154609064.88
+          },
+          {
+            "Particulars": "II",
+            "Unnamed: 1": "Other Income",
+            "Note No.": 16.0,
+            "As at November30": 206269.0,
+            "As at March 31,": 2886184.48
+          },
+          {
+            "Particulars": "III",
+            "Unnamed: 1": "Total Revenue",
+            "Note No.": NaN,
+            "As at November30": 639672184.73,
+            "As at March 31,": 157495249.36
+          },
+          {
+            "Particulars": "IV",
+            "Unnamed: 1": "Expenses:",
+            "Note No.": NaN,
+            "As at November30": NaN,
+            "As at March 31,": NaN
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Cost of good Sold",
+            "Note No.": 17.0,
+            "As at November30": 147077161.0,
+            "As at March 31,": 36800839.90000001
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Employee Benefit Expense",
+            "Note No.": 18.0,
+            "As at November30": 30586463.64,
+            "As at March 31,": 33846646.6
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Finance Cost",
+            "Note No.": 19.0,
+            "As at November30": 195378.41,
+            "As at March 31,": 120261.4
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Depreciation and Amortisation expenses",
+            "Note No.": 10.0,
+            "As at November30": 270020.8510877626,
+            "As at March 31,": 485249.0810522374
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Other expenses",
+            "Note No.": 20.0,
+            "As at November30": 398955380.26,
+            "As at March 31,": 135242017.44
+          }
+        ]
+      },
+      "BS": {
+        "headers": [
+          "Particulars",
+          "Unnamed: 1",
+          "Note No.",
+          "As at October 31,",
+          "As at March 31,",
+          "As at October 31,.1",
+          "As at March 31,.1"
+        ],
+        "dtypes": {
+          "Particulars": "object",
+          "Unnamed: 1": "object",
+          "Note No.": "float64",
+          "As at October 31,": "float64",
+          "As at March 31,": "float64",
+          "As at October 31,.1": "float64",
+          "As at March 31,.1": "float64"
+        },
+        "row_count": 37,
+        "sample_rows": [
+          {
+            "Particulars": null,
+            "Unnamed: 1": null,
+            "Note No.": NaN,
+            "As at October 31,": NaN,
+            "As at March 31,": NaN,
+            "As at October 31,.1": NaN,
+            "As at March 31,.1": NaN
+          },
+          {
+            "Particulars": "I",
+            "Unnamed: 1": "EQUITY AND LIABILITIES",
+            "Note No.": NaN,
+            "As at October 31,": NaN,
+            "As at March 31,": NaN,
+            "As at October 31,.1": NaN,
+            "As at March 31,.1": NaN
+          },
+          {
+            "Particulars": 1,
+            "Unnamed: 1": "Shareholder's Funds",
+            "Note No.": NaN,
+            "As at October 31,": NaN,
+            "As at March 31,": NaN,
+            "As at October 31,.1": NaN,
+            "As at March 31,.1": NaN
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Share Capital",
+            "Note No.": 3.0,
+            "As at October 31,": 166.72,
+            "As at March 31,": 166.82,
+            "As at October 31,.1": 166720.0,
+            "As at March 31,.1": 166820.0
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "(b) Reserves and Surplus",
+            "Note No.": 4.0,
+            "As at October 31,": 101291.79,
+            "As at March 31,": 38704.010845536,
+            "As at October 31,.1": 101291790.0,
+            "As at March 31,.1": 38704010.84553599
+          },
+          {
+            "Particulars": 2,
+            "Unnamed: 1": "Share application money pending allotment",
+            "Note No.": 5.0,
+            "As at October 31,": 0.065,
+            "As at March 31,": 0.065,
+            "As at October 31,.1": 65.0,
+            "As at March 31,.1": 65.0
+          },
+          {
+            "Particulars": 3,
+            "Unnamed: 1": "Non Current Liabilities",
+            "Note No.": NaN,
+            "As at October 31,": NaN,
+            "As at March 31,": NaN,
+            "As at October 31,.1": NaN,
+            "As at March 31,.1": NaN
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "Long Term Provisions",
+            "Note No.": 6.0,
+            "As at October 31,": 791.324,
+            "As at March 31,": 790.479,
+            "As at October 31,.1": 791324.0,
+            "As at March 31,.1": 790479.0
+          },
+          {
+            "Particulars": 4,
+            "Unnamed: 1": "Current Liabilities",
+            "Note No.": NaN,
+            "As at October 31,": NaN,
+            "As at March 31,": NaN,
+            "As at October 31,.1": NaN,
+            "As at March 31,.1": NaN
+          },
+          {
+            "Particulars": null,
+            "Unnamed: 1": "(a) Trade Payables",
+            "Note No.": 7.0,
+            "As at October 31,": NaN,
+            "As at March 31,": NaN,
+            "As at October 31,.1": NaN,
+            "As at March 31,.1": NaN
+          }
+        ]
+      },
+      "Notes BS and P&L": {
+        "headers": [
+          "Note No.",
+          "Unnamed: 1",
+          "Particulars",
+          "As at October 31,",
+          "As at March 31,",
+          "As at October 31'",
+          "As at March 31,.1"
+        ],
+        "dtypes": {
+          "Note No.": "float64",
+          "Unnamed: 1": "object",
+          "Particulars": "object",
+          "As at October 31,": "float64",
+          "As at March 31,": "float64",
+          "As at October 31'": "float64",
+          "As at March 31,.1": "float64"
+        },
+        "row_count": 84,
+        "sample_rows": [
+          {
+            "Note No.": NaN,
+            "Unnamed: 1": null,
+            "Particulars": null,
+            "As at October 31,": NaN,
+            "As at March 31,": NaN,
+            "As at October 31'": NaN,
+            "As at March 31,.1": NaN
+          },
+          {
+            "Note No.": 4.0,
+            "Unnamed: 1": "Reserves & Surplus",
+            "Particulars": null,
+            "As at October 31,": NaN,
+            "As at March 31,": NaN,
+            "As at October 31'": NaN,
+            "As at March 31,.1": NaN
+          },
+          {
+            "Note No.": NaN,
+            "Unnamed: 1": "(a)",
+            "Particulars": "Security Premium",
+            "As at October 31,": NaN,
+            "As at March 31,": NaN,
+            "As at October 31'": NaN,
+            "As at March 31,.1": NaN
+          },
+          {
+            "Note No.": NaN,
+            "Unnamed: 1": null,
+            "Particulars": "Opening Balance",
+            "As at October 31,": 38704.010845536,
+            "As at March 31,": 26248.612,
+            "As at October 31'": 38704010.84553599,
+            "As at March 31,.1": 26248612.0
+          },
+          {
+            "Note No.": NaN,
+            "Unnamed: 1": null,
+            "Particulars": "Add: Premium on issue of Shares during the year",
+            "As at October 31,": 0.0,
+            "As at March 31,": 149990.3,
+            "As at October 31'": 0.0,
+            "As at March 31,.1": 149990300.0
+          },
+          {
+            "Note No.": NaN,
+            "Unnamed: 1": null,
+            "Particulars": "Closing Balance",
+            "As at October 31,": 38704.010845536,
+            "As at March 31,": 176238.912,
+            "As at October 31'": 38704010.84553599,
+            "As at March 31,.1": 176238912.0
+          },
+          {
+            "Note No.": NaN,
+            "Unnamed: 1": "(b)",
+            "Particulars": "Surplus in Statement of Profit & Loss",
+            "As at October 31,": NaN,
+            "As at March 31,": NaN,
+            "As at October 31'": NaN,
+            "As at March 31,.1": NaN
+          },
+          {
+            "Note No.": NaN,
+            "Unnamed: 1": null,
+            "Particulars": "Opening Balance",
+            "As at October 31,": 0.0,
+            "As at March 31,": -89430.7170934117,
+            "As at October 31'": NaN,
+            "As at March 31,.1": -89430717.0934117
+          },
+          {
+            "Note No.": NaN,
+            "Unnamed: 1": null,
+            "Particulars": "Add: Profit for the year",
+            "As at October 31,": 47576.62213891232,
+            "As at March 31,": -48999.76506105229,
+            "As at October 31'": 62587780.0,
+            "As at March 31,.1": -48999765.06105229
+          },
+          {
+            "Note No.": NaN,
+            "Unnamed: 1": null,
+            "Particulars": "Closing Balance",
+            "As at October 31,": 47576.62213891232,
+            "As at March 31,": -138430.482154464,
+            "As at October 31'": NaN,
+            "As at March 31,.1": -138430482.154464
+          }
+        ]
+      }
+    },
+    "original_file_path": "uploads/20250822_123900_Balance_Sheet-Nov_24_BLP_11UA.xlsx",
+    "normalized_file_path": "uploads/normalized/20250822_123900_Balance_Sheet-Nov_24_BLP_11UA__normalized.xlsx"
+  },
+  "source_path": "uploads/normalized/20250822_123900_Balance_Sheet-Nov_24_BLP_11UA__normalized.xlsx"
+}
