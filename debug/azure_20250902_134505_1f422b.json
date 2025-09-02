@@ -1,0 +1,289 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a financial analyst. Produce a strict JSON mapping to fill the TEMPLATE sheets (BS, P&L, Cash Flow) using values from ALL SOURCE sheets. Use reasonable label synonyms. If multiple fiscal years are present in SOURCE, map them to template year columns. Only output JSON, no markdown."
+    },
+    {
+      "role": "user",
+      "content": "TEMPLATE STRUCTURE:\nTemplate Sheet: BS\nLabel Column: Particulars\nYear Columns: ['2023-2024', '20245-2025', '2025-2026', '2026-2027', '2027-2028', '2028-2029', '2029-2030']\nRequired Labels (examples): Assets, Non-current assets, (a) property, plant and equipment, (i) moveable, (ii) immoveable, - Land & Building, - Plant & Machinery, (b) capital work in progress, (c) investment property, (d) goodwill, (e) other intangible assets, (f) intangible assets under development, (g) biological assets other than bearer plants, (h) right of use of assets, (i) financial assets, (i)Investments in Subsidiary/JV/Associate, (ii)Other Non-Current Investments, (iii)long term loans and advances, (iv) deferred tax assets(net), (j) other non-current assets, Other Non-Operating Assets, Deposits, Total non current assets, Current assets, (a) inventories, (b) financial assets, (i)Current investment, (ii) trade receivables, (iii) cash and cash equivalents, (iv) bank balance other than (iii)above, (v) short term loans & advances, (vii) current tax assets (net), (c) other current assets, Total current assets, Total Assets, EQUITY AND LIABILITIES, Equity, (a) Equity share capital, (b) Preference share capital, (c) Equity Infusion, (d) Share Application Money Pending Allotment, (e) other equity, (i) Securities Premium, (ii) revaluation Reserve, (iii) General Reserves, (iv) Retained Earnings, Total Equity, Liabilities, Non-current liabilities, (a)financial liabilities, (i)borrowings, (ii) other financial liabilities, (iii) lease liabilities, (b) provision, (c) deferred tax liabilities(net), (d) other non current liabilities, (e) other non operating liabilities, Total Non - current Liabilities, Current liabilities, (a) financial liabilities\n\nTemplate Sheet: P&L\nLabel Column: Particulars\nYear Columns: ['2023-2024', '2024-2025', '2025-2026', '2026-2027', '2027-2028', '2028-2029', '2029-2030']\nRequired Labels (examples): Income, Revenue From Operations/Sales, Other Operating Income:, Other Non-Operating Income, Commission earned, Investment Income, Interest Income, Profit on sale of property, plant & equipment, Profit on sale of Intangible asset, Frachise fees, Profit on sale of equipment, Other Income, Total Income, Expenses, Cost of materials consumed, Purchases of Stock-in-Trade, Changes in Inventory, Employee benefits expense, Other Operating Expenses, Other Non-Operating expenses:, Loss on sale of property, plant & equipment, Loss on sale of Intangible asset, Other Non Operating Expenses, Total Expense, Earnings Before Interest Taxation, Depreciation and Amortisation (EBITDA), Less: Depreciation and amortization expense, Earnings Before Interest Taxation (EBIT), Finance costs, Profit/(loss) before exceptional items and tax (I - IV), Exceptional Items, Profit/(loss) before tax (V-VI), Tax expense:, (1) Current tax, (2) Deferred tax, Total Tax Expense, Profit (Loss) for the period from continuing operations (VII-VIII), Profit/(loss) from discontinued operations, Tax expense of discontinued operations, Profit/(loss) from Discontinued operations (after tax) (X-XI), Profit/(loss) for the period (IX+XII), Other Comprehensive Income, Foreign currency translation gains, A, (i) Items that will not be reclassified to profit or loss, (ii) Income tax relating to items that will not be reclassified to profit or loss, B, (i) Items that will be reclassified to profit or loss, (ii) Income tax relating to items that will be reclassified to profit or loss, Total Comprehensive Income for the period (XIII+XIV) (Comprising Profit (Loss) and Other Comprehensive Income for the period)\n\nTemplate Sheet: Cash Flow\nLabel Column: Particulars\nYear Columns: [' 2024-2025', ' 2025-2026 ', '2026-2027', '2027-2028', '2028-2029', '2029-2030']\nRequired Labels (examples): Operating Cash Flow:, Profit before Interest tax and exceptional items, Adjustments for:, Depreciation & Amortization, Investment income, Finance cost, Profit / (Loss) on the sale of property, plant & equipment, Profit / (Loss) on the sale of intangible assets, Working capital changes:, (Increase) / Decrease in trade and other receivables, (Increase) / Decrease in inventories, (Increase) / Decrease in Other Current Assets, (Increase) / Decrease in Loans & Advances, (Increase) / Decrease in Tax Assets, Increase / (Decrease) in trade payables, Increase / (Decrease) in other payables, Increase / (Decrease) in provisions and other current Liabilities, Increase / (Decrease) in Non-Current Liabilities, Increase / (Decrease) in Tax Liabilities, Effect of foreign exchange, Income taxes paid, Net cash from operating activities, Cash flows from investing activities, Purchase/Sale of property, plant and equipment, Proceeds from sale of equipment, Proceeds from sale of intangibles, Acquisition of investments, Net cash used in investing activities, Cash flows from financing activities, Proceed from issue of share capital, Proceed from issue of preference share capital, Proceeds/Repayment from long-term borrowings, Proceeds/Repayment Short-term borrowings, Proceeds / (repayment) of lease liability, net, Finance cost, Share Application money pending, Net cash used in financing activities, Net increase in cash and cash equivalents (I+II+III), Cash and cash equivalents at beginning of period, Cash and cash equivalents at end of period (IV+V)\n\n\nSOURCE SNAPSHOT (tables):\nSheet: 20250902_134431_src1_Input_Balance_Sheet-Nov_24_BLP_11UA.xlsx::P&L\nRows (first 34):\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '(CIN:U51909KA2020PTC133781)', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'Statement of Profit & Loss for the year ended October 31, 2024', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'Particulars', 'Unnamed: 1': '', 'Unnamed: 2': 'Note No.', 'Unnamed: 3': 'As at November30', 'Unnamed: 4': 'As at March 31,'}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '2024 (Rs.)', 'Unnamed: 4': '2024 (Rs.)'}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'I', 'Unnamed: 1': 'Revenue from operations (Gross)', 'Unnamed: 2': 15, 'Unnamed: 3': 639465915.73, 'Unnamed: 4': 154609064.87999997}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'II', 'Unnamed: 1': 'Other Income', 'Unnamed: 2': 16, 'Unnamed: 3': 206269, 'Unnamed: 4': 2886184.48}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'III', 'Unnamed: 1': 'Total Revenue', 'Unnamed: 2': '', 'Unnamed: 3': 639672184.73, 'Unnamed: 4': 157495249.35999995}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'IV', 'Unnamed: 1': 'Expenses:', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': 'Cost of good Sold', 'Unnamed: 2': 17, 'Unnamed: 3': 147077161, 'Unnamed: 4': 36800839.900000006}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': 'Employee Benefit Expense', 'Unnamed: 2': 18, 'Unnamed: 3': 30586463.64, 'Unnamed: 4': 33846646.6}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': 'Finance Cost', 'Unnamed: 2': 19, 'Unnamed: 3': 195378.41, 'Unnamed: 4': 120261.4}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': 'Depreciation and Amortisation expenses', 'Unnamed: 2': 10, 'Unnamed: 3': 270020.85108776257, 'Unnamed: 4': 485249.0810522374}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': 'Other expenses', 'Unnamed: 2': 20, 'Unnamed: 3': 398955380.26, 'Unnamed: 4': 135242017.44}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': 'Total Expenses', 'Unnamed: 2': '', 'Unnamed: 3': 577084404.1610878, 'Unnamed: 4': 206495014.42105225}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'V', 'Unnamed: 1': 'Profit before tax, Prior Period Items and  Exceptional items', 'Unnamed: 2': '', 'Unnamed: 3': 62587780.56891227, 'Unnamed: 4': -48999765.06105229}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'VI', 'Unnamed: 1': 'Prior Period Expenses/(Income)', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': '-'}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'VII', 'Unnamed: 1': 'Profit before tax and Exceptional items', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'VIII', 'Unnamed: 1': 'Impairment of Property, Plant and Equipment', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'IX', 'Unnamed: 1': 'Profit before tax', 'Unnamed: 2': '', 'Unnamed: 3': 30586463.64, 'Unnamed: 4': -48999765.06105229}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'X', 'Unnamed: 1': 'Tax expense:', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': 'Current tax', 'Unnamed: 2': '', 'Unnamed: 3': 0, 'Unnamed: 4': 0}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': 'Earlier Year Tax', 'Unnamed: 2': '', 'Unnamed: 3': 0, 'Unnamed: 4': 0}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': 'Deferred tax', 'Unnamed: 2': '', 'Unnamed: 3': 0, 'Unnamed: 4': 0}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'IX', 'Unnamed: 1': 'Profit for the period', 'Unnamed: 2': '', 'Unnamed: 3': 47576622.13891232, 'Unnamed: 4': -48999765.06105229}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'X', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'Significant Accounting Policies', 'Unnamed: 1': '', 'Unnamed: 2': 2.1, 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'The accompanying notes are an integral part of the financial statements.', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'As per our report of even date attached.', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'For  KPMR & Co.', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'Chartered Accountants.', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'Firm Registration No. 104497W', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'CA Rishika Khandelwal', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'Partner', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'M. No. ', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': ''}\n\nSheet: 20250902_134431_src1_Input_Balance_Sheet-Nov_24_BLP_11UA.xlsx::BS\nRows (first 40):\n{'Unnamed: 0': 'BAYPURE LIFESTYLE PRIVATE LIMITED', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: '`'}\n{'Unnamed: 0': '(CIN:U51909KA2020PTC133781)', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 'Balance Sheet as at October 31, 2024', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 'Particulars', 'Unnamed: 1': '', 'Unnamed: 2': 'Note No.', -1.0878429748117924e-06: 'As at October 31,', -0.0010000000038417056: 'As at March 31,', -0.0010879039764404297: 'As at October 31,', -2.000000014901161: 'As at March 31,'}\n{'Unnamed: 0': '', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: \"2024 (In Rs. '000)\", -0.0010000000038417056: \"2024 (In Rs. '000)\", -0.0010879039764404297: '2024 (Rs.)', -2.000000014901161: '2024 (Rs.)'}\n{'Unnamed: 0': 'I', 'Unnamed: 1': 'EQUITY AND LIABILITIES', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 1, 'Unnamed: 1': \"Shareholder's Funds\", 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': '', 'Unnamed: 1': 'Share Capital', 'Unnamed: 2': 3, -1.0878429748117924e-06: 166.72, -0.0010000000038417056: 166.82, -0.0010879039764404297: 166720, -2.000000014901161: 166820}\n{'Unnamed: 0': '', 'Unnamed: 1': '(b) Reserves and Surplus', 'Unnamed: 2': 4, -1.0878429748117924e-06: 101291.79, -0.0010000000038417056: 38704.010845535995, -0.0010879039764404297: 101291790, -2.000000014901161: 38704010.84553599}\n{'Unnamed: 0': 2, 'Unnamed: 1': 'Share application money pending allotment', 'Unnamed: 2': 5, -1.0878429748117924e-06: 0.065, -0.0010000000038417056: 0.065, -0.0010879039764404297: 65, -2.000000014901161: 65}\n{'Unnamed: 0': 3, 'Unnamed: 1': 'Non Current Liabilities', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': '', 'Unnamed: 1': 'Long Term Provisions', 'Unnamed: 2': 6, -1.0878429748117924e-06: 791.324, -0.0010000000038417056: 790.479, -0.0010879039764404297: 791324, -2.000000014901161: 790479}\n{'Unnamed: 0': 4, 'Unnamed: 1': 'Current Liabilities', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': '', 'Unnamed: 1': '(a) Trade Payables', 'Unnamed: 2': 7, -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': '', 'Unnamed: 1': ' - To Micro, Small and Medium Enterprises', 'Unnamed: 2': '', -1.0878429748117924e-06: 0, -0.0010000000038417056: '', -0.0010879039764404297: 0, -2.000000014901161: ''}\n{'Unnamed: 0': '', 'Unnamed: 1': ' - To Other than Micro, Small and Medium Enterprises', 'Unnamed: 2': '', -1.0878429748117924e-06: 74914.50637999993, -0.0010000000038417056: 24123.359220000006, -0.0010879039764404297: 74914506.37999994, -2.000000014901161: 24123359.220000006}\n{'Unnamed: 0': '', 'Unnamed: 1': '(b) Short-term provisions', 'Unnamed: 2': 8, -1.0878429748117924e-06: 1150.311, -0.0010000000038417056: 4373.14616, -0.0010879039764404297: 1150311, -2.000000014901161: 4373146.16}\n{'Unnamed: 0': '', 'Unnamed: 1': '(c) Other Current Liabilities', 'Unnamed: 2': 9, -1.0878429748117924e-06: 158221.20471000002, -0.0010000000038417056: 7216.83809, -0.0010879039764404297: 158221204.71, -2.000000014901161: 7216838.09}\n{'Unnamed: 0': '', 'Unnamed: 1': 'Total', 'Unnamed: 2': '', -1.0878429748117924e-06: 336535.92108999996, -0.0010000000038417056: 75374.71831553601, -0.0010879039764404297: 336535921.0899999, -2.000000014901161: 75374718.315536}\n{'Unnamed: 0': 'II', 'Unnamed: 1': 'ASSETS', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 1, 'Unnamed: 1': 'Non-current assets', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': '', 'Unnamed: 1': '(a) Property, Plant and Equiments and Intangible Assets', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': '', 'Unnamed: 1': '         Property, Plant and Equipments', 'Unnamed: 2': 10, -1.0878429748117924e-06: 690.7561955360726, -0.0010000000038417056: 960.7870455360726, -0.0010879039764404297: 690766.1955360726, -2.000000014901161: 960787.0455360726}\n{'Unnamed: 0': 2, 'Unnamed: 1': 'Current assets', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': '', 'Unnamed: 1': '(a) Closing Stock', 'Unnamed: 2': 10, -1.0878429748117924e-06: 66529.897, -0.0010000000038417056: 18983.774, -0.0010879039764404297: 66529897, -2.000000014901161: 18983774}\n{'Unnamed: 0': '', 'Unnamed: 1': '(b) Short Term Loans & Advances', 'Unnamed: 2': 11, -1.0878429748117924e-06: 29245.496, -0.0010000000038417056: 31576.461, -0.0010879039764404297: 29245496, -2.000000014901161: 31576461}\n{'Unnamed: 0': '', 'Unnamed: 1': '(c) Trade Receivables', 'Unnamed: 2': 12, -1.0878429748117924e-06: 69358.78159891219, -0.0010000000038417056: 7150.63722, -0.0010879039764404297: 69358781.5989122, -2.000000014901161: 7150637.22}\n{'Unnamed: 0': '', 'Unnamed: 1': '(d) Cash and Bank Balances', 'Unnamed: 2': 13, -1.0878429748117924e-06: 30897.874, -0.0010000000038417056: 3926.66868, -0.0010879039764404297: 30897874, -2.000000014901161: 3926668.68}\n{'Unnamed: 0': '', 'Unnamed: 1': '(e) Other Current assets', 'Unnamed: 2': 14, -1.0878429748117924e-06: 139813.10570000001, -0.0010000000038417056: 12776.389760000005, -0.0010879039764404297: 139813105.70000002, -2.000000014901161: 12776389.760000005}\n{'Unnamed: 0': '', 'Unnamed: 1': 'Total', 'Unnamed: 2': '', -1.0878429748117924e-06: 336535.91049444827, -0.0010000000038417056: 75374.71770553608, -0.0010879039764404297: 336535920.4944483, -2.000000014901161: 75374717.70553607}\n{'Unnamed: 0': 'Significant Accounting Policies', 'Unnamed: 1': '', 'Unnamed: 2': 2, -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: 0.0010879039764404297, -2.000000014901161: ''}\n{'Unnamed: 0': 'The accompanying notes are an integral part of the financial statements.', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 'As per our report of even date attached.', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 'For  KPMR & Co.', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: 'For and on behalf of Board', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 'Chartered Accountants.', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 'Firm Registration No. 104497W', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 'CA Rishika Khandelwal', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: 'Srimalini Adapureddy', -0.0010000000038417056: 'Sreedevi Adapureddi', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 'Partner', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: 'Director', -0.0010000000038417056: 'Director', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 'M. No. ', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: 'DIN: 08610533', -0.0010000000038417056: 'DIN: 08179790', -0.0010879039764404297: '', -2.000000014901161: ''}\n{'Unnamed: 0': 'Place : Mumbai', 'Unnamed: 1': '', 'Unnamed: 2': '', -1.0878429748117924e-06: '', -0.0010000000038417056: '', -0.0010879039764404297: '', -2.000000014901161: ''}\n\nSheet: 20250902_134431_src1_Input_Balance_Sheet-Nov_24_BLP_11UA.xlsx::Notes BS and P&L\nRows (first 40):\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'Notes to Financial Statements for the year ended October 31, 2024', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 'Note No', 'Unnamed: 1': '', 'Unnamed: 2': 'Particulars', 'Unnamed: 3': 'As at October 31,', 'Unnamed: 4': 'As at March 31,', 'Unnamed: 5': \"As at October 31'\", 'Unnamed: 6': 'As at March 31,'}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': \"2024 (In Rs. '000)\", 'Unnamed: 4': \"2024 (In Rs. '000)\", 'Unnamed: 5': '2024 (Rs.)', 'Unnamed: 6': '2024 (Rs.)'}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 4, 'Unnamed: 1': 'Reserves & Surplus', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '(a)', 'Unnamed: 2': 'Security Premium', 'Unnamed: 3': '', 'Unnamed: 4': '', 'Unnamed: 5': ' ', 'Unnamed: 6': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': ' Opening Balance', 'Unnamed: 3': 38704.010845535995, 'Unnamed: 4': 26248.612, 'Unnamed: 5': 38704010.84553599, 'Unnamed: 6': 26248612}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': ' Add: Premium on issue of Shares during the year', 'Unnamed: 3': 0, 'Unnamed: 4': 149990.3, 'Unnamed: 5': 0, 'Unnamed: 6': 149990300}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': ' Closing Balance', 'Unnamed: 3': 38704.010845535995, 'Unnamed: 4': 176238.91199999998, 'Unnamed: 5': 38704010.84553599, 'Unnamed: 6': 176238912}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '(b)', 'Unnamed: 2': 'Surplus in Statement of Profit & Loss', 'Unnamed: 3': '', 'Unnamed: 4': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': ' Opening Balance', 'Unnamed: 3': 0, 'Unnamed: 4': -89430.7170934117, 'Unnamed: 5': '', 'Unnamed: 6': -89430717.0934117}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': ' Add: Profit for the year', 'Unnamed: 3': 47576.62213891232, 'Unnamed: 4': -48999.76506105229, 'Unnamed: 5': 62587780, 'Unnamed: 6': -48999765.06105229}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': ' Closing Balance', 'Unnamed: 3': 47576.62213891232, 'Unnamed: 4': -138430.482154464, 'Unnamed: 5': '', 'Unnamed: 6': -138430482.154464}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': ' Opening Balance', 'Unnamed: 3': 0, 'Unnamed: 4': 911.958, 'Unnamed: 5': '', 'Unnamed: 6': 911958}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': ' Add: Additions/(Deductions) during the year', 'Unnamed: 3': 0, 'Unnamed: 4': -16.377, 'Unnamed: 5': '', 'Unnamed: 6': -16377}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': ' Closing Balance', 'Unnamed: 3': 0, 'Unnamed: 4': 895.581, 'Unnamed: 5': 0, 'Unnamed: 6': 895581}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Total (a+b+c)', 'Unnamed: 3': 86280.63298444831, 'Unnamed: 4': 1791.162, 'Unnamed: 5': 101291790.845536, 'Unnamed: 6': 1791162}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 5, 'Unnamed: 1': 'Share Application Money pending allotment', 'Unnamed: 2': '', 'Unnamed: 3': 0.065, 'Unnamed: 4': 0.065, 'Unnamed: 5': 65, 'Unnamed: 6': 65}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': 0.065, 'Unnamed: 4': 0.065, 'Unnamed: 5': 65, 'Unnamed: 6': 65}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 6, 'Unnamed: 1': 'Non Current Liabilities', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Long Term Provisions(Provision for Gratuity)', 'Unnamed: 3': 791.324, 'Unnamed: 4': 790.479, 'Unnamed: 5': 791324, 'Unnamed: 6': 790479}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': 790.479, 'Unnamed: 4': 790.479, 'Unnamed: 5': 790479, 'Unnamed: 6': 790479}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 7, 'Unnamed: 1': 'Trade Payables', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'For Goods and Services', 'Unnamed: 3': '', 'Unnamed: 4': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Due to Micro and Small Enterprises', 'Unnamed: 3': 0, 'Unnamed: 4': '', 'Unnamed: 5': 0, 'Unnamed: 6': 0}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Due to Other Enterprises', 'Unnamed: 3': 74914.50637999993, 'Unnamed: 4': 24123.359220000006, 'Unnamed: 5': 74914506.37999994, 'Unnamed: 6': 24123359.220000006}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Total', 'Unnamed: 3': 74914.50637999993, 'Unnamed: 4': 24123.359220000006, 'Unnamed: 5': 74914506.37999994, 'Unnamed: 6': 24123359.220000006}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 8, 'Unnamed: 1': 'Short Term Provisions', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '(a)', 'Unnamed: 2': 'Others', 'Unnamed: 3': '', 'Unnamed: 4': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': '   i)Provision for Damaged Goods', 'Unnamed: 3': 1212.57, 'Unnamed: 4': 1165.41, 'Unnamed: 5': 1212570, 'Unnamed: 6': 1165410}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': '   ii) Provision for Gratuity', 'Unnamed: 3': 0, 'Unnamed: 4': 0.845, 'Unnamed: 5': '', 'Unnamed: 6': 845}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': '   ii) Provision for Expenses', 'Unnamed: 3': -62.259, 'Unnamed: 4': 3206.89116, 'Unnamed: 5': -62259, 'Unnamed: 6': 3206891.16}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': '', 'Unnamed: 3': 0, 'Unnamed: 4': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Total', 'Unnamed: 3': 1150.311, 'Unnamed: 4': 4373.14616, 'Unnamed: 5': 1150311, 'Unnamed: 6': 4373146.16}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': 9, 'Unnamed: 1': 'Other Current Liabilities', 'Unnamed: 2': '', 'Unnamed: 3': '', 'Unnamed: 4': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Duties and Tax Payable', 'Unnamed: 3': 131875.97339, 'Unnamed: 4': 719.41676, 'Unnamed: 5': 131875973.39, 'Unnamed: 6': 719416.76}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Creditor for Expenses', 'Unnamed: 3': 0, 'Unnamed: 4': 239.631, 'Unnamed: 5': 0, 'Unnamed: 6': 239631}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Advance from Customers', 'Unnamed: 3': 5133.071400000001, 'Unnamed: 4': 1747.4756100000002, 'Unnamed: 5': 5133071.4, 'Unnamed: 6': 1747475.61}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Bank Overdraft', 'Unnamed: 3': 0, 'Unnamed: 4': 4357.87023, 'Unnamed: 5': 0, 'Unnamed: 6': 4357870.23}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Others', 'Unnamed: 3': 21212.159920000002, 'Unnamed: 4': 152.44448999999963, 'Unnamed: 5': 21212159.92, 'Unnamed: 6': 152444.48999999964}\n{'BAYPURE LIFESTYLE PRIVATE LIMITED': '', 'Unnamed: 1': '', 'Unnamed: 2': 'Total', 'Unnamed: 3': 158221.20471000002, 'Unnamed: 4': 7216.83809, 'Unnamed: 5': 158221204.70999998, 'Unnamed: 6': 7216838.09}\n\nReturn a JSON object of the form: {\n  \"sheets\": {\n    \"BS\": [ {\"Particulars\": <one of template labels>, \"<template-year>\": <number>, ...}, ...],\n    \"P&L\": [ ... ],\n    \"Cash Flow\": [ ... ]\n  }\n}\nGuidelines:\n- Use the template's exact year headers; when needed, canonicalize year-like headers (e.g., 2023-24 => 2023-2024).\n- Only produce rows that exist in the template labels for that sheet.\n- If a target row in the template is a formula-calculated line, you may omit it; the workbook will compute it.\n- Numbers must be numeric (no commas).\n- CASH FLOW: Use the indirect method when explicit cash-flow tables are absent in SOURCE: derive CFO from P&L net profit plus non-cash adjustments and changes in working capital (Δ current assets/liabilities from BS). Derive CFI/CFF from movements in long-term assets and financing (equity/debt) in BS across years. Use available SOURCE evidence, otherwise leave formula-driven rows to the template.\n"
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-CBGRxt2pE3J6ndezsLMNTBctQhf1n",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "```json\n{\n  \"sheets\": {\n    \"BS\": [\n      {\n        \"Particulars\": \"Equity share capital\",\n        \"2023-2024\": 166720,\n        \"2024-2025\": 166820\n      },\n      {\n        \"Particulars\": \"Other equity\",\n        \"2023-2024\": 101291790,\n        \"2024-2025\": 38704010.84553599\n      },\n      {\n        \"Particulars\": \"Share Application Money Pending Allotment\",\n        \"2023-2024\": 65,\n        \"2024-2025\": 65\n      },\n      {\n        \"Particulars\": \"Non-current liabilities\",\n        \"2023-2024\": 791324,\n        \"2024-2025\": 790479\n      },\n      {\n        \"Particulars\": \"Trade Payables\",\n        \"2023-2024\": 74914506.37999994,\n        \"2024-2025\": 24123359.220000006\n      },\n      {\n        \"Particulars\": \"Short-term provisions\",\n        \"2023-2024\": 1150311,\n        \"2024-2025\": 4373146.16\n      },\n      {\n        \"Particulars\": \"Other Current Liabilities\",\n        \"2023-2024\": 158221204.71,\n        \"2024-2025\": 7216838.09\n      },\n      {\n        \"Particulars\": \"Property, Plant and Equipment\",\n        \"2023-2024\": 690766.1955360726,\n        \"2024-2025\": 960787.0455360726\n      },\n      {\n        \"Particulars\": \"Inventories\",\n        \"2023-2024\": 66529897,\n        \"2024-2025\": 18983774\n      },\n      {\n        \"Particulars\": \"Trade Receivables\",\n        \"2023-2024\": 69358781.5989122,\n        \"2024-2025\": 7150637.22\n      },\n      {\n        \"Particulars\": \"Cash and cash equivalents\",\n        \"2023-2024\": 30897874,\n        \"2024-2025\": 3926668.68\n      },\n      {\n        \"Particulars\": \"Other Current Assets\",\n        \"2023-2024\": 139813105.70000002,\n        \"2024-2025\": 12776389.760000005\n      }\n    ],\n    \"P&L\": [\n      {\n        \"Particulars\": \"Revenue From Operations/Sales\",\n        \"2023-2024\": 639465915.73,\n        \"2024-2025\": 154609064.87999997\n      },\n      {\n        \"Particulars\": \"Other Income\",\n        \"2023-2024\": 206269,\n        \"2024-2025\": 2886184.48\n      },\n      {\n        \"Particulars\": \"Cost of materials consumed\",\n        \"2023-2024\": 147077161,\n        \"2024-2025\": 36800839.900000006\n      },\n      {\n        \"Particulars\": \"Employee benefits expense\",\n        \"2023-2024\": 30586463.64,\n        \"2024-2025\": 33846646.6\n      },\n      {\n        \"Particulars\": \"Finance costs\",\n        \"2023-2024\": 195378.41,\n        \"2024-2025\": 120261.4\n      },\n      {\n        \"Particulars\": \"Depreciation and amortization expense\",\n        \"2023-2024\": 270020.85108776257,\n        \"2024-2025\": 485249.0810522374\n      },\n      {\n        \"Particulars\": \"Other Operating Expenses\",\n        \"2023-2024\": 398955380.26,\n        \"2024-2025\": 135242017.44\n      },\n      {\n        \"Particulars\": \"Profit/(loss) before tax\",\n        \"2023-2024\": 30586463.64,\n        \"2024-2025\": -48999765.06105229\n      },\n      {\n        \"Particulars\": \"Current tax\",\n        \"2023-2024\": 0,\n        \"2024-2025\": 0\n      },\n      {\n        \"Particulars\": \"Deferred tax\",\n        \"2023-2024\": 0,\n        \"2024-2025\": 0\n      },\n      {\n        \"Particulars\": \"Profit (Loss) for the period\",\n        \"2023-2024\": 47576622.13891232,\n        \"2024-2025\": -48999765.06105229\n      }\n    ],\n    \"Cash Flow\": [\n      {\n        \"Particulars\": \"Profit before Interest tax and exceptional items\",\n        \"2024-2025\": 30586463.64\n      },\n      {\n        \"Particulars\": \"Depreciation & Amortization\",\n        \"2024-2025\": 270020.85108776257\n      },\n      {\n        \"Particulars\": \"Finance cost\",\n        \"2024-2025\": 195378.41\n      },\n      {\n        \"Particulars\": \"(Increase) / Decrease in trade and other receivables\",\n        \"2024-2025\": -62208144.3789122\n      },\n      {\n        \"Particulars\": \"(Increase) / Decrease in inventories\",\n        \"2024-2025\": -47546123\n      },\n      {\n        \"Particulars\": \"Increase / (Decrease) in trade payables\",\n        \"2024-2025\": -50791147.15999994\n      },\n      {\n        \"Particulars\": \"Increase / (Decrease) in other payables\",\n        \"2024-2025\": -151004366.62\n      },\n      {\n        \"Particulars\": \"Net cash from operating activities\",\n        \"2024-2025\": -249507818.25682485\n      },\n      {\n        \"Particulars\": \"Purchase/Sale of property, plant and equipment\",\n        \"2024-2025\": -270020.85108776257\n      },\n      {\n        \"Particulars\": \"Net cash used in investing activities\",\n        \"2024-2025\": -270020.85108776257\n      },\n      {\n        \"Particulars\": \"Proceeds from issue of share capital\",\n        \"2024-2025\": 0\n      },\n      {\n        \"Particulars\": \"Net cash used in financing activities\",\n        \"2024-2025\": 0\n      },\n      {\n        \"Particulars\": \"Net increase in cash and cash equivalents (I+II+III)\",\n        \"2024-2025\": -249777839.1079126\n      },\n      {\n        \"Particulars\": \"Cash and cash equivalents at beginning of period\",\n        \"2024-2025\": 30897874\n      },\n      {\n        \"Particulars\": \"Cash and cash equivalents at end of period (IV+V)\",\n        \"2024-2025\": 3926668.68\n      }\n    ]\n  }\n}\n```",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        },
+        "content_filter_results": {
+          "hate": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "protected_material_code": {
+            "filtered": false,
+            "detected": false
+          },
+          "protected_material_text": {
+            "filtered": false,
+            "detected": false
+          },
+          "self_harm": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "sexual": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "violence": {
+            "filtered": false,
+            "severity": "safe"
+          }
+        }
+      }
+    ],
+    "created": 1756800877,
+    "model": "gpt-4o-2024-11-20",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": "fp_ee1d74bde0",
+    "usage": {
+      "completion_tokens": 1594,
+      "prompt_tokens": 9949,
+      "total_tokens": 11543,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    "prompt_filter_results": [
+      {
+        "prompt_index": 0,
+        "content_filter_results": {
+          "hate": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "jailbreak": {
+            "filtered": false,
+            "detected": false
+          },
+          "self_harm": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "sexual": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "violence": {
+            "filtered": false,
+            "severity": "safe"
+          }
+        }
+      }
+    ]
+  },
+  "parsed": {
+    "sheets": {
+      "BS": [
+        {
+          "Particulars": "Equity share capital",
+          "2023-2024": 166720,
+          "2024-2025": 166820
+        },
+        {
+          "Particulars": "Other equity",
+          "2023-2024": 101291790,
+          "2024-2025": 38704010.84553599
+        },
+        {
+          "Particulars": "Share Application Money Pending Allotment",
+          "2023-2024": 65,
+          "2024-2025": 65
+        },
+        {
+          "Particulars": "Non-current liabilities",
+          "2023-2024": 791324,
+          "2024-2025": 790479
+        },
+        {
+          "Particulars": "Trade Payables",
+          "2023-2024": 74914506.37999994,
+          "2024-2025": 24123359.220000006
+        },
+        {
+          "Particulars": "Short-term provisions",
+          "2023-2024": 1150311,
+          "2024-2025": 4373146.16
+        },
+        {
+          "Particulars": "Other Current Liabilities",
+          "2023-2024": 158221204.71,
+          "2024-2025": 7216838.09
+        },
+        {
+          "Particulars": "Property, Plant and Equipment",
+          "2023-2024": 690766.1955360726,
+          "2024-2025": 960787.0455360726
+        },
+        {
+          "Particulars": "Inventories",
+          "2023-2024": 66529897,
+          "2024-2025": 18983774
+        },
+        {
+          "Particulars": "Trade Receivables",
+          "2023-2024": 69358781.5989122,
+          "2024-2025": 7150637.22
+        },
+        {
+          "Particulars": "Cash and cash equivalents",
+          "2023-2024": 30897874,
+          "2024-2025": 3926668.68
+        },
+        {
+          "Particulars": "Other Current Assets",
+          "2023-2024": 139813105.70000002,
+          "2024-2025": 12776389.760000005
+        }
+      ],
+      "P&L": [
+        {
+          "Particulars": "Revenue From Operations/Sales",
+          "2023-2024": 639465915.73,
+          "2024-2025": 154609064.87999997
+        },
+        {
+          "Particulars": "Other Income",
+          "2023-2024": 206269,
+          "2024-2025": 2886184.48
+        },
+        {
+          "Particulars": "Cost of materials consumed",
+          "2023-2024": 147077161,
+          "2024-2025": 36800839.900000006
+        },
+        {
+          "Particulars": "Employee benefits expense",
+          "2023-2024": 30586463.64,
+          "2024-2025": 33846646.6
+        },
+        {
+          "Particulars": "Finance costs",
+          "2023-2024": 195378.41,
+          "2024-2025": 120261.4
+        },
+        {
+          "Particulars": "Depreciation and amortization expense",
+          "2023-2024": 270020.85108776257,
+          "2024-2025": 485249.0810522374
+        },
+        {
+          "Particulars": "Other Operating Expenses",
+          "2023-2024": 398955380.26,
+          "2024-2025": 135242017.44
+        },
+        {
+          "Particulars": "Profit/(loss) before tax",
+          "2023-2024": 30586463.64,
+          "2024-2025": -48999765.06105229
+        },
+        {
+          "Particulars": "Current tax",
+          "2023-2024": 0,
+          "2024-2025": 0
+        },
+        {
+          "Particulars": "Deferred tax",
+          "2023-2024": 0,
+          "2024-2025": 0
+        },
+        {
+          "Particulars": "Profit (Loss) for the period",
+          "2023-2024": 47576622.13891232,
+          "2024-2025": -48999765.06105229
+        }
+      ],
+      "Cash Flow": [
+        {
+          "Particulars": "Profit before Interest tax and exceptional items",
+          "2024-2025": 30586463.64
+        },
+        {
+          "Particulars": "Depreciation & Amortization",
+          "2024-2025": 270020.85108776257
+        },
+        {
+          "Particulars": "Finance cost",
+          "2024-2025": 195378.41
+        },
+        {
+          "Particulars": "(Increase) / Decrease in trade and other receivables",
+          "2024-2025": -62208144.3789122
+        },
+        {
+          "Particulars": "(Increase) / Decrease in inventories",
+          "2024-2025": -47546123
+        },
+        {
+          "Particulars": "Increase / (Decrease) in trade payables",
+          "2024-2025": -50791147.15999994
+        },
+        {
+          "Particulars": "Increase / (Decrease) in other payables",
+          "2024-2025": -151004366.62
+        },
+        {
+          "Particulars": "Net cash from operating activities",
+          "2024-2025": -249507818.25682485
+        },
+        {
+          "Particulars": "Purchase/Sale of property, plant and equipment",
+          "2024-2025": -270020.85108776257
+        },
+        {
+          "Particulars": "Net cash used in investing activities",
+          "2024-2025": -270020.85108776257
+        },
+        {
+          "Particulars": "Proceeds from issue of share capital",
+          "2024-2025": 0
+        },
+        {
+          "Particulars": "Net cash used in financing activities",
+          "2024-2025": 0
+        },
+        {
+          "Particulars": "Net increase in cash and cash equivalents (I+II+III)",
+          "2024-2025": -249777839.1079126
+        },
+        {
+          "Particulars": "Cash and cash equivalents at beginning of period",
+          "2024-2025": 30897874
+        },
+        {
+          "Particulars": "Cash and cash equivalents at end of period (IV+V)",
+          "2024-2025": 3926668.68
+        }
+      ]
+    }
+  }
+}

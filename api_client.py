@@ -123,6 +123,138 @@ class OpenAPIClient:
                 "error": str(e),
             }
 
+    # --------- New: Responses + Code Interpreter helper ---------
+    def fill_template_with_code_interpreter(
+        self,
+        source_path: str,
+        template_path: str,
+        extra_paths: Optional[List[str]] = None,
+        instructions: Optional[str] = None,
+        model: Optional[str] = None,
+    ) -> bytes:
+        """
+        Use OpenAI Responses API with the Code Interpreter tool to read the uploaded
+        source Excel and template Excel, fill BS / P&L / Cash Flow per template formulas,
+        and return the resulting Excel file bytes.
+
+        Notes:
+        - Only supported for provider == "openai" (Azure may not support Code Interpreter).
+        - Files are uploaded with purpose="assistants" and attached to the response input.
+        - The assistant is instructed to save the filled workbook as output.xlsx and
+          return it as a file.
+        """
+        if self.provider != "openai":
+            raise ValueError("fill_template_with_code_interpreter requires OPENAI_PROVIDER=openai")
+        if not hasattr(self.client, "responses") or not hasattr(self.client, "files"):
+            raise ValueError("OpenAI client doesn't expose responses/files APIs. Update openai>=1.40.0")
+
+        use_model = model or self.model or "gpt-4o-mini"
+
+        # 1) Upload files
+        uploads: List[Any] = []
+        src_up = self.client.files.create(file=open(source_path, "rb"), purpose="assistants")
+        uploads.append(src_up)
+        tpl_up = self.client.files.create(file=open(template_path, "rb"), purpose="assistants")
+        uploads.append(tpl_up)
+        if extra_paths:
+            for p in extra_paths:
+                try:
+                    up = self.client.files.create(file=open(p, "rb"), purpose="assistants")
+                    uploads.append(up)
+                except Exception:
+                    continue
+
+        # 2) Build instructions for Code Interpreter
+        user_text = (
+            (instructions or "").strip()
+            or (
+                "You are a financial analyst working in a Python notebook. "
+                "You are given one or more SOURCE files (Excel, CSV, PDF tables, or text) and a TEMPLATE Excel workbook with formulas. "
+                "Task: Read the sources, extract relevant tables/text, map values into the TEMPLATE, and populate its Balance Sheet, P&L, and Cash Flow sheets. "
+                "Preserve and use existing formulas in the TEMPLATE wherever present. Do not hardcode formula results if a formula exists. "
+                "Write the filled template to an Excel file named output.xlsx and include all original sheets/formats. "
+                "If multiple fiscal years exist in the source, fill the corresponding year columns in the template. "
+                "Be careful with signs (negatives may be shown in parentheses)."
+            )
+        )
+
+        # 3) Create response with code_interpreter tool and attached files
+        resp = self.client.responses.create(
+            model=use_model,
+            input=[
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "input_text", "text": user_text},
+                    ],
+                    # Attach all uploaded files so Code Interpreter can access them
+                    "attachments": [{"file_id": up.id} for up in uploads if getattr(up, "id", None)],
+                }
+            ],
+            tools=[{"type": "code_interpreter"}],
+        )
+
+        # 4) Find generated file id in outputs
+        def _extract_file_id(r: Dict[str, Any]) -> Optional[str]:
+            try:
+                outputs = r.get("output", [])
+                for item in outputs:
+                    if item.get("type") in ("output_file", "file"):
+                        f = item.get("file") or {}
+                        if isinstance(f, dict) and f.get("id"):
+                            return f["id"]
+                        # Some SDKs may return directly item["id"]
+                        if item.get("id"):
+                            return item["id"]
+                # Also check top-level for tool calls that yielded files
+                if "response" in r and isinstance(r["response"], dict):
+                    for out in r["response"].get("output", []):
+                        if out.get("type") in ("output_file", "file"):
+                            f = out.get("file") or {}
+                            if isinstance(f, dict) and f.get("id"):
+                                return f["id"]
+            except Exception:
+                pass
+            return None
+
+        resp_dict = _obj_to_dict(resp)
+        file_id = _extract_file_id(resp_dict)
+        if not file_id:
+            # As a fallback, search any nested structures for file ids
+            def _deep_find_file_id(o: Any) -> Optional[str]:
+                if isinstance(o, dict):
+                    if o.get("type") in ("output_file", "file"):
+                        f = o.get("file") or {}
+                        if isinstance(f, dict) and f.get("id"):
+                            return f["id"]
+                        if o.get("id"):
+                            return o["id"]
+                    for v in o.values():
+                        fid = _deep_find_file_id(v)
+                        if fid:
+                            return fid
+                elif isinstance(o, list):
+                    for v in o:
+                        fid = _deep_find_file_id(v)
+                        if fid:
+                            return fid
+                return None
+
+            file_id = _deep_find_file_id(resp_dict)
+
+        if not file_id:
+            raise RuntimeError(
+                "OpenAI did not return a file. Ensure the model has Code Interpreter and instructions save to output.xlsx."
+            )
+
+        # 5) Download file content
+        content_stream = self.client.files.content(file_id)
+        # files.content returns a stream-like object; read() to bytes
+        data = content_stream.read() if hasattr(content_stream, "read") else content_stream
+        if isinstance(data, str):
+            data = data.encode("utf-8", errors="ignore")
+        return data
+
 
 class AnthropicClient:
     """

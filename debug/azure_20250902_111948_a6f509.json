@@ -1,0 +1,564 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a financial analyst. Produce a strict JSON mapping to fill the TEMPLATE sheets (BS, P&L, Cash Flow) using values from the SOURCE sheets. Use reasonable label synonyms. If multiple fiscal years are present in SOURCE, map them to template year columns. Only output JSON, no markdown."
+    },
+    {
+      "role": "user",
+      "content": "TEMPLATE STRUCTURE:\nTemplate Sheet: BS\nLabel Column: Particulars\nYear Columns: ['2023-2024', '20245-2025', '2025-2026', '2026-2027', '2027-2028', '2028-2029', '2029-2030']\nRequired Labels (examples): Assets, Non-current assets, (a) property, plant and equipment, (i) moveable, (ii) immoveable, - Land & Building, - Plant & Machinery, (b) capital work in progress, (c) investment property, (d) goodwill, (e) other intangible assets, (f) intangible assets under development, (g) biological assets other than bearer plants, (h) right of use of assets, (i) financial assets, (i)Investments in Subsidiary/JV/Associate, (ii)Other Non-Current Investments, (iii)long term loans and advances, (iv) deferred tax assets(net), (j) other non-current assets, Other Non-Operating Assets, Deposits, Total non current assets, Current assets, (a) inventories, (b) financial assets, (i)Current investment, (ii) trade receivables, (iii) cash and cash equivalents, (iv) bank balance other than (iii)above\n\nTemplate Sheet: P&L\nLabel Column: Particulars\nYear Columns: ['2023-2024', '2024-2025', '2025-2026', '2026-2027', '2027-2028', '2028-2029', '2029-2030']\nRequired Labels (examples): Income, Revenue From Operations/Sales, Other Operating Income:, Other Non-Operating Income, Commission earned, Investment Income, Interest Income, Profit on sale of property, plant & equipment, Profit on sale of Intangible asset, Frachise fees, Profit on sale of equipment, Other Income, Total Income, Expenses, Cost of materials consumed, Purchases of Stock-in-Trade, Changes in Inventory, Employee benefits expense, Other Operating Expenses, Other Non-Operating expenses:, Loss on sale of property, plant & equipment, Loss on sale of Intangible asset, Other Non Operating Expenses, Total Expense, Earnings Before Interest Taxation, Depreciation and Amortisation (EBITDA), Less: Depreciation and amortization expense, Earnings Before Interest Taxation (EBIT), Finance costs, Profit/(loss) before exceptional items and tax (I - IV), Exceptional Items\n\nTemplate Sheet: Cash Flow\nLabel Column: Particulars\nYear Columns: [' 2024-2025', ' 2025-2026 ', '2026-2027', '2027-2028', '2028-2029', '2029-2030']\nRequired Labels (examples): Operating Cash Flow:, Profit before Interest tax and exceptional items, Adjustments for:, Depreciation & Amortization, Investment income, Finance cost, Profit / (Loss) on the sale of property, plant & equipment, Profit / (Loss) on the sale of intangible assets, Working capital changes:, (Increase) / Decrease in trade and other receivables, (Increase) / Decrease in inventories, (Increase) / Decrease in Other Current Assets, (Increase) / Decrease in Loans & Advances, (Increase) / Decrease in Tax Assets, Increase / (Decrease) in trade payables, Increase / (Decrease) in other payables, Increase / (Decrease) in provisions and other current Liabilities, Increase / (Decrease) in Non-Current Liabilities, Increase / (Decrease) in Tax Liabilities, Effect of foreign exchange, Income taxes paid, Net cash from operating activities, Cash flows from investing activities, Purchase/Sale of property, plant and equipment, Proceeds from sale of equipment, Proceeds from sale of intangibles, Acquisition of investments, Net cash used in investing activities, Cash flows from financing activities, Proceed from issue of share capital\n\n\nSOURCE SNAPSHOT (tables):\nSheet: BS\nRows (first 40):\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '', 'Note': 'No', 'As at': '31st Oct 2024', 'As at.1': '31st March 2024'}\n{'Unnamed: 0': '', 'Particulars': 'I.', 'Unnamed: 2': ' EQUITY AND LIABILITIES', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': 1, 'Unnamed: 2': \"Shareholder's Funds\", 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(a) Share Capital', 'Note': 2, 'As at': 14.8888, 'As at.1': 14.8888}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(b) Reserves and Surplus', 'Note': 3, 'As at': 557.409118861644, 'As at.1': 544.4800813}\n{'Unnamed: 0': '', 'Particulars': 2, 'Unnamed: 2': 'Non-Current Liabilities', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(a) Long Term Borrowings', 'Note': 4, 'As at': 3.22, 'As at.1': 3.22}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(a) Other Long term liabilities', 'Note': 5, 'As at': 8.93412, 'As at.1': 8.93412}\n{'Unnamed: 0': '', 'Particulars': 3, 'Unnamed: 2': 'Current Liabilities', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(a) Short term Liabilities', 'Note': '', 'As at': 0, 'As at.1': 0}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(b) Other current liabilities', 'Note': 6, 'As at': 22.3038537, 'As at.1': 12.34728}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'Total', 'Note': '', 'As at': 606.755892561644, 'As at.1': 583.8702813}\n{'Unnamed: 0': '', 'Particulars': 'II.', 'Unnamed: 2': 'Assets', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': 1, 'Unnamed: 2': 'Non-current assets', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(a) Plant Property & Equipment', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '     (i) Tangible assets', 'Note': 7, 'As at': 132.711341761644, 'As at.1': 135.50544}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '      (ii) Capital Work in Progress', 'Note': '7(a)', 'As at': 41.20488, 'As at.1': 17.9175}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(b) Non-current investments', 'Note': 8, 'As at': 236, 'As at.1': 236}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(c) Long term loans and advances', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(d) Deferred tax Assets (Net)', 'Note': '', 'As at': 0.74657, 'As at.1': 0.74657}\n{'Unnamed: 0': '', 'Particulars': 2, 'Unnamed: 2': 'Current assets', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(a) Trade receivables', 'Note': 9, 'As at': 3.51409, 'As at.1': 3.51409}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(b) Cash and cash equivalents', 'Note': 10, 'As at': 0.97005, 'As at.1': 1.03446}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': ' (c) Advances and deposits', 'Note': 11, 'As at': 7.54544, 'As at.1': 3.61}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '(c) Other Current Assets', 'Note': 12, 'As at': 184.06353, 'As at.1': 185.54222}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'Total', 'Note': '', 'As at': 606.755901761644, 'As at.1': 583.87028}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'Significant Accounting Policies and Notes on Financial statements', 'Note': '1-25', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '', 'Note': '', 'As at': 9.20000002224697e-06, 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'Notes accompanying form an integral part of accounts', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'As per our report of even date', 'Note': '', 'As at': '', 'As at.1': ' '}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'As per our report of even date attached.', 'Note': 'For & on behalf of Board of                                         Dynamic Chemplast Private Limited', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'for Murarilal Agrawal & Associates', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'Chartered Accountants', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'Murarilal Agrawal', 'Note': 'Mamta  Khandelwal     ', 'As at': '', 'As at.1': 'Devansh Khandelwal'}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'Partner', 'Note': 'Director                              ', 'As at': '', 'As at.1': 'Director'}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'M.No. 034399', 'Note': 'Din: 00650360                  ', 'As at': '', 'As at.1': 'Din: 03608176'}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'FRN: 130696W', 'Note': ' ', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'Place: Mumbai', 'Note': '', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': 'Date  :', 'Note': ' ', 'As at': '', 'As at.1': ''}\n{'Unnamed: 0': '', 'Particulars': '', 'Unnamed: 2': '', 'Note': '125,000 (Previous year- NIL) shares of Rs. 10 each of Monarch Infraprojects', 'As at': '', 'As at.1': ''}\n\nSheet: Sheet2\nRows (first 0):\n\n\nSheet: Cash Flow\nRows (first 38):\n{'Unnamed: 0': '', 'Particulars': '', ' Year  ended': '31st March, 2023', 'Unnamed: 3': '', ' Year  ended.1': '31st March, 2022', 'Unnamed: 5': '', ' Year  ended.2': '31st March, 2019', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'CASH FLOW FROM OPERATING ACTIVITIES', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Net Profit before Tax for the year', ' Year  ended': '', 'Unnamed: 3': 12.9290375616438, ' Year  ended.1': '', 'Unnamed: 5': 18.3413468, ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Adjustments for  :', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': '   Interest Received', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': -228332, 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': '   Exceptional Item- impairement of wip', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': '   Exceptional Item- balance written back', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': 2317844, 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': '', ' Year  ended': '', 'Unnamed: 3': 0, ' Year  ended.1': '', 'Unnamed: 5': 0.0, ' Year  ended.2': '', 'Unnamed: 7': 2089512.0, 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Operating Profit before Working Capital change', ' Year  ended': '', 'Unnamed: 3': 12.9290375616438, ' Year  ended.1': '', 'Unnamed: 5': 18.3413468, ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Adjustments for  :', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': '    Trade Payable', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': -3055492.6, 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Other current liabilities', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': 0, 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': '    Income Tax of Earlier Years', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': '', ' Year  ended': '', 'Unnamed: 3': 0, ' Year  ended.1': '', 'Unnamed: 5': 0.0, ' Year  ended.2': 0, 'Unnamed: 7': -3055492.6, 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': '', ' Year  ended': '', 'Unnamed: 3': 12.9290375616438, ' Year  ended.1': '', 'Unnamed: 5': 18.3413468, ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Less: Tax paid', ' Year  ended': '', 'Unnamed: 3': 0, ' Year  ended.1': '', 'Unnamed: 5': 0.0, ' Year  ended.2': '', 'Unnamed: 7': -22834.0, 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'NET CASH FROM OPERATING ACTIVITIES Total (A)', ' Year  ended': '', 'Unnamed: 3': 12.9290375616438, ' Year  ended.1': '', 'Unnamed: 5': 18.3413468, ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'CASH FLOW FROM INVESTING ACTIVITIES', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Non-current investments', ' Year  ended': 0, 'Unnamed: 3': '', ' Year  ended.1': 0, 'Unnamed: 5': '', ' Year  ended.2': 2245603, 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Other Non-current Assets', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': -41.9, 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Interest Received', ' Year  ended': 0, 'Unnamed: 3': ' ', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': 228332, 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Received against Short Term Loans & Advances', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': 0, 'Unnamed: 5': '', ' Year  ended.2': 0, 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'NET CASH USED IN INVESTING ACTIVITIES Total (B)', ' Year  ended': '', 'Unnamed: 3': 0, ' Year  ended.1': '', 'Unnamed: 5': -41.9, ' Year  ended.2': '', 'Unnamed: 7': 2473935.0, 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'CASH FLOW FROM FINANCING  ACTIVITIES', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Repayment of Borrowings', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': 0, 'Unnamed: 5': '', ' Year  ended.2': 0, 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Received share application money', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': 55.3673, 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Advance towards Sale of Property', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': 3.15, 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Loan Given', ' Year  ended': 0, 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 0, ' Year  ended': 0, 'Unnamed: 3': '', ' Year  ended.1': 0, 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'NET CASH FROM FINANCING ACTIVITIES  Total (C)', ' Year  ended': '', 'Unnamed: 3': 0, ' Year  ended.1': '', 'Unnamed: 5': 58.5173, ' Year  ended.2': '', 'Unnamed: 7': 0.0, 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Net Increase/(Decrease)  in Cash and Cash Equivalents Total (A+B+C)', ' Year  ended': '', 'Unnamed: 3': 12.9290375616438, ' Year  ended.1': '', 'Unnamed: 5': 34.9586468, ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Cash and Cash Equivalents -- Opening Balance', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': 44.77, ' Year  ended.2': '', 'Unnamed: 7': 156667.0, 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': '', ' Year  ended': '', 'Unnamed: 3': 12.9290375616438, ' Year  ended.1': '', 'Unnamed: 5': 79.7286468, ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'Cash and Cash Equivalents -- Closing Balance', ' Year  ended': '', 'Unnamed: 3': 0.97005, ' Year  ended.1': '', 'Unnamed: 5': 1.03446, ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ' '}\n{'Unnamed: 0': '', 'Particulars': '', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ' '}\n{'Unnamed: 0': '', 'Particulars': \"Note: Previous year's figures have been regrouped/rearranged\", ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'wherever considered necessary.', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n{'Unnamed: 0': '', 'Particulars': 'As per our attached report of even date', ' Year  ended': '', 'Unnamed: 3': '', ' Year  ended.1': '', 'Unnamed: 5': '', ' Year  ended.2': '', 'Unnamed: 7': '', 'Unnamed: 8': ''}\n\nSheet: P & L\nRows (first 38):\n{'Particular': '', 'Unnamed: 1': '', 'Note': 'No.', 'Unnamed: 3': '31st Oct 2024', 'Year Ended': '31st March 2024', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': 1.0, 'Unnamed: 1': 'Revenue from operations', 'Note': 12, 'Unnamed: 3': 0, 'Year Ended': 0, 'Unnamed: 5': '', 'Unnamed: 6': 0.0}\n{'Particular': 2.0, 'Unnamed: 1': 'Other Income', 'Note': 13, 'Unnamed: 3': 20.84615, 'Year Ended': 35.7881536, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Total Revenue', 'Note': '', 'Unnamed: 3': 20.84615, 'Year Ended': 35.7881536, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': 3.0, 'Unnamed: 1': 'Expenses:', 'Note': '', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Employee Benefit Expense', 'Note': 14, 'Unnamed: 3': 1.36277, 'Year Ended': 3.19332, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Depreciation and amortization expense', 'Note': 7, 'Unnamed: 3': 2.79409573835616, 'Year Ended': 4.7656268, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Other expenses', 'Note': 15, 'Unnamed: 3': 3.7602467, 'Year Ended': 1.95639, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Total Expenses', 'Note': '', 'Unnamed: 3': 7.91711243835616, 'Year Ended': 9.9153368, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': 4.0, 'Unnamed: 1': 'Profit before exceptional and extraordinary items and tax', 'Note': '', 'Unnamed: 3': 12.9290375616438, 'Year Ended': 25.8728168, 'Unnamed: 5': '', 'Unnamed: 6': 1292903.75616438}\n{'Particular': 5.0, 'Unnamed: 1': 'Exceptional Items', 'Note': '', 'Unnamed: 3': 0, 'Year Ended': 0, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': 6.0, 'Unnamed: 1': 'Profit before extraordinary items and tax', 'Note': '', 'Unnamed: 3': 12.9290375616438, 'Year Ended': 25.8728168, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': 7.0, 'Unnamed: 1': 'Extraordinary Items', 'Note': '', 'Unnamed: 3': 0, 'Year Ended': 0, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': 8.0, 'Unnamed: 1': 'Profit before tax', 'Note': '', 'Unnamed: 3': 12.9290375616438, 'Year Ended': 25.8728168, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': 9.0, 'Unnamed: 1': 'Tax expense:', 'Note': '', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Current tax', 'Note': '', 'Unnamed: 3': '', 'Year Ended': 5.19909, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Excess/Short Provision ', 'Note': '', 'Unnamed: 3': 0, 'Year Ended': 0, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Deferred tax', 'Note': '', 'Unnamed: 3': '', 'Year Ended': 2.33238, 'Unnamed: 5': 1.1914067, 'Unnamed: 6': ''}\n{'Particular': 10.0, 'Unnamed: 1': 'Profit from the perid from continuing operations', 'Note': '', 'Unnamed: 3': 12.9290375616438, 'Year Ended': 18.3413468, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': 11.0, 'Unnamed: 1': 'Profit  from discontinuing operations', 'Note': '', 'Unnamed: 3': 0, 'Year Ended': 0, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': 12.0, 'Unnamed: 1': 'Tax expense of discounting operations', 'Note': '', 'Unnamed: 3': 0, 'Year Ended': 0, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': 13.0, 'Unnamed: 1': 'Profit  from Discontinuing operations', 'Note': '', 'Unnamed: 3': 0, 'Year Ended': 0, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': 14.0, 'Unnamed: 1': 'Profit  for the period', 'Note': '', 'Unnamed: 3': 12.9290375616438, 'Year Ended': 18.3413468, 'Unnamed: 5': 1292903.75616438, 'Unnamed: 6': ''}\n{'Particular': 15.0, 'Unnamed: 1': 'Earning per share:', 'Note': '', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Basic & Diluted', 'Note': '', 'Unnamed: 3': 8.68373378757445, 'Year Ended': 12.3188885605287, 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Significant Accounting Policies and Notes on Financial statements', 'Note': ' ', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Notes accompanying form an integral part of accounts', 'Note': '', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'As per our report of even date', 'Note': '', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'for Murarilal Agrawal & Associates', 'Note': 'For & on behalf of Board of                                         Dynamic Chemplast Private Limited', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Chartered Accountants', 'Note': '', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Murarilal Agrawal', 'Note': '', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Partner', 'Note': '', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'M.No. 034399', 'Note': 'Mamta  Khandelwal   Devansh Khandelwal', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'FRN: 130696W', 'Note': 'Director                              Director', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Place: Mumbai', 'Note': 'Din: 00650360                  Din: 03608176', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': 'Date  : ', 'Note': ' ', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': '', 'Note': ' ', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n{'Particular': '', 'Unnamed: 1': '', 'Note': '125,000 (Previous year- NIL) shares of Rs. 10 each of Monarch Infraprojects', 'Unnamed: 3': '', 'Year Ended': '', 'Unnamed: 5': '', 'Unnamed: 6': ''}\n\nSheet: Ac policy\nRows (first 40):\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'Note : A. Corporate information'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': ' DYNAMIC CHEMPLAST PVT. LTD. is a company domiciled in India and incorporated under the provisions of the'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'Companies Act, 1956. The company is into the business of Trading of Spices, Steel, Plastic & PET Waste, Steam Coal & also into'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'Warehousing services & other services.'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'Note : B. Basis of preparation'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'The financial statements have been prepared in accordance with the Generally Accepted Accounting Principles in India (Indian GAAP) under the historical cost convention on accrual basis. These financial statements have been prepared to comply with all material aspects of the Accounting Standards issued by the Institute of Chartered Accountants of India and referred to Sec 129 & 133 of the Companies Act, 2013, of India. The accounting policies adopted in the preparation of the financial statements are consistent with those followed in the previous year.'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'Note : C. Summary of significant accounting policies'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'A. Basis of Accounting'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'All income & expenditure items having a material bearing on the financial statements are recognized on accrual basis'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'except those with significant uncertainities.'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'B. Investments'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'Investments, which are readily realizable and intended to be held for not more than one year from the date on which such '}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'investments are made, are classified as current investments. All other investments are classified as long- term investments.'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'On initial recognition, all investments are measured at cost. The cost comprises purchase price and directly attributable '}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'acquisition charges such as brokerage, fees and duties. If an investment is acquired, or partly acquired, by the issue of '}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'shares or other securities, the acquisition cost is the fair value of the securities issued. If an investment is acquired in '}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'exchange for another asset, the acquisition is determined by reference to the fair value of the investment acquired, '}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'whichever is more clearly evident.'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'Current investments are carried in the financial statement at lower of cost and fair market value determined on an individual'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'investment basis. Long term investments are carried at cost. However, provision for diminution in value is made to '}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'recognize a decline other than temporary in the value of the investments.'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'On disposal of an investment, the difference between its carrying amount and net disposal proceeds is charged or credited'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'to the statement of profit and loss.'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'C. Taxation'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'Current Income Tax is determined in accordance with the provisions of Income tax Act, 1961.'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'Deferred Tax Assets or Liabilities are recognized for the future tax consequences attributable to timing differences that'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'result between the profits offered for income taxes and the profits as per the financial statements of the company.'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'Deferred tax assets or liabilities are measured using the tax rates and the tax laws that have been  enacted or substantively'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'enacted by the balance sheet date. The effect on Deferred tax assets or liabilities of a change in tax rates is recognized in '}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'the period that includes the enactment date.  Deferred Tax has been recognised during the year.'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'D. Depreciation:'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'Depreciation on all Fixed Assets of the Company is provided on the Straight Line Method at the rates arrived at'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'based on useful lives specified in schedule II to the companies Act 2013. Depreciation on additions made to fixed assets have '}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'been calculated on pro-rata basis.'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'E. Segment Reporting'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'The Company Operates under single segment as such reporting is done on business segment as primary segment. '}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'F. Earnings Per Share'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'The Company reports basic and diluted earnings per share in accordance with AS-20 \"Earnings Per Share\". Basic Earnings per share'}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'have been computed by dividing net profit after tax by weighted average number of shares outstanding for the year. Diluted '}\n{'Unnamed: 0': '', 'Notes to Financial Statements for the year ended 31st Oct 2024': 'earnings per share have been computed using the weighted average number of equity shares and dilutive potential equity shares '}\n\nReturn a JSON object of the form: {\n  \"sheets\": {\n    \"BS\": [ {\"Particulars\": <label>, \"<year>\": <number>, ...}, ...],\n    \"P&L\": [ ... ],\n    \"Cash Flow\": [ ... ]\n  }\n}\n- Use the template's exact label column text and year header text whenever possible.\n- If you are unsure of a label, pick the closest match from the Template's label list for that sheet.\n- Numbers should be numeric (no commas).\n"
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-CBEBGWKsb6fuVPE90jzJkuwkxMWOA",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "```json\n{\n  \"sheets\": {\n    \"BS\": [\n      {\n        \"Particulars\": \"Assets\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Non-current assets\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(a) property, plant and equipment\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(i) moveable\",\n        \"2023-2024\": 132.711341761644,\n        \"2024-2025\": 135.50544\n      },\n      {\n        \"Particulars\": \"(ii) immoveable\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"- Land & Building\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"- Plant & Machinery\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(b) capital work in progress\",\n        \"2023-2024\": 41.20488,\n        \"2024-2025\": 17.9175\n      },\n      {\n        \"Particulars\": \"(c) investment property\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(d) goodwill\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(e) other intangible assets\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(f) intangible assets under development\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(g) biological assets other than bearer plants\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(h) right of use of assets\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(i) financial assets\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(i) Investments in Subsidiary/JV/Associate\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(ii) Other Non-Current Investments\",\n        \"2023-2024\": 236,\n        \"2024-2025\": 236\n      },\n      {\n        \"Particulars\": \"(iii) long term loans and advances\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(iv) deferred tax assets(net)\",\n        \"2023-2024\": 0.74657,\n        \"2024-2025\": 0.74657\n      },\n      {\n        \"Particulars\": \"(j) other non-current assets\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Other Non-Operating Assets\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Deposits\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Total non current assets\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Current assets\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(a) inventories\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(b) financial assets\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(i) Current investment\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"(ii) trade receivables\",\n        \"2023-2024\": 3.51409,\n        \"2024-2025\": 3.51409\n      },\n      {\n        \"Particulars\": \"(iii) cash and cash equivalents\",\n        \"2023-2024\": 0.97005,\n        \"2024-2025\": 1.03446\n      },\n      {\n        \"Particulars\": \"(iv) bank balance other than (iii) above\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      }\n    ],\n    \"P&L\": [\n      {\n        \"Particulars\": \"Income\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Revenue From Operations/Sales\",\n        \"2023-2024\": 0,\n        \"2024-2025\": 0\n      },\n      {\n        \"Particulars\": \"Other Operating Income:\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Other Non-Operating Income\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Commission earned\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Investment Income\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Interest Income\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Profit on sale of property, plant & equipment\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Profit on sale of Intangible asset\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Frachise fees\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Profit on sale of equipment\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Other Income\",\n        \"2023-2024\": 20.84615,\n        \"2024-2025\": 35.7881536\n      },\n      {\n        \"Particulars\": \"Total Income\",\n        \"2023-2024\": 20.84615,\n        \"2024-2025\": 35.7881536\n      },\n      {\n        \"Particulars\": \"Expenses\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Cost of materials consumed\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Purchases of Stock-in-Trade\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Changes in Inventory\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Employee benefits expense\",\n        \"2023-2024\": 1.36277,\n        \"2024-2025\": 3.19332\n      },\n      {\n        \"Particulars\": \"Other Operating Expenses\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Other Non-Operating expenses:\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Loss on sale of property, plant & equipment\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Loss on sale of Intangible asset\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Other Non Operating Expenses\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Total Expense\",\n        \"2023-2024\": 7.91711243835616,\n        \"2024-2025\": 9.9153368\n      },\n      {\n        \"Particulars\": \"Earnings Before Interest Taxation, Depreciation and Amortisation (EBITDA)\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Less: Depreciation and amortization expense\",\n        \"2023-2024\": 2.79409573835616,\n        \"2024-2025\": 4.7656268\n      },\n      {\n        \"Particulars\": \"Earnings Before Interest Taxation (EBIT)\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Finance costs\",\n        \"2023-2024\": null,\n        \"2024-2025\": null\n      },\n      {\n        \"Particulars\": \"Profit/(loss) before exceptional items and tax (I - IV)\",\n        \"2023-2024\": 12.9290375616438,\n        \"2024-2025\": 25.8728168\n      },\n      {\n        \"Particulars\": \"Exceptional Items\",\n        \"2023-2024\": 0,\n        \"2024-2025\": 0\n      }\n    ],\n    \"Cash Flow\": [\n      {\n        \"Particulars\": \"Operating Cash Flow:\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Profit before Interest tax and exceptional items\",\n        \" 2024-2025\": 12.9290375616438,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Adjustments for:\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Depreciation & Amortization\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Investment income\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Finance cost\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Profit / (Loss) on the sale of property, plant & equipment\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Profit / (Loss) on the sale of intangible assets\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Working capital changes:\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"(Increase) / Decrease in trade and other receivables\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"(Increase) / Decrease in inventories\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"(Increase) / Decrease in Other Current Assets\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"(Increase) / Decrease in Loans & Advances\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"(Increase) / Decrease in Tax Assets\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Increase / (Decrease) in trade payables\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Increase / (Decrease) in other payables\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Increase / (Decrease) in provisions and other current Liabilities\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Increase / (Decrease) in Non-Current Liabilities\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Increase / (Decrease) in Tax Liabilities\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Effect of foreign exchange\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Income taxes paid\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Net cash from operating activities\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Cash flows from investing activities\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Purchase/Sale of property, plant and equipment\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Proceeds from sale of equipment\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Proceeds from sale of intangibles\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Acquisition of investments\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Net cash used in investing activities\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Cash flows from financing activities\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      },\n      {\n        \"Particulars\": \"Proceed from issue of share capital\",\n        \" 2024-2025\": null,\n        \" 2025-2026 \": null\n      }\n    ]\n  }\n}\n```",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": [],
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        },
+        "content_filter_results": {
+          "hate": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "protected_material_code": {
+            "filtered": false,
+            "detected": false
+          },
+          "protected_material_text": {
+            "filtered": false,
+            "detected": false
+          },
+          "self_harm": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "sexual": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "violence": {
+            "filtered": false,
+            "severity": "safe"
+          }
+        }
+      }
+    ],
+    "created": 1756792154,
+    "model": "gpt-4o-2024-11-20",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": "fp_ee1d74bde0",
+    "usage": {
+      "completion_tokens": 3606,
+      "prompt_tokens": 9913,
+      "total_tokens": 13519,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    "prompt_filter_results": [
+      {
+        "prompt_index": 0,
+        "content_filter_results": {
+          "hate": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "jailbreak": {
+            "filtered": false,
+            "detected": false
+          },
+          "self_harm": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "sexual": {
+            "filtered": false,
+            "severity": "safe"
+          },
+          "violence": {
+            "filtered": false,
+            "severity": "safe"
+          }
+        }
+      }
+    ]
+  },
+  "parsed": {
+    "sheets": {
+      "BS": [
+        {
+          "Particulars": "Assets",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Non-current assets",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(a) property, plant and equipment",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(i) moveable",
+          "2023-2024": 132.711341761644,
+          "2024-2025": 135.50544
+        },
+        {
+          "Particulars": "(ii) immoveable",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "- Land & Building",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "- Plant & Machinery",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(b) capital work in progress",
+          "2023-2024": 41.20488,
+          "2024-2025": 17.9175
+        },
+        {
+          "Particulars": "(c) investment property",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(d) goodwill",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(e) other intangible assets",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(f) intangible assets under development",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(g) biological assets other than bearer plants",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(h) right of use of assets",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(i) financial assets",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(i) Investments in Subsidiary/JV/Associate",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(ii) Other Non-Current Investments",
+          "2023-2024": 236,
+          "2024-2025": 236
+        },
+        {
+          "Particulars": "(iii) long term loans and advances",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(iv) deferred tax assets(net)",
+          "2023-2024": 0.74657,
+          "2024-2025": 0.74657
+        },
+        {
+          "Particulars": "(j) other non-current assets",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Other Non-Operating Assets",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Deposits",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Total non current assets",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Current assets",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(a) inventories",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(b) financial assets",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(i) Current investment",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "(ii) trade receivables",
+          "2023-2024": 3.51409,
+          "2024-2025": 3.51409
+        },
+        {
+          "Particulars": "(iii) cash and cash equivalents",
+          "2023-2024": 0.97005,
+          "2024-2025": 1.03446
+        },
+        {
+          "Particulars": "(iv) bank balance other than (iii) above",
+          "2023-2024": null,
+          "2024-2025": null
+        }
+      ],
+      "P&L": [
+        {
+          "Particulars": "Income",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Revenue From Operations/Sales",
+          "2023-2024": 0,
+          "2024-2025": 0
+        },
+        {
+          "Particulars": "Other Operating Income:",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Other Non-Operating Income",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Commission earned",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Investment Income",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Interest Income",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Profit on sale of property, plant & equipment",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Profit on sale of Intangible asset",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Frachise fees",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Profit on sale of equipment",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Other Income",
+          "2023-2024": 20.84615,
+          "2024-2025": 35.7881536
+        },
+        {
+          "Particulars": "Total Income",
+          "2023-2024": 20.84615,
+          "2024-2025": 35.7881536
+        },
+        {
+          "Particulars": "Expenses",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Cost of materials consumed",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Purchases of Stock-in-Trade",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Changes in Inventory",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Employee benefits expense",
+          "2023-2024": 1.36277,
+          "2024-2025": 3.19332
+        },
+        {
+          "Particulars": "Other Operating Expenses",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Other Non-Operating expenses:",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Loss on sale of property, plant & equipment",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Loss on sale of Intangible asset",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Other Non Operating Expenses",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Total Expense",
+          "2023-2024": 7.91711243835616,
+          "2024-2025": 9.9153368
+        },
+        {
+          "Particulars": "Earnings Before Interest Taxation, Depreciation and Amortisation (EBITDA)",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Less: Depreciation and amortization expense",
+          "2023-2024": 2.79409573835616,
+          "2024-2025": 4.7656268
+        },
+        {
+          "Particulars": "Earnings Before Interest Taxation (EBIT)",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Finance costs",
+          "2023-2024": null,
+          "2024-2025": null
+        },
+        {
+          "Particulars": "Profit/(loss) before exceptional items and tax (I - IV)",
+          "2023-2024": 12.9290375616438,
+          "2024-2025": 25.8728168
+        },
+        {
+          "Particulars": "Exceptional Items",
+          "2023-2024": 0,
+          "2024-2025": 0
+        }
+      ],
+      "Cash Flow": [
+        {
+          "Particulars": "Operating Cash Flow:",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Profit before Interest tax and exceptional items",
+          " 2024-2025": 12.9290375616438,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Adjustments for:",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Depreciation & Amortization",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Investment income",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Finance cost",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Profit / (Loss) on the sale of property, plant & equipment",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Profit / (Loss) on the sale of intangible assets",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Working capital changes:",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "(Increase) / Decrease in trade and other receivables",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "(Increase) / Decrease in inventories",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "(Increase) / Decrease in Other Current Assets",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "(Increase) / Decrease in Loans & Advances",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "(Increase) / Decrease in Tax Assets",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Increase / (Decrease) in trade payables",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Increase / (Decrease) in other payables",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Increase / (Decrease) in provisions and other current Liabilities",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Increase / (Decrease) in Non-Current Liabilities",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Increase / (Decrease) in Tax Liabilities",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Effect of foreign exchange",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Income taxes paid",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Net cash from operating activities",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Cash flows from investing activities",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Purchase/Sale of property, plant and equipment",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Proceeds from sale of equipment",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Proceeds from sale of intangibles",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Acquisition of investments",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Net cash used in investing activities",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Cash flows from financing activities",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        },
+        {
+          "Particulars": "Proceed from issue of share capital",
+          " 2024-2025": null,
+          " 2025-2026 ": null
+        }
+      ]
+    }
+  }
+}

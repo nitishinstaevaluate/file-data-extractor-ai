@@ -70,3 +70,294 @@
 2025-08-26 10:51:54,018 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250826_105018_Template-1751197782855.xlsx
 2025-08-26 10:51:54,032 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/map
 2025-08-26 10:51:54,033 - werkzeug - INFO - 127.0.0.1 - - [26/Aug/2025 10:51:54] "POST /api/map HTTP/1.1" 200 -
+2025-09-02 10:25:40,221 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:25:40,256 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:25:40,290 - root - INFO - Excel processor initialized successfully
+2025-09-02 10:25:40,294 - root - INFO - Starting Flask application
+2025-09-02 10:25:45,320 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://10.8.0.7:5001
+2025-09-02 10:25:45,320 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-02 10:25:45,320 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:25:46,290 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:25:46,322 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:25:46,361 - root - INFO - Excel processor initialized successfully
+2025-09-02 10:25:46,367 - root - INFO - Starting Flask application
+2025-09-02 10:25:46,378 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:25:46,386 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 10:25:56,454 - root - INFO - Request: GET http://127.0.0.1:5001/ from 127.0.0.1
+2025-09-02 10:25:56,458 - root - INFO - Response: 200 for GET http://127.0.0.1:5001/
+2025-09-02 10:25:56,458 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:25:56] "GET / HTTP/1.1" 200 -
+2025-09-02 10:25:56,582 - root - INFO - Request: GET http://127.0.0.1:5001/favicon.ico from 127.0.0.1
+2025-09-02 10:25:56,583 - root - INFO - Response: 404 for GET http://127.0.0.1:5001/favicon.ico
+2025-09-02 10:25:56,583 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:25:56] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-02 10:26:28,149 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/source from 127.0.0.1
+2025-09-02 10:26:28,263 - excel_processor - INFO - Extracting source metadata from: uploads/normalized/20250902_102628_Input_Aesthetic_Limited-_Projection_3__normalized.xlsx
+2025-09-02 10:26:28,304 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/source
+2025-09-02 10:26:28,304 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:26:28] "POST /api/upload/source HTTP/1.1" 200 -
+2025-09-02 10:26:29,879 - root - INFO - Request: POST http://127.0.0.1:5001/api/upload/template from 127.0.0.1
+2025-09-02 10:26:29,881 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250902_102629_Template-1751197782855.xlsx
+2025-09-02 10:26:29,898 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/upload/template
+2025-09-02 10:26:29,898 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:26:29] "POST /api/upload/template HTTP/1.1" 200 -
+2025-09-02 10:26:32,298 - root - INFO - Request: POST http://127.0.0.1:5001/api/map from 127.0.0.1
+2025-09-02 10:28:23,753 - excel_processor - INFO - [LLM] mapping start; debug=debug/mapping_20250902_102823_477904
+2025-09-02 10:28:58,545 - httpx - INFO - HTTP Request: POST https://pavingptai.openai.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-02-15-preview "HTTP/1.1 200 OK"
+2025-09-02 10:28:58,912 - excel_processor - INFO - Analyzing uploaded template structure: uploads/20250902_102629_Template-1751197782855.xlsx
+2025-09-02 10:28:58,952 - root - INFO - Response: 200 for POST http://127.0.0.1:5001/api/map
+2025-09-02 10:28:58,952 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:28:58] "POST /api/map HTTP/1.1" 200 -
+2025-09-02 10:40:02,464 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/api_client.py', reloading
+2025-09-02 10:40:02,739 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:40:04,086 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:40:04,121 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:40:04,155 - root - INFO - Excel processor initialized successfully
+2025-09-02 10:40:04,158 - root - INFO - Starting Flask application
+2025-09-02 10:40:04,169 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:40:04,171 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 10:41:17,450 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/app.py', reloading
+2025-09-02 10:41:17,695 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:41:18,793 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:41:18,830 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:41:18,832 - root - INFO - Starting Flask application
+2025-09-02 10:41:18,842 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:41:18,844 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 10:43:29,775 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/app.py', reloading
+2025-09-02 10:43:29,993 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:43:31,159 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:43:31,193 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:43:31,195 - root - INFO - Starting Flask application
+2025-09-02 10:43:31,206 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:43:31,208 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 10:48:31,461 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:48:31,494 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:49:08,355 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/app.py', reloading
+2025-09-02 10:49:08,542 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:49:09,672 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:49:09,698 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:49:09,700 - root - INFO - Starting Flask application
+2025-09-02 10:49:09,709 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:49:09,712 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 10:49:36,157 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:49:36,195 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:49:36,211 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5002
+2025-09-02 10:49:36,212 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-02 10:49:36,213 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:49:37,307 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:49:37,337 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:49:37,350 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:49:37,353 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 10:49:42,553 - root - INFO - Request: GET http://127.0.0.1:5002/ from 127.0.0.1
+2025-09-02 10:49:42,557 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/
+2025-09-02 10:49:42,557 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:49:42] "GET / HTTP/1.1" 200 -
+2025-09-02 10:49:42,702 - root - INFO - Request: GET http://127.0.0.1:5002/favicon.ico from 127.0.0.1
+2025-09-02 10:49:42,702 - root - INFO - Response: 404 for GET http://127.0.0.1:5002/favicon.ico
+2025-09-02 10:49:42,702 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:49:42] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-02 10:50:07,050 - root - INFO - Request: POST http://127.0.0.1:5002/api/fill-template from 127.0.0.1
+2025-09-02 10:50:07,053 - root - INFO - Uploaded source=20250902_105007_src_Input_Aesthetic_Limited-_Projection_3.xlsx, template=20250902_105007_tpl_Template-1751197782855.xlsx
+2025-09-02 10:50:07,054 - root - ERROR - fill_template failed
+Traceback (most recent call last):
+  File "/home/dextra/Desktop/notebooks/excel/excel-ai/app.py", line 161, in fill_template
+    data = openai_client.fill_template_with_code_interpreter(source_path=src_path, template_path=tpl_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dextra/Desktop/notebooks/excel/excel-ai/api_client.py", line 146, in fill_template_with_code_interpreter
+    raise ValueError("fill_template_with_code_interpreter requires OPENAI_PROVIDER=openai")
+ValueError: fill_template_with_code_interpreter requires OPENAI_PROVIDER=openai
+2025-09-02 10:50:07,055 - root - INFO - Response: 500 for POST http://127.0.0.1:5002/api/fill-template
+2025-09-02 10:50:07,055 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:50:07] "[35m[1mPOST /api/fill-template HTTP/1.1[0m" 500 -
+2025-09-02 10:50:07,628 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/app.py', reloading
+2025-09-02 10:50:07,849 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/app.py', reloading
+2025-09-02 10:50:07,879 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:50:08,050 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:50:09,131 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:50:09,161 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:50:09,164 - root - INFO - Starting Flask application
+2025-09-02 10:50:09,174 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:50:09,176 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 10:50:09,344 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:50:09,379 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:50:09,390 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:50:09,393 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 10:50:09,419 - root - INFO - Request: POST http://127.0.0.1:5002/api/fill-template from 127.0.0.1
+2025-09-02 10:50:09,421 - root - INFO - Uploaded source=20250902_105009_src_Input_Aesthetic_Limited-_Projection_3.xlsx, template=20250902_105009_tpl_Template-1751197782855.xlsx
+2025-09-02 10:50:09,422 - root - INFO - Response: 400 for POST http://127.0.0.1:5002/api/fill-template
+2025-09-02 10:50:09,422 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:50:09] "[31m[1mPOST /api/fill-template HTTP/1.1[0m" 400 -
+2025-09-02 10:50:24,765 - root - INFO - Request: GET http://127.0.0.1:5002/?id=b755bf5b-54d2-47f6-91ca-7b19491f1dc5&vscodeBrowserReqId=1756790424759 from 127.0.0.1
+2025-09-02 10:50:24,767 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/?id=b755bf5b-54d2-47f6-91ca-7b19491f1dc5&vscodeBrowserReqId=1756790424759
+2025-09-02 10:50:24,768 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:50:24] "GET /?id=b755bf5b-54d2-47f6-91ca-7b19491f1dc5&vscodeBrowserReqId=1756790424759 HTTP/1.1" 200 -
+2025-09-02 10:51:11,470 - root - INFO - Request: POST http://127.0.0.1:5002/api/fill-template from 127.0.0.1
+2025-09-02 10:51:11,471 - root - INFO - Uploaded source=20250902_105111_src_Input_Aesthetic_Limited-_Projection_3.xlsx, template=20250902_105111_tpl_Template-1751197782855.xlsx
+2025-09-02 10:51:11,472 - root - INFO - Response: 400 for POST http://127.0.0.1:5002/api/fill-template
+2025-09-02 10:51:11,472 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:51:11] "[31m[1mPOST /api/fill-template HTTP/1.1[0m" 400 -
+2025-09-02 10:51:24,375 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/app.py', reloading
+2025-09-02 10:51:24,540 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:51:24,606 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/api_client.py', reloading
+2025-09-02 10:51:24,820 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:51:25,888 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:51:25,947 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:51:25,952 - root - INFO - Starting Flask application
+2025-09-02 10:51:25,968 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:51:25,972 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 10:51:26,196 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:51:26,229 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:51:26,240 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:51:26,243 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 10:51:27,829 - root - INFO - Request: POST http://127.0.0.1:5002/api/fill-template from 127.0.0.1
+2025-09-02 10:51:27,831 - root - INFO - Uploaded source=20250902_105127_src_Input_Aesthetic_Limited-_Projection_3.xlsx, template=20250902_105127_tpl_Template-1751197782855.xlsx
+2025-09-02 10:51:27,831 - root - INFO - Response: 400 for POST http://127.0.0.1:5002/api/fill-template
+2025-09-02 10:51:27,831 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:51:27] "[31m[1mPOST /api/fill-template HTTP/1.1[0m" 400 -
+2025-09-02 10:51:30,321 - root - INFO - Request: POST http://127.0.0.1:5002/api/fill-template from 127.0.0.1
+2025-09-02 10:51:30,322 - root - INFO - Uploaded source=20250902_105130_src_Input_Aesthetic_Limited-_Projection_3.xlsx, template=20250902_105130_tpl_Template-1751197782855.xlsx
+2025-09-02 10:51:30,323 - root - INFO - Response: 400 for POST http://127.0.0.1:5002/api/fill-template
+2025-09-02 10:51:30,323 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:51:30] "[31m[1mPOST /api/fill-template HTTP/1.1[0m" 400 -
+2025-09-02 10:54:29,039 - root - WARNING - OpenAI client not initialized: OPENAI_API_KEY is not set
+2025-09-02 10:54:29,096 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:54:29,111 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5002
+2025-09-02 10:54:29,111 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-02 10:54:29,111 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:54:30,265 - root - WARNING - OpenAI client not initialized: OPENAI_API_KEY is not set
+2025-09-02 10:54:30,329 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:54:30,344 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:54:30,347 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 10:54:38,219 - root - INFO - Request: GET http://127.0.0.1:5002/ from 127.0.0.1
+2025-09-02 10:54:38,222 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/
+2025-09-02 10:54:38,223 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:54:38] "GET / HTTP/1.1" 200 -
+2025-09-02 10:54:38,333 - root - INFO - Request: GET http://127.0.0.1:5002/api/status from 127.0.0.1
+2025-09-02 10:54:38,334 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/api/status
+2025-09-02 10:54:38,334 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:54:38] "GET /api/status HTTP/1.1" 200 -
+2025-09-02 10:54:56,094 - root - INFO - Request: POST http://127.0.0.1:5002/api/fill-template from 127.0.0.1
+2025-09-02 10:54:56,094 - root - INFO - Response: 500 for POST http://127.0.0.1:5002/api/fill-template
+2025-09-02 10:54:56,094 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 10:54:56] "[35m[1mPOST /api/fill-template HTTP/1.1[0m" 500 -
+2025-09-02 10:58:27,759 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/app.py', reloading
+2025-09-02 10:58:27,906 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 10:58:28,941 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 10:58:28,967 - root - INFO - Anthropic client initialized successfully
+2025-09-02 10:58:28,969 - root - INFO - Starting Flask application
+2025-09-02 10:58:28,980 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 10:58:28,982 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 11:02:33,111 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/app.py', reloading
+2025-09-02 11:02:33,290 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 11:02:34,428 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 11:02:34,450 - root - INFO - Anthropic client initialized successfully
+2025-09-02 11:02:34,453 - root - INFO - Starting Flask application
+2025-09-02 11:02:34,461 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 11:02:34,464 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 11:02:36,430 - root - WARNING - OpenAI client not initialized: OPENAI_API_KEY is not set
+2025-09-02 11:02:36,482 - root - INFO - Anthropic client initialized successfully
+2025-09-02 11:02:36,496 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5002
+2025-09-02 11:02:36,496 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-02 11:02:36,497 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 11:02:37,710 - root - WARNING - OpenAI client not initialized: OPENAI_API_KEY is not set
+2025-09-02 11:02:37,769 - root - INFO - Anthropic client initialized successfully
+2025-09-02 11:02:37,781 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 11:02:37,783 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 11:02:48,247 - root - INFO - Request: GET http://127.0.0.1:5002/ from 127.0.0.1
+2025-09-02 11:02:48,251 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/
+2025-09-02 11:02:48,252 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:02:48] "GET / HTTP/1.1" 200 -
+2025-09-02 11:02:48,333 - root - INFO - Request: GET http://127.0.0.1:5002/api/status from 127.0.0.1
+2025-09-02 11:02:48,333 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/api/status
+2025-09-02 11:02:48,333 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:02:48] "GET /api/status HTTP/1.1" 200 -
+2025-09-02 11:03:11,895 - root - INFO - Request: POST http://127.0.0.1:5002/api/fill-template from 127.0.0.1
+2025-09-02 11:03:11,895 - root - INFO - Response: 500 for POST http://127.0.0.1:5002/api/fill-template
+2025-09-02 11:03:11,896 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:03:11] "[35m[1mPOST /api/fill-template HTTP/1.1[0m" 500 -
+2025-09-02 11:04:22,784 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 11:04:22,821 - root - INFO - Anthropic client initialized successfully
+2025-09-02 11:04:22,834 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5002
+2025-09-02 11:04:22,834 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-02 11:04:22,835 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 11:04:24,170 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 11:04:24,207 - root - INFO - Anthropic client initialized successfully
+2025-09-02 11:04:24,218 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 11:04:24,221 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 11:04:31,009 - root - INFO - Request: GET http://127.0.0.1:5002/ from 127.0.0.1
+2025-09-02 11:04:31,012 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/
+2025-09-02 11:04:31,013 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:04:31] "GET / HTTP/1.1" 200 -
+2025-09-02 11:04:31,131 - root - INFO - Request: GET http://127.0.0.1:5002/api/status from 127.0.0.1
+2025-09-02 11:04:31,131 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/api/status
+2025-09-02 11:04:31,132 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:04:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-02 11:04:49,268 - root - INFO - Request: POST http://127.0.0.1:5002/api/fill-template from 127.0.0.1
+2025-09-02 11:04:49,271 - root - INFO - Uploaded source=20250902_110449_src_Input_Aesthetic_Limited-_Projection_3.xlsx, template=20250902_110449_tpl_Template-1751197782855.xlsx
+2025-09-02 11:05:22,532 - httpx - INFO - HTTP Request: POST https://pavingptai.openai.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-02-15-preview "HTTP/1.1 200 OK"
+2025-09-02 11:05:22,580 - root - INFO - Response: 200 for POST http://127.0.0.1:5002/api/fill-template
+2025-09-02 11:05:22,580 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:05:22] "POST /api/fill-template HTTP/1.1" 200 -
+2025-09-02 11:05:27,440 - root - INFO - Request: GET http://127.0.0.1:5002/api/download/filled_azure.xlsx from 127.0.0.1
+2025-09-02 11:05:27,440 - root - INFO - File downloaded: filled_azure.xlsx
+2025-09-02 11:05:27,441 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/api/download/filled_azure.xlsx
+2025-09-02 11:05:27,441 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:05:27] "GET /api/download/filled_azure.xlsx HTTP/1.1" 200 -
+2025-09-02 11:09:10,738 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/azure_filler.py', reloading
+2025-09-02 11:09:10,905 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 11:17:07,950 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 11:17:07,971 - root - INFO - Anthropic client initialized successfully
+2025-09-02 11:17:07,988 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://10.8.0.7:5002
+2025-09-02 11:17:07,988 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-02 11:17:13,459 - root - INFO - Request: GET http://127.0.0.1:5002/ from 127.0.0.1
+2025-09-02 11:17:13,463 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/
+2025-09-02 11:17:13,464 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:17:13] "GET / HTTP/1.1" 200 -
+2025-09-02 11:17:13,585 - root - INFO - Request: GET http://127.0.0.1:5002/api/status from 127.0.0.1
+2025-09-02 11:17:13,585 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/api/status
+2025-09-02 11:17:13,585 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:17:13] "GET /api/status HTTP/1.1" 200 -
+2025-09-02 11:17:15,584 - root - INFO - Request: GET http://127.0.0.1:5002/?id=b755bf5b-54d2-47f6-91ca-7b19491f1dc5&vscodeBrowserReqId=1756792035577 from 127.0.0.1
+2025-09-02 11:17:15,584 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/?id=b755bf5b-54d2-47f6-91ca-7b19491f1dc5&vscodeBrowserReqId=1756792035577
+2025-09-02 11:17:15,584 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:17:15] "GET /?id=b755bf5b-54d2-47f6-91ca-7b19491f1dc5&vscodeBrowserReqId=1756792035577 HTTP/1.1" 200 -
+2025-09-02 11:17:15,596 - root - INFO - Request: GET http://127.0.0.1:5002/api/status from 127.0.0.1
+2025-09-02 11:17:15,597 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/api/status
+2025-09-02 11:17:15,597 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:17:15] "GET /api/status HTTP/1.1" 200 -
+2025-09-02 11:17:28,637 - root - INFO - Request: POST http://127.0.0.1:5002/api/fill-template from 127.0.0.1
+2025-09-02 11:17:28,640 - root - INFO - Uploaded source=20250902_111728_src_Input_Aesthetic_Limited-_Projection_3.xlsx, template=20250902_111728_tpl_Template-1751197782855.xlsx
+2025-09-02 11:17:51,997 - httpx - INFO - HTTP Request: POST https://pavingptai.openai.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-02-15-preview "HTTP/1.1 200 OK"
+2025-09-02 11:17:52,045 - root - INFO - Response: 200 for POST http://127.0.0.1:5002/api/fill-template
+2025-09-02 11:17:52,045 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:17:52] "POST /api/fill-template HTTP/1.1" 200 -
+2025-09-02 11:17:59,677 - root - INFO - Request: GET http://127.0.0.1:5002/api/download/filled_azure.xlsx from 127.0.0.1
+2025-09-02 11:17:59,677 - root - INFO - File downloaded: filled_azure.xlsx
+2025-09-02 11:17:59,678 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/api/download/filled_azure.xlsx
+2025-09-02 11:17:59,679 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:17:59] "GET /api/download/filled_azure.xlsx HTTP/1.1" 200 -
+2025-09-02 11:19:06,476 - root - INFO - Request: POST http://127.0.0.1:5002/api/fill-template from 127.0.0.1
+2025-09-02 11:19:06,478 - root - INFO - Uploaded source=20250902_111906_src_Input_Dynamic_Provisional_Balance_Sheet_Oct_24_11UA.xlsx, template=20250902_111906_tpl_Template-1751197782855.xlsx
+2025-09-02 11:19:48,394 - httpx - INFO - HTTP Request: POST https://pavingptai.openai.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-02-15-preview "HTTP/1.1 200 OK"
+2025-09-02 11:19:48,436 - root - INFO - Response: 200 for POST http://127.0.0.1:5002/api/fill-template
+2025-09-02 11:19:48,437 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:19:48] "POST /api/fill-template HTTP/1.1" 200 -
+2025-09-02 11:20:31,449 - root - INFO - Request: GET http://127.0.0.1:5002/api/download/filled_azure.xlsx from 127.0.0.1
+2025-09-02 11:20:31,449 - root - INFO - File downloaded: filled_azure.xlsx
+2025-09-02 11:20:31,449 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/api/download/filled_azure.xlsx
+2025-09-02 11:20:31,450 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 11:20:31] "GET /api/download/filled_azure.xlsx HTTP/1.1" 200 -
+2025-09-02 13:32:21,681 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 13:32:21,707 - root - INFO - Anthropic client initialized successfully
+2025-09-02 13:32:21,718 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5002
+2025-09-02 13:32:21,718 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-02 13:32:21,718 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 13:32:22,663 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 13:32:22,690 - root - INFO - Anthropic client initialized successfully
+2025-09-02 13:32:22,700 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 13:32:22,702 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 13:32:59,153 - werkzeug - INFO -  * Detected change in '/home/dextra/Desktop/notebooks/excel/excel-ai/app.py', reloading
+2025-09-02 13:32:59,392 - werkzeug - INFO -  * Restarting with stat
+2025-09-02 13:33:00,367 - root - INFO - OpenAI client initialized successfully (provider: azure)
+2025-09-02 13:33:00,395 - root - INFO - Anthropic client initialized successfully
+2025-09-02 13:33:00,405 - werkzeug - WARNING -  * Debugger is active!
+2025-09-02 13:33:00,407 - werkzeug - INFO -  * Debugger PIN: 415-262-270
+2025-09-02 13:43:51,306 - root - INFO - Request: GET http://127.0.0.1:5002/ from 127.0.0.1
+2025-09-02 13:43:51,310 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/
+2025-09-02 13:43:51,311 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 13:43:51] "GET / HTTP/1.1" 200 -
+2025-09-02 13:43:51,393 - root - INFO - Request: GET http://127.0.0.1:5002/api/status from 127.0.0.1
+2025-09-02 13:43:51,394 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/api/status
+2025-09-02 13:43:51,394 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 13:43:51] "GET /api/status HTTP/1.1" 200 -
+2025-09-02 13:44:31,524 - root - INFO - Request: POST http://127.0.0.1:5002/api/fill-template from 127.0.0.1
+2025-09-02 13:44:31,526 - root - INFO - Uploaded template=20250902_134431_tpl_Template-1751197782855.xlsx, sources=1
+2025-09-02 13:44:34,052 - root - INFO - Request: GET http://127.0.0.1:5002/health from 127.0.0.1
+2025-09-02 13:44:34,052 - root - INFO - Health check endpoint accessed
+2025-09-02 13:44:34,052 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/health
+2025-09-02 13:44:34,053 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 13:44:34] "GET /health HTTP/1.1" 200 -
+2025-09-02 13:45:05,839 - httpx - INFO - HTTP Request: POST https://pavingptai.openai.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-02-15-preview "HTTP/1.1 200 OK"
+2025-09-02 13:45:05,884 - root - INFO - Response: 200 for POST http://127.0.0.1:5002/api/fill-template
+2025-09-02 13:45:05,884 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 13:45:05] "POST /api/fill-template HTTP/1.1" 200 -
+2025-09-02 13:45:09,440 - root - INFO - Request: GET http://127.0.0.1:5002/api/download/output_balance_sheet-nov_24.xlsx from 127.0.0.1
+2025-09-02 13:45:09,441 - root - INFO - File downloaded: output_balance_sheet-nov_24.xlsx
+2025-09-02 13:45:09,441 - root - INFO - Response: 200 for GET http://127.0.0.1:5002/api/download/output_balance_sheet-nov_24.xlsx
+2025-09-02 13:45:09,441 - werkzeug - INFO - 127.0.0.1 - - [02/Sep/2025 13:45:09] "GET /api/download/output_balance_sheet-nov_24.xlsx HTTP/1.1" 200 -

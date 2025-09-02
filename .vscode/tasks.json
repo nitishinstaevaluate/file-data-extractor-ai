@@ -1,0 +1,17 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Flask app",
+			"type": "shell",
+			"command": "source /home/dextra/Desktop/notebooks/excel/excel-ai/venv/bin/activate && flask --app app run --port 5001 --debug",
+			"isBackground": true
+		},
+		{
+			"label": "Run Flask app on 5002",
+			"type": "shell",
+			"command": "source /home/dextra/Desktop/notebooks/excel/excel-ai/venv/bin/activate && flask --app app run --port 5002 --debug",
+			"isBackground": true
+		}
+	]
+}

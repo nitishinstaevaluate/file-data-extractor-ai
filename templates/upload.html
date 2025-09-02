@@ -2,74 +2,128 @@
 <html>
   <head>
     <meta charset="utf-8" />
-    <title>Excel Mapper</title>
-    <style>body{font-family:system-ui;margin:24px;max-width:960px}</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Financial Template Filler</title>
+    <style>
+      :root{--bg:#0b1021;--card:#121735;--muted:#9aa3b2;--accent:#6ee7b7;--accent2:#60a5fa;--text:#e5e7eb}
+      body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;margin:0;background:linear-gradient(180deg,#0b1021,#0b1021 200px,#0d1228);color:var(--text)}
+      .container{max-width:1000px;margin:0 auto;padding:24px}
+      header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+      h1{font-size:20px;margin:0;color:#fff}
+      .badge{font-size:12px;color:#0a1b2a;background:var(--accent);padding:2px 8px;border-radius:999px}
+      .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      .card{background:linear-gradient(180deg,#141a3b,#0f1430);border:1px solid #1f2a5a;border-radius:12px; padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+      label{display:block;font-weight:600;margin-bottom:6px}
+      input[type="text"], input[type="file"]{width:100%;background:#0b1021;color:#fff;border:1px solid #263162;border-radius:8px;padding:10px}
+      .drop{border:2px dashed #2a3566; border-radius:12px; padding:18px; text-align:center; color:var(--muted); transition:.2s}
+      .drop.drag{border-color:var(--accent2); background:#0b132b}
+      .muted{color:var(--muted);font-size:13px}
+      button{background-image:linear-gradient(90deg,var(--accent2),var(--accent)); color:#0b1021; font-weight:700; border:none; border-radius:10px; padding:12px 16px; cursor:pointer}
+      .list{max-height:140px; overflow:auto; font-size:12px; background:#0b1021; border:1px solid #263162; border-radius:8px; padding:8px}
+      pre{background:#0b1021;border:1px solid #263162;border-radius:8px;padding:12px;overflow:auto}
+      .row{display:flex; gap:12px; align-items:center}
+    </style>
   </head>
   <body>
-    <h1>Excel Mapper</h1>
+    <div class="container">
+      <header>
+        <h1>Financial Template Filler</h1>
+        <span class="badge" id="providerBadge">Loading…</span>
+      </header>
 
-    <h2>Health</h2>
-    <button onclick="fetch('/health').then(r=>r.json()).then(x=>alert(JSON.stringify(x,null,2)))">Check</button>
+      <div class="grid">
+        <div class="card">
+          <label>Source files (Excel, CSV, PDF, Text)</label>
+          <div id="drop" class="drop">Drop files here or click to select</div>
+          <input id="sources" type="file" name="sources" multiple style="display:none" accept=".xlsx,.xls,.csv,.pdf,.txt,.md,.rtf" />
+          <div class="muted" style="margin-top:8px">You can add multiple sources. Tables and text will be analyzed.</div>
+          <div id="srcList" class="list" style="margin-top:8px; display:none"></div>
+        </div>
+        <div class="card">
+          <label>Template (Excel)</label>
+          <input id="template" type="file" name="template" accept=".xlsx,.xls" />
+          <div class="row" style="margin-top:12px">
+            <input type="text" id="outname" name="output_name" placeholder="Filled_Output.xlsx" />
+            <button id="run">Fill Template</button>
+          </div>
+          <div class="muted" style="margin-top:8px">We preserve your template formulas and insert numeric values only where applicable.</div>
+        </div>
+      </div>
 
-    <h2>Upload Source</h2>
-    <form id="srcForm">
-      <input type="file" name="file" accept=".xlsx,.xls,.pdf" multiple required />
-      <button>Upload Source(s)</button>
-    </form>
-    <pre id="srcOut"></pre>
+      <div class="card" style="margin-top:16px">
+        <div class="row">
+          <button id="check">Health Check</button>
+          <div class="muted" id="statusNote"></div>
+        </div>
+      </div>
 
-    <h2>Upload Template</h2>
-    <form id="tplForm">
-      <input type="file" name="file" accept=".xlsx,.xls" required />
-      <button>Upload Template</button>
-    </form>
-    <pre id="tplOut"></pre>
-
-    <h2>Map</h2>
-    <label>metadata_id(s) <input id="metaId" placeholder="single id or comma-separated" /></label>
-    <label>template_id <input id="tplId" /></label>
-    <button id="mapBtn">Run Map</button>
-    <pre id="mapOut"></pre>
+      <div class="card" style="margin-top:16px">
+        <label>Result</label>
+        <pre id="fillOut">Waiting…</pre>
+      </div>
+    </div>
 
     <script>
-      const srcForm = document.getElementById('srcForm');
-      srcForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const fd = new FormData(srcForm);
-        const res = await fetch('/api/upload/source', { method:'POST', body:fd });
-        const json = await res.json();
-        document.getElementById('srcOut').textContent = JSON.stringify(json, null, 2);
-        // Handle single or multi response
-        if (json.metadata_id) {
-          document.getElementById('metaId').value = json.metadata_id;
-        } else if (Array.isArray(json.items)) {
-          const ids = json.items.map(it => it.metadata_id).filter(Boolean);
-          if (ids.length) document.getElementById('metaId').value = ids.join(',');
+      const drop = document.getElementById('drop');
+      const sourcesInput = document.getElementById('sources');
+      const templateInput = document.getElementById('template');
+      const runBtn = document.getElementById('run');
+      const list = document.getElementById('srcList');
+      const out = document.getElementById('fillOut');
+      const providerBadge = document.getElementById('providerBadge');
+      const statusNote = document.getElementById('statusNote');
+
+      // Provider status
+      fetch('/api/status').then(r=>r.json()).then(s => {
+        providerBadge.textContent = `${s.openai_provider} ${s.supports_code_interpreter? '(code-interpreter)': ''}`;
+        if (!s.supports_code_interpreter) {
+          statusNote.textContent = 'Note: Using Azure mapping pipeline; Code Interpreter is only for OPENAI provider.';
+        }
+      }).catch(()=>{ providerBadge.textContent = 'unknown'; });
+
+      const showFiles = (files) => {
+        if (!files || !files.length) { list.style.display='none'; list.innerHTML=''; return; }
+        list.style.display='block';
+        list.innerHTML = Array.from(files).map(f => `• ${f.name} (${Math.round(f.size/1024)} KB)`).join('\n');
+      };
+
+      drop.addEventListener('click', ()=> sourcesInput.click());
+      drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag');});
+      drop.addEventListener('dragleave', ()=> drop.classList.remove('drag'));
+      drop.addEventListener('drop', e => {
+        e.preventDefault(); drop.classList.remove('drag');
+        const dt = e.dataTransfer;
+        if (dt && dt.files && dt.files.length) {
+          sourcesInput.files = dt.files;
+          showFiles(dt.files);
         }
       });
-      const tplForm = document.getElementById('tplForm');
-      tplForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const fd = new FormData(tplForm);
-        const res = await fetch('/api/upload/template', { method:'POST', body:fd });
+      sourcesInput.addEventListener('change', ()=> showFiles(sourcesInput.files));
+
+      document.getElementById('check').addEventListener('click', async ()=>{
+        const res = await fetch('/health');
         const json = await res.json();
-        document.getElementById('tplOut').textContent = JSON.stringify(json, null, 2);
-        if (json.template_id) document.getElementById('tplId').value = json.template_id;
+        alert(JSON.stringify(json, null, 2));
       });
-      document.getElementById('mapBtn').addEventListener('click', async () => {
-        const metaRaw = document.getElementById('metaId').value;
-        let metadata_id = metaRaw;
-        if (metaRaw.includes(',')) {
-          metadata_id = metaRaw.split(',').map(s => s.trim()).filter(Boolean);
-        }
-        const template_id = document.getElementById('tplId').value;
-        const res = await fetch('/api/map', {
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({ metadata_id, template_id })
-        });
+
+      runBtn.addEventListener('click', async ()=>{
+        out.textContent = 'Submitting…';
+        const fd = new FormData();
+        const t = templateInput.files && templateInput.files[0];
+        if (!t) { out.textContent = 'Please select a template Excel file (.xlsx/.xls).'; return; }
+        fd.append('template', t);
+        const srcs = sourcesInput.files || [];
+        if (!srcs.length) { out.textContent = 'Please add at least one source file.'; return; }
+        Array.from(srcs).forEach(f => fd.append('sources', f));
+        const outname = document.getElementById('outname').value;
+        if (outname) fd.append('output_name', outname);
+        const res = await fetch('/api/fill-template', { method:'POST', body: fd });
         const json = await res.json();
-        document.getElementById('mapOut').textContent = JSON.stringify(json, null, 2);
+        out.textContent = JSON.stringify(json, null, 2);
+        if (json.download_url) {
+          const a = document.createElement('a'); a.href=json.download_url; a.textContent='Download output'; a.style.display='inline-block'; a.style.marginTop='8px';
+          out.appendChild(document.createElement('br')); out.appendChild(a);
+        }
       });
     </script>
   </body>

@@ -6,10 +6,13 @@ import warnings
 from datetime import datetime
 from config import Config
 from api_client import OpenAPIClient, AnthropicClient
-from excel_processor import ExcelProcessor
-from metadata_cache import MetadataCache
+from azure_filler import azure_fill_with_llm
 from werkzeug.utils import secure_filename
-from data_normalizer import DataNormalizer
+from typing import List
+try:
+    from data_normalizer import DataNormalizer
+except Exception:
+    DataNormalizer = None  # In simplified mode, we won't need normalization
 
 # Silence noisy openpyxl defined-name warnings like:
 # "Print area cannot be set to Defined name: None."
@@ -23,7 +26,7 @@ warnings.filterwarnings(
 app = Flask(__name__)
 
 # Create directories if they don't exist
-for d in ("logs", "uploads", "templates", "document", "uploads/normalized", "debug", "cache"):
+for d in ("logs", "uploads", "templates", "document"):
     if not os.path.exists(d):
         os.makedirs(d)
 
@@ -66,20 +69,12 @@ except ValueError as e:
     logger.warning(f"Anthropic client not initialized: {e}")
     anthropic_client = None
 
-# Initialize Excel processor and metadata cache
-try:
-    excel_processor = ExcelProcessor()
-    logger.info("Excel processor initialized successfully")
-except Exception as e:
-    logger.warning(f"Excel processor not initialized: {e}")
-    excel_processor = None
-meta_cache = MetadataCache()
-
-# Data normalizer instance
-normalizer = DataNormalizer()
+excel_processor = None  # Removed in simplified flow
+meta_cache = None
+normalizer = DataNormalizer() if DataNormalizer else None
 
 # File upload configuration
-ALLOWED_EXTENSIONS = {"xlsx", "xls", "pdf"}
+ALLOWED_EXTENSIONS = {"xlsx", "xls", "csv", "pdf", "txt", "md", "rtf", "json", "html", "htm"}
 MAX_FILE_SIZE = 16 * 1024 * 1024  # 16MB
 
 def allowed_file(filename: str) -> bool:
@@ -111,7 +106,11 @@ def _ensure_unique_path(base_dir: str, filename: str) -> str:
 
 @app.route("/")
 def index():
-    """Serve the upload form"""
+    """Serve the simplified upload form"""
+    return render_template("upload.html")
+
+@app.route("/ui/fill")
+def ui_fill():
     return render_template("upload.html")
 
 @app.route("/health", methods=["GET"])
@@ -119,240 +118,91 @@ def health_check():
     logger.info("Health check endpoint accessed")
     return jsonify({"message": "project running"}), 200
 
-@app.route("/api/upload/excel", methods=["POST"])
-def upload_excel():
+@app.route("/api/fill-template", methods=["POST"])
+def fill_template():
     """
-    Endpoint to upload and process Excel/PDF files using the built-in template on disk.
-    For Excel files, a normalized copy is created before processing.
-    For PDFs, the file is passed through (ExcelProcessor handles PDF logic).
-    Optional form field: output_name -> desired output XLSX filename.
+    Simplified endpoint: Accepts one or more source files (Excel/PDF/TXT/CSV) and a template Excel, sends both to OpenAI
+    with Code Interpreter to fill BS/P&L/Cash Flow using template formulas and source values,
+    and returns the generated Excel workbook.
     """
-    if not excel_processor:
-        return jsonify({"error": "Excel processor not available"}), 500
+    if not openai_client:
+        return jsonify({"error": "OpenAI not configured"}), 500
 
     try:
-        if "file" not in request.files:
-            return jsonify({"error": "No file provided"}), 400
-        file = request.files["file"]
-        if file.filename == "":
-            return jsonify({"error": "No file selected"}), 400
-        if not allowed_file(file.filename):
-            return jsonify({"error": "Invalid file type. Only .xlsx, .xls, .pdf files are allowed"}), 400
+        if "template" not in request.files:
+            return jsonify({"error": "'template' Excel file is required"}), 400
+        tpl = request.files["template"]
+        # Accept multiple sources via input name="sources" or singular "source"
+        src_files = request.files.getlist("sources") or ([request.files.get("source")] if request.files.get("source") else [])
+        if not src_files:
+            return jsonify({"error": "At least one source file is required (sources[])"}), 400
+        if tpl.filename == "":
+            return jsonify({"error": "Empty template filename"}), 400
+        if not allowed_file(tpl.filename):
+            return jsonify({"error": "Template must be Excel (.xlsx/.xls)"}), 400
 
-        # Optional custom output name (form field)
-        desired_output_name = request.form.get("output_name", "").strip()
+        # Optional output name
+        desired_output_name = (request.form.get("output_name") or "").strip()
 
-        # Check file size
-        file.seek(0, os.SEEK_END)
-        file_size = file.tell()
-        file.seek(0)
-        if file_size > MAX_FILE_SIZE:
-            return jsonify({"error": "File too large. Maximum size is 16MB"}), 400
+        # Size checks
+        for up in ([tpl] + src_files):
+            up.seek(0, os.SEEK_END)
+            size = up.tell()
+            up.seek(0)
+            if size > MAX_FILE_SIZE:
+                return jsonify({"error": f"File too large: {up.filename}"}), 400
 
-        filename = secure_filename(file.filename)
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        uploaded_filename = f"{timestamp}_{filename}"
-        uploaded_file_path = os.path.join("uploads", uploaded_filename)
-        file.save(uploaded_file_path)
-        logger.info(f"File uploaded: {uploaded_filename}")
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        tpl_name = secure_filename(f"{ts}_tpl_{tpl.filename}")
+        tpl_path = os.path.join("uploads", tpl_name)
+        tpl.save(tpl_path)
+        src_paths: List[str] = []
+        for idx, s in enumerate(src_files, start=1):
+            if not s or s.filename == "":
+                continue
+            if not allowed_file(s.filename):
+                return jsonify({"error": f"Unsupported file type: {s.filename}"}), 400
+            s_name = secure_filename(f"{ts}_src{idx}_{s.filename}")
+            s_path = os.path.join("uploads", s_name)
+            s.save(s_path)
+            src_paths.append(s_path)
+        logger.info(f"Uploaded template={tpl_name}, sources={len(src_paths)}")
 
-        # Normalize first for Excel; for PDFs, skip excel normalization.
-        ext = os.path.splitext(uploaded_file_path)[1].lower()
-        if ext in (".xlsx", ".xls"):
-            normalized_path = normalizer.write_normalized_copy(uploaded_file_path)
-        else:
-            normalized_path = uploaded_file_path
-        logger.info(f"Normalized copy written: {normalized_path}")
-
-        # Process the file (uses template_path inside ExcelProcessor)
-        logger.info(f"Starting file processing: {uploaded_filename}")
-        output_path = excel_processor.process_uploaded_file(normalized_path)
-        output_filename = os.path.basename(output_path)
-
-        # If caller provided a desired output name, rename the file safely
-        if desired_output_name:
-            safe_name = _make_safe_xlsx_name(desired_output_name, output_filename)
-            final_path = _ensure_unique_path("document", safe_name)
-            try:
-                os.replace(output_path, final_path)
-                output_path = final_path
-                output_filename = os.path.basename(final_path)
-            except Exception as e:
-                logger.warning(f"Failed to rename output to '{safe_name}': {e}")
-
-        # Clean up uploaded file
         try:
-            os.remove(uploaded_file_path)
-            logger.info(f"Cleaned up uploaded file: {uploaded_filename}")
-        except Exception as e:
-            logger.warning(f"Failed to clean up uploaded file: {e}")
+            if Config.OPENAI_PROVIDER == "openai":
+                # For openai path, attach only Excel sources (Code Interpreter handles files directly).
+                # We'll pick the first Excel-like source as primary; others will still be attached implicitly via instructions if needed later.
+                excel_sources = [p for p in src_paths if os.path.splitext(p)[1].lower() in (".xlsx", ".xls")]
+                primary_src = excel_sources[0] if excel_sources else src_paths[0]
+                extra_paths = [p for p in src_paths if p != primary_src]
+                data = openai_client.fill_template_with_code_interpreter(source_path=primary_src, template_path=tpl_path, extra_paths=extra_paths)
+                # Persist output
+                os.makedirs("document", exist_ok=True)
+                base_default = f"filled_{ts}.xlsx"
+                safe_name = _make_safe_xlsx_name(desired_output_name, base_default)
+                out_path = _ensure_unique_path("document", safe_name)
+                with open(out_path, "wb") as f:
+                    f.write(data)
+            else:
+                # Azure fallback: produce JSON mapping and write to template locally
+                base_default = f"filled_{ts}.xlsx"
+                safe_name = _make_safe_xlsx_name(desired_output_name, base_default)
+                out_path = _ensure_unique_path("document", safe_name)
+                out_path = azure_fill_with_llm(source_path=src_paths[0], template_path=tpl_path, openai_client=openai_client, output_path=out_path, additional_sources=src_paths[1:])
+        finally:
+            # keep uploads for debugging for now; could be cleaned later
+            pass
 
-        return jsonify(
-            {
-                "message": "File processed successfully",
-                "output_file": output_filename,
-                "download_url": f"/api/download/{output_filename}",
-            }
-        ), 200
-
+        return jsonify({
+            "message": "Template filled",
+            "output_file": os.path.basename(out_path),
+            "download_url": f"/api/download/{os.path.basename(out_path)}",
+        }), 200
     except Exception as e:
-        logger.error(f"Error processing uploaded file: {str(e)}")
-        return jsonify({"error": f"Processing failed: {str(e)}"}), 500
+        logger.exception("fill_template failed")
+        return jsonify({"error": str(e)}), 500
 
-# ================= Metadata-driven Upload Flow =================
-
-@app.route("/api/upload/source", methods=["POST"])
-def upload_source_extract_metadata():
-    """
-    Upload source Excel/PDF, normalize if Excel, extract metadata, cache it, and return metadata_id(s).
-    For PDFs, the ExcelProcessor will extract raw text for LLM ingestion.
-    """
-    if not excel_processor:
-        return jsonify({"error": "Excel processor not available"}), 500
-    files = request.files.getlist("file")
-    if not files:
-        return jsonify({"error": "No file provided"}), 400
-
-    meta_ids = []
-    for file in files:
-        if file.filename == "":
-            continue
-        if not allowed_file(file.filename):
-            meta_ids.append({"filename": file.filename, "error": "Invalid file type"})
-            continue
-        filename = secure_filename(file.filename)
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        uploaded_filename = f"{timestamp}_{filename}"
-        uploaded_file_path = os.path.join("uploads", uploaded_filename)
-        try:
-            file.save(uploaded_file_path)
-            ext = os.path.splitext(uploaded_file_path)[1].lower()
-            if ext in (".xlsx", ".xls"):
-                normalized_path = normalizer.write_normalized_copy(uploaded_file_path)
-            else:
-                normalized_path = uploaded_file_path
-
-            source_meta = excel_processor.extract_source_metadata(normalized_path)
-            source_meta["original_file_path"] = uploaded_file_path
-            source_meta["normalized_file_path"] = normalized_path
-            meta_id = meta_cache.save("source", source_meta, source_path=normalized_path)
-            meta_ids.append({"filename": filename, "metadata_id": meta_id})
-        except Exception as e:
-            meta_ids.append({"filename": filename, "error": str(e)})
-
-    return jsonify({"message": "Source metadata extracted", "items": meta_ids}), 200
-
-@app.route("/api/upload/template", methods=["POST"])
-def upload_template_analyze():
-    """Upload a template Excel, analyze structure, cache it, and return a template_id."""
-    if not excel_processor:
-        return jsonify({"error": "Excel processor not available"}), 500
-    if "file" not in request.files:
-        return jsonify({"error": "No file provided"}), 400
-    file = request.files["file"]
-    if file.filename == "":
-        return jsonify({"error": "No file selected"}), 400
-    # Templates must be Excel files only
-    ext = os.path.splitext(file.filename)[1].lower()
-    if ext not in (".xlsx", ".xls"):
-        return jsonify({"error": "Invalid template type. Only .xlsx or .xls allowed"}), 400
-
-    filename = secure_filename(file.filename)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    uploaded_filename = f"{timestamp}_{filename}"
-    uploaded_file_path = os.path.join("uploads", uploaded_filename)
-    file.save(uploaded_file_path)
-
-    # Analyze and cache template
-    template_meta = excel_processor.analyze_template_file(uploaded_file_path)
-    template_id = meta_cache.save("template", template_meta, source_path=uploaded_file_path)
-
-    return jsonify(
-        {
-            "message": "Template analyzed",
-            "template_id": template_id,
-            "sheets": list(template_meta.get("sheets", {}).keys()),
-        }
-    ), 200
-
-@app.route("/api/map", methods=["POST"])
-def map_cached_source_to_template():
-    """
-    Perform LLM mapping using cached source and template metadata, then return an output file and metrics.
-    Accepts:
-      - metadata_id: string or list of strings
-      - template_id: string
-      - output_name: optional string to name the output file(s)
-        * If a single metadata_id is provided, the output_name will be used as-is (sanitized, .xlsx appended if needed).
-        * If multiple metadata_ids are provided, files will be named with an index suffix: <output_name>_1.xlsx, _2.xlsx, etc.
-    """
-    if not excel_processor:
-        return jsonify({"error": "Excel processor not available"}), 500
-    data = request.get_json() or {}
-    template_id = data.get("template_id")
-    source_ids = data.get("metadata_id")
-    desired_output_name = (data.get("output_name") or "").strip()
-
-    if isinstance(source_ids, str):
-        source_ids = [source_ids]
-    source_ids = [sid for sid in (source_ids or []) if sid]
-    if not source_ids or not template_id:
-        return jsonify({"error": "metadata_id (string or list) and template_id are required"}), 400
-
-    try:
-        template_entry = meta_cache.load(template_id)
-    except FileNotFoundError as e:
-        return jsonify({"error": str(e)}), 404
-
-    tpl_payload = template_entry.get("payload", {})
-    results = []
-
-    for idx, sid in enumerate(source_ids, start=1):
-        try:
-            source_entry = meta_cache.load(sid)
-        except FileNotFoundError as e:
-            results.append({"metadata_id": sid, "error": str(e)})
-            continue
-        try:
-            mapping = excel_processor.map_with_llm_from_metadata(
-                source_meta=source_entry.get("payload", {}),
-                template_meta=tpl_payload,
-            )
-            os.makedirs("document", exist_ok=True)
-
-            # Determine output filename with optional custom naming
-            if desired_output_name:
-                if len(source_ids) == 1:
-                    base_name = _make_safe_xlsx_name(desired_output_name, f"mapped_{sid}.xlsx")
-                else:
-                    # multiple sources: append index
-                    base_name = _make_safe_xlsx_name(f"{desired_output_name}_{idx}", f"mapped_{sid}.xlsx")
-            else:
-                base_name = f"mapped_{sid}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
-
-            output_path = _ensure_unique_path("document", base_name)
-
-            excel_processor.write_output_from_mapping(
-                template_path=tpl_payload.get("file_path"),
-                mapping=mapping,
-                output_path=output_path,
-            )
-            map_id = meta_cache.save("mapping", mapping)
-            metrics = mapping.get("_metrics", {})
-            results.append(
-                {
-                    "metadata_id": sid,
-                    "mapping_id": map_id,
-                    "output_file": os.path.basename(output_path),
-                    "download_url": f"/api/download/{os.path.basename(output_path)}",
-                    "metrics": metrics,
-                    "debug": mapping.get("_debug", {}),
-                }
-            )
-        except Exception as e:
-            results.append({"metadata_id": sid, "error": f"mapping_failed: {str(e)}"})
-
-    return jsonify({"message": "Mapping completed", "items": results}), 200
+## Removed metadata-driven routes in simplified flow
 
 @app.route("/api/download/<filename>", methods=["GET"])
 def download_file(filename: str):
@@ -413,9 +263,10 @@ def api_status():
     status = {
         "openai_configured": openai_client is not None,
         "openai_provider": Config.OPENAI_PROVIDER,
-        "anthropic_configured": anthropic_client is not None,
-        "excel_processor_configured": excel_processor is not None,
+    "anthropic_configured": anthropic_client is not None,
+    "excel_processor_configured": False,
         "missing_keys": Config.validate_api_keys(),
+    "supports_code_interpreter": Config.OPENAI_PROVIDER == "openai",
     }
     if Config.OPENAI_PROVIDER == "azure":
         status["azure_config"] = {

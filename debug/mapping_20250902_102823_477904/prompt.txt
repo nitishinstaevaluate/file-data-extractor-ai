@@ -1,0 +1,1802 @@
+
+You are a financial Excel mapping expert.
+
+TASK:
+- Read SOURCE metadata/samples and map values into TEMPLATE rows and year columns.
+- For each TEMPLATE sheet:
+  - Use its exact label header (label_header).
+  - Only produce rows whose label equals one from required_rows.
+  - Use year_headers exactly, with numeric values only.
+
+Row Glossary Hints (by sheet kind) to resolve synonyms:
+{
+  "BS": {
+    "Equity share capital": [
+      "share capital",
+      "equity capital",
+      "paid up share capital",
+      "issued capital",
+      "shareholder's funds",
+      "equity share capital"
+    ],
+    "Other equity": [
+      "reserves and surplus",
+      "retained earnings",
+      "reserves",
+      "surplus",
+      "other equity",
+      "reserves & surplus"
+    ],
+    "Non-current borrowings": [
+      "long term borrowings",
+      "long-term borrowings",
+      "term loans (non current)",
+      "noncurrent borrowings"
+    ],
+    "Current borrowings": [
+      "short-term borrowings",
+      "short term borrowings",
+      "working capital loans",
+      "cash credit"
+    ],
+    "Trade payables": [
+      "trade creditors",
+      "accounts payable",
+      "creditors"
+    ],
+    "Trade receivables": [
+      "debtors",
+      "accounts receivable",
+      "sundry debtors"
+    ],
+    "Inventories": [
+      "stock",
+      "inventory",
+      "closing stock",
+      "finished goods",
+      "wip",
+      "work in progress",
+      "closing stock of finished goods",
+      "closing stock of raw material",
+      "closing stock of packaging material"
+    ],
+    "Cash and cash equivalents": [
+      "cash and bank balances",
+      "cash at bank",
+      "cash in hand",
+      "bank balances",
+      "cash & bank balances",
+      "cash & bank"
+    ],
+    "Property, plant and equipment": [
+      "ppe",
+      "fixed assets",
+      "tangible assets",
+      "plant and machinery",
+      "property plant equipment",
+      "property, plant and equipments",
+      "property, plant and equiments and intangible assets",
+      "property plant & equipment"
+    ],
+    "Intangible assets": [
+      "intangibles",
+      "software",
+      "goodwill",
+      "intangible assets"
+    ],
+    "Capital work-in-progress": [
+      "cwip",
+      "capital work in progress"
+    ],
+    "Other current assets": [
+      "other current assets",
+      "advances",
+      "prepaid expenses",
+      "balance with revenue authorities",
+      "tax deducted at source",
+      "interest receivable",
+      "prepaid insurance",
+      "advance to suppliers"
+    ],
+    "Other current liabilities": [
+      "other current liabilities",
+      "statutory dues",
+      "duties and tax payable",
+      "creditor for expenses",
+      "advance from customers",
+      "bank overdraft",
+      "others"
+    ],
+    "Deferred tax assets (net)": [
+      "deferred tax asset",
+      "dta"
+    ],
+    "Deferred tax liabilities (net)": [
+      "deferred tax liability",
+      "dtl"
+    ],
+    "Short-term provisions": [
+      "short term provisions",
+      "provisions",
+      "provision for expenses",
+      "provision for damaged goods",
+      "provision for gratuity"
+    ],
+    "Long-term provisions": [
+      "long term provisions",
+      "provision for gratuity (non current)",
+      "non current provisions"
+    ],
+    "Other financial liabilities": [
+      "other financial liabilities (current)",
+      "creditor for expenses (current)",
+      "other payables"
+    ],
+    "Total Assets": [
+      "total of assets",
+      "total asset"
+    ],
+    "Total Equity and Liabilities": [
+      "total equity & liabilities",
+      "total liabilities and equity",
+      "total of liabilities and equity"
+    ]
+  },
+  "P&L": {
+    "Revenue from Operations": [
+      "sales",
+      "turnover",
+      "operating revenue",
+      "revenue",
+      "sale of products",
+      "revenue from operations (gross)",
+      "revenue from operations/sales"
+    ],
+    "Other Operating Income": [
+      "operating other income",
+      "other operating income"
+    ],
+    "Other Income": [
+      "non operating income",
+      "other non operating income",
+      "misc income",
+      "other non-operating income",
+      "miscellaneous income",
+      "investment income",
+      "interest income",
+      "profit on sale of property, plant & equipment",
+      "profit on sale of intangible asset",
+      "franchise fees",
+      "profit on sale of equipment",
+      "export sales"
+    ],
+    "Cost of materials consumed": [
+      "raw materials consumed",
+      "consumption of raw materials",
+      "cost of good sold",
+      "cost of goods sold",
+      "cogs"
+    ],
+    "Purchase of Stock-in-Trade": [
+      "purchase of traded goods",
+      "purchase of stock in trade"
+    ],
+    "Changes in inventories of finished goods, work-in-progress and stock-in-trade": [
+      "changes in inventories",
+      "inventory change",
+      "stock adjustments",
+      "change in stock",
+      "changes in inventory"
+    ],
+    "Employee benefits expense": [
+      "salaries and wages",
+      "staff cost",
+      "employee cost",
+      "personnel expenses",
+      "employee benefit expense"
+    ],
+    "Finance costs": [
+      "interest cost",
+      "interest expense",
+      "finance cost",
+      "finance costs"
+    ],
+    "Depreciation and amortisation expense": [
+      "depreciation",
+      "amortization",
+      "depreciation & amortization",
+      "depreciation and amortisation expenses"
+    ],
+    "Other expenses": [
+      "administrative expenses",
+      "selling expenses",
+      "overheads",
+      "misc expenses"
+    ],
+    "Total Income": [
+      "total revenue",
+      "revenue (total)",
+      "total income"
+    ],
+    "Total Expense": [
+      "total expenses",
+      "total expense"
+    ],
+    "Profit before tax": [
+      "pbt",
+      "profit before taxation",
+      "profit before tax and exceptional items",
+      "profit before tax, prior period items and exceptional items"
+    ],
+    "Profit for the year": [
+      "pat",
+      "profit after tax",
+      "net profit"
+    ],
+    "Earnings per equity share": [
+      "eps",
+      "earnings per share"
+    ]
+  },
+  "Cash Flow": {
+    "Profit before Interest tax and exceptional items": [
+      "profit before interest and tax",
+      "ebit before exceptional items",
+      "operating profit before working capital",
+      "profit before interest tax and exceptional items"
+    ],
+    "Depreciation & Amortization": [
+      "depreciation and amortisation",
+      "depreciation",
+      "amortization"
+    ],
+    "Finance cost": [
+      "interest paid",
+      "finance costs",
+      "interest expense"
+    ],
+    "(Increase) / Decrease in inventories": [
+      "change in inventories",
+      "inventory movement"
+    ],
+    "(Increase) / Decrease in trade receivables": [
+      "change in debtors",
+      "change in accounts receivable"
+    ],
+    "Increase / (Decrease) in trade payables": [
+      "change in creditors",
+      "change in accounts payable"
+    ],
+    "(Increase) / Decrease in Other Current Assets": [
+      "change in other current assets",
+      "change in advances"
+    ],
+    "(Increase) / Decrease in Loans & Advances": [
+      "change in loans and advances"
+    ],
+    "(Increase) / Decrease in Tax Assets": [
+      "change in tax assets"
+    ],
+    "Increase / (Decrease) in  other payables": [
+      "change in other payables"
+    ],
+    "Increase / (Decrease) in provisions and other current Liabilities": [
+      "change in provisions and other current liabilities"
+    ],
+    "Increase / (Decrease) in Non-Current Liabilities": [
+      "change in non-current liabilities"
+    ],
+    "Increase / (Decrease) in Tax Liabilities": [
+      "change in tax liabilities"
+    ],
+    "Income taxes paid": [
+      "tax paid",
+      "income tax paid"
+    ],
+    "Purchase/Sale of property, plant & equipment": [
+      "capex",
+      "purchase of ppe",
+      "sale of fixed assets"
+    ],
+    "Proceeds/Repayment from long-term borrowings": [
+      "long term loans (net)",
+      "term loans (net)"
+    ],
+    "Proceeds/Repayment Short-term borrowings": [
+      "short term loans (net)",
+      "working capital loans (net)"
+    ],
+    "Net cash from operating activities": [
+      "net cash from operations",
+      "cfo"
+    ],
+    "Net cash used in investing activities": [
+      "cfi",
+      "net cash from investing"
+    ],
+    "Net cash used in financing activities": [
+      "cff",
+      "net cash from financing"
+    ],
+    "Cash and cash equivalents at end of period (IV+V)": [
+      "closing cash and cash equivalents",
+      "cash at end"
+    ]
+  },
+  "Generic": {}
+}
+
+Sheet kinds for this TEMPLATE:
+{
+  "P&L": "Generic",
+  "BS": "BS",
+  "Cash Flow": "Cash Flow"
+}
+
+ FEW-SHOT LABEL MAPPING HINTS (use as guidance, not strict rules):
+ [
+  {
+    "source_label": "Revenue from operations (Gross)",
+    "maps_to": "Revenue from Operations"
+  },
+  {
+    "source_label": "Cost of good sold",
+    "maps_to": "Cost of materials consumed"
+  },
+  {
+    "source_label": "Employee Benefit Expense",
+    "maps_to": "Employee benefits expense"
+  },
+  {
+    "source_label": "Finance Cost",
+    "maps_to": "Finance costs"
+  },
+  {
+    "source_label": "Depreciation and Amortisation expenses",
+    "maps_to": "Depreciation and amortisation expense"
+  },
+  {
+    "source_label": "Trade Receivables",
+    "maps_to": "Trade receivables"
+  },
+  {
+    "source_label": "Cash and Bank Balances",
+    "maps_to": "Cash and cash equivalents"
+  }
+]
+
+ SOURCE CANDIDATE LABELS (per sheet):
+ {
+  "BS": {
+    "candidate_label_header": "Particulars",
+    "example_labels": [
+      "EQUITY AND LIABILITIES",
+      "1. Shareholder's Funds",
+      "a) Share capital",
+      "b) Reserves and surplus",
+      "2. Non-Current Liabilities",
+      "a) Long Term Borrowings",
+      "b)Other Long-term Liabilities",
+      "c) Long-Term Provisions",
+      "3. Current Liabilities",
+      "a) Short-Term borrowings",
+      "b)Trade Payables",
+      "-Total Outstanding Dues of Micro and Small Enterprises",
+      "-Total Outstanding Dues of Creditor other than Micro and Small Enterprises",
+      "c)Other Current Liabilities",
+      "d)Short- term provisions",
+      "TOTAL (1+2+3)",
+      "ASSETS",
+      "1.Non-Current Assets",
+      "a)Property, Plant & Equipment",
+      "- Tangible assets",
+      "- Intangible assets",
+      "- Capital work-in-progress",
+      "Non-Current Investments",
+      "b)Deferred tax assets (net)",
+      "c)Long-Term loans and advances",
+      "2.Current Assets",
+      "a)Inventories",
+      "b)Trade Receivables",
+      "c)Cash and Bank Balances",
+      "d)Short-Term loans and advances",
+      "e)Other Current Assets"
+    ],
+    "headers": [
+      "Particulars",
+      "Note No.",
+      "2019-2020",
+      "2020-2021",
+      "2021-2022",
+      "2022-2023",
+      "2023-2024",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "Unnamed: 13",
+      "Unnamed: 14",
+      "Unnamed: 15",
+      "Unnamed: 16",
+      "Unnamed: 17",
+      "Unnamed: 18"
+    ]
+  },
+  "P&L": {
+    "candidate_label_header": "Particulars",
+    "example_labels": [
+      "INCOME:",
+      "Revenue from Operations",
+      "Other Income",
+      "TOTAL",
+      "EXPENSES:",
+      "Cost of Material Consumed",
+      "Purchase of Goods & Direct Expenses",
+      "Changes in inventories of finished goods work in progress and stock-in-trade",
+      "Employee benefits expense",
+      "Finance Costs",
+      "Depreciation/Amortisation expenses",
+      "other expenses",
+      "Prior period items",
+      "Profit before tax",
+      "Tax Expense:",
+      "-Current Tax",
+      "-Deferred Tax",
+      "- Income Tax charge/(credit) for earlier years",
+      "Profit for the year",
+      "Earnings per equity share"
+    ],
+    "headers": [
+      "Particulars",
+      "Note No.",
+      "2019-2020",
+      "2020-2021",
+      "2021-2022",
+      "2022-2023",
+      "2023-2024",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029"
+    ]
+  }
+}
+
+RETURN ONLY VALID JSON:
+{
+  "sheets": {
+    "<TemplateSheetName>": [
+      {
+        "<LABEL_HEADER_FROM_TEMPLATE>": "<one of required_rows>",
+        "<YEAR_HEADER_1>": <number>,
+        "<YEAR_HEADER_2>": <number>
+      }
+    ]
+  }
+}
+
+Rules:
+- Never invent rows that are not present in required_rows.
+- If uncertain, omit the row or the specific year key.
+- Prefer totals/summaries if the required row implies aggregation (e.g., 'Total Assets').
+- Map source labels to the nearest required row using the hints and candidate labels.
+
+SOURCE (metadata + samples):
+{
+  "sheets": {
+    "BS": {
+      "headers": [
+        "Particulars",
+        "Note No.",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027",
+        "2027-2028",
+        "2028-2029",
+        "Unnamed: 13",
+        "Unnamed: 14",
+        "Unnamed: 15",
+        "Unnamed: 16",
+        "Unnamed: 17",
+        "Unnamed: 18"
+      ],
+      "dtypes": {
+        "Particulars": "object",
+        "Note No.": "float64",
+        "2019-2020": "float64",
+        "2020-2021": "float64",
+        "2021-2022": "float64",
+        "2022-2023": "float64",
+        "2023-2024": "float64",
+        "2024-2025": "float64",
+        "2025-2026": "float64",
+        "2026-2027": "float64",
+        "2027-2028": "float64",
+        "2028-2029": "float64",
+        "Unnamed: 13": "float64",
+        "Unnamed: 14": "float64",
+        "Unnamed: 15": "float64",
+        "Unnamed: 16": "float64",
+        "Unnamed: 17": "float64",
+        "Unnamed: 18": "float64"
+      },
+      "row_count": 38,
+      "sample_rows": [
+        {
+          "Particulars": "EQUITY AND LIABILITIES",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "1. Shareholder's Funds",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "a) Share capital",
+          "Note No.": 3.0,
+          "2019-2020": 25000000.0,
+          "2020-2021": 25000000.0,
+          "2021-2022": 25000000.0,
+          "2022-2023": 70000000.0,
+          "2023-2024": 70000000.0,
+          "2024-2025": 71036910.0,
+          "2025-2026": 71036910.0,
+          "2026-2027": 71036910.0,
+          "2027-2028": 71036910.0,
+          "2028-2029": 71036910.0,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "b) Reserves and surplus",
+          "Note No.": 4.0,
+          "2019-2020": 80539041.0,
+          "2020-2021": 98242404.0,
+          "2021-2022": 135786404.0,
+          "2022-2023": 113934000.0,
+          "2023-2024": 132256000.0,
+          "2024-2025": 266468958.67,
+          "2025-2026": 401722852.69,
+          "2026-2027": 541776868.666,
+          "2027-2028": 694458293.5780001,
+          "2028-2029": 850671979.0270001,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": null,
+          "Note No.": NaN,
+          "2019-2020": 105539041.0,
+          "2020-2021": 123242404.0,
+          "2021-2022": 160786404.0,
+          "2022-2023": 183934000.0,
+          "2023-2024": 202256000.0,
+          "2024-2025": 337505868.67,
+          "2025-2026": 472759762.69,
+          "2026-2027": 612813778.666,
+          "2027-2028": 765495203.5780001,
+          "2028-2029": 921708889.0270001,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "2. Non-Current Liabilities",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "a) Long Term Borrowings",
+          "Note No.": 5.0,
+          "2019-2020": 173835757.0,
+          "2020-2021": 130344674.0,
+          "2021-2022": 129430000.0,
+          "2022-2023": 253348000.0,
+          "2023-2024": 279883000.0,
+          "2024-2025": 286840823.71,
+          "2025-2026": 293519586.8200721,
+          "2026-2027": 306180311.1542975,
+          "2027-2028": 310221891.2615342,
+          "2028-2029": 308112382.4009558,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "b)Other Long-term Liabilities",
+          "Note No.": 6.0,
+          "2019-2020": 1000000.0,
+          "2020-2021": 1000000.0,
+          "2021-2022": 0.0,
+          "2022-2023": 0.0,
+          "2023-2024": 0.0,
+          "2024-2025": 0.0,
+          "2025-2026": 0.0,
+          "2026-2027": 0.0,
+          "2027-2028": 0.0,
+          "2028-2029": 0.0,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "c) Long-Term Provisions",
+          "Note No.": 7.0,
+          "2019-2020": 7540766.0,
+          "2020-2021": 8842355.0,
+          "2021-2022": 11299000.0,
+          "2022-2023": 11774000.0,
+          "2023-2024": 17244000.0,
+          "2024-2025": 17606124.0,
+          "2025-2026": 17975852.604,
+          "2026-2027": 23871932.258112,
+          "2027-2028": 24373242.83553235,
+          "2028-2029": 24885080.93507852,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": null,
+          "Note No.": NaN,
+          "2019-2020": 182376523.0,
+          "2020-2021": 140187029.0,
+          "2021-2022": 140729000.0,
+          "2022-2023": 265122000.0,
+          "2023-2024": 297127000.0,
+          "2024-2025": 304446947.71,
+          "2025-2026": 311495439.424072,
+          "2026-2027": 330052243.4124095,
+          "2027-2028": 334595134.0970666,
+          "2028-2029": 332997463.3360343,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "3. Current Liabilities",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "a) Short-Term borrowings",
+          "Note No.": 8.0,
+          "2019-2020": 179937000.0,
+          "2020-2021": 194528036.0,
+          "2021-2022": 183230000.0,
+          "2022-2023": 232295000.0,
+          "2023-2024": 331834000.0,
+          "2024-2025": 338172029.4,
+          "2025-2026": 344631115.1615399,
+          "2026-2027": 358106191.7643561,
+          "2027-2028": 361364958.1094118,
+          "2028-2029": 353812430.484925,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "b)Trade Payables",
+          "Note No.": 9.0,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "-Total Outstanding Dues of Micro and Small Enterprises",
+          "Note No.": NaN,
+          "2019-2020": 4467853.0,
+          "2020-2021": 4115587.0,
+          "2021-2022": 5799596.0,
+          "2022-2023": 4705000.0,
+          "2023-2024": 32167000.0,
+          "2024-2025": 32842507.0,
+          "2025-2026": 28641950.3547,
+          "2026-2027": 29243431.31214869,
+          "2027-2028": 32112211.92387048,
+          "2028-2029": 32786568.37427176,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "-Total Outstanding Dues of Creditor other than Micro and Small Enterprises",
+          "Note No.": NaN,
+          "2019-2020": 119453174.0,
+          "2020-2021": 108106647.0,
+          "2021-2022": 146653000.0,
+          "2022-2023": 108755000.0,
+          "2023-2024": 66006000.0,
+          "2024-2025": 67392126.0,
+          "2025-2026": 68807360.646,
+          "2026-2027": 70252315.21956599,
+          "2027-2028": 71727613.83917686,
+          "2028-2029": 73233893.72979957,
+          "Unnamed: 13": 98173000.0,
+          "Unnamed: 14": 100234633.0,
+          "Unnamed: 15": 97449311.0007,
+          "Unnamed: 16": 99495746.53171468,
+          "Unnamed: 17": 103839825.7630473,
+          "Unnamed: 18": 106020462.1040713
+        },
+        {
+          "Particulars": "c)Other Current Liabilities",
+          "Note No.": 10.0,
+          "2019-2020": 42918357.0,
+          "2020-2021": 72201460.0,
+          "2021-2022": 107487000.0,
+          "2022-2023": 107071000.0,
+          "2023-2024": 68255000.0,
+          "2024-2025": 69688355.0,
+          "2025-2026": 71151810.455,
+          "2026-2027": 72645998.47455499,
+          "2027-2028": 74171564.44252063,
+          "2028-2029": 75729167.29581356,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "d)Short- term provisions",
+          "Note No.": 11.0,
+          "2019-2020": 8750561.0,
+          "2020-2021": 13241120.0,
+          "2021-2022": 21422000.0,
+          "2022-2023": 14420000.0,
+          "2023-2024": 12653000.0,
+          "2024-2025": 12918713.0,
+          "2025-2026": 13190005.973,
+          "2026-2027": 13466996.098433,
+          "2027-2028": 13749803.01650009,
+          "2028-2029": 14038548.87984659,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": null,
+          "Note No.": NaN,
+          "2019-2020": 355526945.0,
+          "2020-2021": 392192850.0,
+          "2021-2022": 464591596.0,
+          "2022-2023": 467246000.0,
+          "2023-2024": 510915000.0,
+          "2024-2025": 521013730.4,
+          "2025-2026": 526422242.5902399,
+          "2026-2027": 543714932.8690587,
+          "2027-2028": 553126151.3314799,
+          "2028-2029": 549600608.7646565,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "TOTAL (1+2+3)",
+          "Note No.": NaN,
+          "2019-2020": 643442509.0,
+          "2020-2021": 655622283.0,
+          "2021-2022": 766107000.0,
+          "2022-2023": 916302000.0,
+          "2023-2024": 1010298000.0,
+          "2024-2025": 1162966546.78,
+          "2025-2026": 1310677444.704312,
+          "2026-2027": 1486580954.947468,
+          "2027-2028": 1653216489.006546,
+          "2028-2029": 1804306961.127691,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "ASSETS",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "1.Non-Current Assets",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "a)Property, Plant & Equipment",
+          "Note No.": 12.0,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "- Tangible assets",
+          "Note No.": NaN,
+          "2019-2020": 241602397.0,
+          "2020-2021": 235175216.0,
+          "2021-2022": 243775000.0,
+          "2022-2023": 231238000.0,
+          "2023-2024": 225352000.0,
+          "2024-2025": 227560449.6,
+          "2025-2026": 232339219.0416,
+          "2026-2027": 281362794.2593775,
+          "2027-2028": 287271412.9388244,
+          "2028-2029": 280683332.3529868,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "- Intangible assets",
+          "Note No.": NaN,
+          "2019-2020": 1138172.0,
+          "2020-2021": 689266.0,
+          "2021-2022": 652000.0,
+          "2022-2023": 2811000.0,
+          "2023-2024": 1812000.0,
+          "2024-2025": 1850052.0,
+          "2025-2026": 1888903.091999999,
+          "2026-2027": 1928570.056931999,
+          "2027-2028": 1969070.028127571,
+          "2028-2029": 2010420.49871825,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "- Capital work-in-progress",
+          "Note No.": NaN,
+          "2019-2020": 0.0,
+          "2020-2021": 2488674.0,
+          "2021-2022": 2489000.0,
+          "2022-2023": 173738000.0,
+          "2023-2024": 190118000.0,
+          "2024-2025": 192019180.0,
+          "2025-2026": 196051582.78,
+          "2026-2027": 200168666.01838,
+          "2027-2028": 204372208.0047659,
+          "2028-2029": 208664024.372866,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "Non-Current Investments",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": 100000.0,
+          "2022-2023": 100000.0,
+          "2023-2024": 0.0,
+          "2024-2025": 0.0,
+          "2025-2026": 0.0,
+          "2026-2027": 0.0,
+          "2027-2028": 0.0,
+          "2028-2029": 0.0,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "b)Deferred tax assets (net)",
+          "Note No.": 13.0,
+          "2019-2020": 5405171.0,
+          "2020-2021": 5036348.0,
+          "2021-2022": 5627000.0,
+          "2022-2023": 6828000.0,
+          "2023-2024": 8453000.0,
+          "2024-2025": 8630513.0,
+          "2025-2026": 8811753.773,
+          "2026-2027": 8996800.602233,
+          "2027-2028": 9185733.414879892,
+          "2028-2029": 9378633.81659237,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "c)Long-Term loans and advances",
+          "Note No.": 14.0,
+          "2019-2020": 8059979.0,
+          "2020-2021": 6966374.0,
+          "2021-2022": 81951000.0,
+          "2022-2023": 66063000.0,
+          "2023-2024": 10813000.0,
+          "2024-2025": 11040073.0,
+          "2025-2026": 11271914.533,
+          "2026-2027": 11508624.738193,
+          "2027-2028": 11750305.85769505,
+          "2028-2029": 11997062.28070664,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": null,
+          "Note No.": NaN,
+          "2019-2020": 256205719.0,
+          "2020-2021": 250355878.0,
+          "2021-2022": 334594000.0,
+          "2022-2023": 480778000.0,
+          "2023-2024": 436548000.0,
+          "2024-2025": 441100267.6,
+          "2025-2026": 450363373.2196,
+          "2026-2027": 503965455.6751155,
+          "2027-2028": 514548730.2442929,
+          "2028-2029": 512733473.32187,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "2.Current Assets",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "a)Inventories",
+          "Note No.": 15.0,
+          "2019-2020": 237548610.0,
+          "2020-2021": 204676566.0,
+          "2021-2022": 228257000.0,
+          "2022-2023": 272219000.0,
+          "2023-2024": 366979000.0,
+          "2024-2025": 374685558.9999999,
+          "2025-2026": 382553955.7389999,
+          "2026-2027": 379531779.4886618,
+          "2027-2028": 387501946.8579237,
+          "2028-2029": 395639487.74194,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "b)Trade Receivables",
+          "Note No.": 16.0,
+          "2019-2020": 73859271.0,
+          "2020-2021": 81595895.0,
+          "2021-2022": 79449000.0,
+          "2022-2023": 48490000.0,
+          "2023-2024": 77214000.0,
+          "2024-2025": 93765988.52,
+          "2025-2026": 100817302.27892,
+          "2026-2027": 102934465.6267773,
+          "2027-2028": 115157977.7238282,
+          "2028-2029": 122309288.140478,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "c)Cash and Bank Balances",
+          "Note No.": 17.0,
+          "2019-2020": 5704635.0,
+          "2020-2021": 18301469.0,
+          "2021-2022": 7125000.0,
+          "2022-2023": 21441000.0,
+          "2023-2024": 2379000.0,
+          "2024-2025": 7674808.0,
+          "2025-2026": 12580952.958,
+          "2026-2027": 13235162.511816,
+          "2027-2028": 14900368.28456414,
+          "2028-2029": 15998753.23853998,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "d)Short-Term loans and advances",
+          "Note No.": 18.0,
+          "2019-2020": 55197411.0,
+          "2020-2021": 83123750.0,
+          "2021-2022": 99161000.0,
+          "2022-2023": 83130000.0,
+          "2023-2024": 127174000.0,
+          "2024-2025": 129844654.0,
+          "2025-2026": 132571391.734,
+          "2026-2027": 135355390.960414,
+          "2027-2028": 138197854.1858881,
+          "2028-2029": 141100009.5416349,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": "e)Other Current Assets",
+          "Note No.": 19.0,
+          "2019-2020": 14926863.0,
+          "2020-2021": 17568725.0,
+          "2021-2022": 17521000.0,
+          "2022-2023": 10244000.0,
+          "2023-2024": 4000.0,
+          "2024-2025": 115895269.6600001,
+          "2025-2026": 231790468.774792,
+          "2026-2027": 351558700.6846835,
+          "2027-2028": 482909611.7100495,
+          "2028-2029": 616525949.1432279,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": null,
+          "Note No.": NaN,
+          "2019-2020": 387236790.0,
+          "2020-2021": 405266405.0,
+          "2021-2022": 431513000.0,
+          "2022-2023": 435524000.0,
+          "2023-2024": 573750000.0,
+          "2024-2025": 721866279.18,
+          "2025-2026": 860314071.4847119,
+          "2026-2027": 982615499.2723527,
+          "2027-2028": 1138667758.762254,
+          "2028-2029": 1291573487.805821,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": null,
+          "Note No.": NaN,
+          "2019-2020": 643442509.0,
+          "2020-2021": 655622283.0,
+          "2021-2022": 766107000.0,
+          "2022-2023": 916302000.0,
+          "2023-2024": 1010298000.0,
+          "2024-2025": 1162966546.78,
+          "2025-2026": 1310677444.704312,
+          "2026-2027": 1486580954.947468,
+          "2027-2028": 1653216489.006546,
+          "2028-2029": 1804306961.127691,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        },
+        {
+          "Particulars": null,
+          "Note No.": NaN,
+          "2019-2020": 0.0,
+          "2020-2021": 0.0,
+          "2021-2022": 0.0,
+          "2022-2023": 0.0,
+          "2023-2024": 0.0,
+          "2024-2025": 0.0,
+          "2025-2026": 0.0,
+          "2026-2027": 0.0,
+          "2027-2028": 0.0,
+          "2028-2029": 0.0,
+          "Unnamed: 13": NaN,
+          "Unnamed: 14": NaN,
+          "Unnamed: 15": NaN,
+          "Unnamed: 16": NaN,
+          "Unnamed: 17": NaN,
+          "Unnamed: 18": NaN
+        }
+      ]
+    },
+    "P&L": {
+      "headers": [
+        "Particulars",
+        "Note No.",
+        "2019-2020",
+        "2020-2021",
+        "2021-2022",
+        "2022-2023",
+        "2023-2024",
+        "2024-2025",
+        "2025-2026",
+        "2026-2027",
+        "2027-2028",
+        "2028-2029"
+      ],
+      "dtypes": {
+        "Particulars": "object",
+        "Note No.": "float64",
+        "2019-2020": "float64",
+        "2020-2021": "float64",
+        "2021-2022": "float64",
+        "2022-2023": "float64",
+        "2023-2024": "float64",
+        "2024-2025": "float64",
+        "2025-2026": "float64",
+        "2026-2027": "float64",
+        "2027-2028": "float64",
+        "2028-2029": "float64"
+      },
+      "row_count": 22,
+      "sample_rows": [
+        {
+          "Particulars": "INCOME:",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN
+        },
+        {
+          "Particulars": "Revenue from Operations",
+          "Note No.": 20.0,
+          "2019-2020": 679584873.0,
+          "2020-2021": 712453411.0,
+          "2021-2022": 1038929000.0,
+          "2022-2023": 873132000.0,
+          "2023-2024": 797089000.0,
+          "2024-2025": 996361250.0,
+          "2025-2026": 1036215700.0,
+          "2026-2027": 1076070150.0,
+          "2027-2028": 1115924600.0,
+          "2028-2029": 1155779050.0
+        },
+        {
+          "Particulars": "Other Income",
+          "Note No.": 21.0,
+          "2019-2020": 13296902.0,
+          "2020-2021": 12361332.0,
+          "2021-2022": 22002000.0,
+          "2022-2023": 11823000.0,
+          "2023-2024": 29084000.0,
+          "2024-2025": 36355000.0,
+          "2025-2026": 37809200.0,
+          "2026-2027": 39263400.0,
+          "2027-2028": 40717600.0,
+          "2028-2029": 42171800.0
+        },
+        {
+          "Particulars": "TOTAL",
+          "Note No.": NaN,
+          "2019-2020": 692881775.0,
+          "2020-2021": 724814743.0,
+          "2021-2022": 1060931000.0,
+          "2022-2023": 884955000.0,
+          "2023-2024": 826173000.0,
+          "2024-2025": 1032716250.0,
+          "2025-2026": 1074024900.0,
+          "2026-2027": 1115333550.0,
+          "2027-2028": 1156642200.0,
+          "2028-2029": 1197950850.0
+        },
+        {
+          "Particulars": "EXPENSES:",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN
+        },
+        {
+          "Particulars": "Cost of Material Consumed",
+          "Note No.": 22.0,
+          "2019-2020": 235921653.0,
+          "2020-2021": 147018425.0,
+          "2021-2022": 320597000.0,
+          "2022-2023": 295053000.0,
+          "2023-2024": 271673000.0,
+          "2024-2025": 285256650.0,
+          "2025-2026": 298840300.0,
+          "2026-2027": 312423950.0,
+          "2027-2028": 320574140.0,
+          "2028-2029": 331441060.0
+        },
+        {
+          "Particulars": "Purchase of Goods & Direct Expenses",
+          "Note No.": 23.0,
+          "2019-2020": 212159649.0,
+          "2020-2021": 319869502.0,
+          "2021-2022": 433159000.0,
+          "2022-2023": 346523000.0,
+          "2023-2024": 32481000.0,
+          "2024-2025": 34105050.00000001,
+          "2025-2026": 35729100.00000001,
+          "2026-2027": 37353150.00000001,
+          "2027-2028": 38327580.00000001,
+          "2028-2029": 39626820.00000001
+        },
+        {
+          "Particulars": "Changes in inventories of finished goods work in progress and stock-in-trade",
+          "Note No.": 24.0,
+          "2019-2020": 35077221.0,
+          "2020-2021": 48564588.0,
+          "2021-2022": -1701000.0,
+          "2022-2023": -35483000.0,
+          "2023-2024": -34018000.0,
+          "2024-2025": -35718900.0,
+          "2025-2026": -37419800.0,
+          "2026-2027": -39120700.0,
+          "2027-2028": -40821600.0,
+          "2028-2029": -42522500.0
+        },
+        {
+          "Particulars": "Employee benefits expense",
+          "Note No.": 25.0,
+          "2019-2020": 95949982.0,
+          "2020-2021": 82552250.0,
+          "2021-2022": 122466000.0,
+          "2022-2023": 137840000.0,
+          "2023-2024": 227651000.0,
+          "2024-2025": 239033550.0,
+          "2025-2026": 250416100.0,
+          "2026-2027": 261798650.0,
+          "2027-2028": 268628180.0000001,
+          "2028-2029": 277734220.0000001
+        },
+        {
+          "Particulars": "Finance Costs",
+          "Note No.": 26.0,
+          "2019-2020": 26519480.0,
+          "2020-2021": 18162251.0,
+          "2021-2022": 20216000.0,
+          "2022-2023": 30411000.0,
+          "2023-2024": 34886000.0,
+          "2024-2025": 43607500.0,
+          "2025-2026": 45351800.0,
+          "2026-2027": 47096100.0,
+          "2027-2028": 48840400.0,
+          "2028-2029": 50584700.0
+        },
+        {
+          "Particulars": "Depreciation/Amortisation expenses",
+          "Note No.": 27.0,
+          "2019-2020": 15378312.0,
+          "2020-2021": 14912754.0,
+          "2021-2022": 16608000.0,
+          "2022-2023": 16045000.0,
+          "2023-2024": 16664000.0,
+          "2024-2025": 17497200.0,
+          "2025-2026": 18330400.0,
+          "2026-2027": 19163600.0,
+          "2027-2028": 19996800.0,
+          "2028-2029": 20830000.0
+        },
+        {
+          "Particulars": "other expenses",
+          "Note No.": 28.0,
+          "2019-2020": 56993934.0,
+          "2020-2021": 68223032.0,
+          "2021-2022": 99735000.0,
+          "2022-2023": 65570000.0,
+          "2023-2024": 252721000.0,
+          "2024-2025": 265357050.0,
+          "2025-2026": 277993100.0,
+          "2026-2027": 285574730.0,
+          "2027-2028": 293156360.0,
+          "2028-2029": 308319620.0
+        },
+        {
+          "Particulars": "TOTAL",
+          "Note No.": NaN,
+          "2019-2020": 678000231.0,
+          "2020-2021": 699302802.0,
+          "2021-2022": 1011080000.0,
+          "2022-2023": 855959000.0,
+          "2023-2024": 802058000.0,
+          "2024-2025": 849138100.0,
+          "2025-2026": 889241000.0,
+          "2026-2027": 924289480.0,
+          "2027-2028": 948701860.0,
+          "2028-2029": 986013920.0
+        },
+        {
+          "Particulars": "Prior period items",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": 418000.0,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN
+        },
+        {
+          "Particulars": "Profit before tax",
+          "Note No.": NaN,
+          "2019-2020": 14881544.0,
+          "2020-2021": 25511941.0,
+          "2021-2022": 49851000.0,
+          "2022-2023": 28996000.0,
+          "2023-2024": 24115000.0,
+          "2024-2025": 183578150.0,
+          "2025-2026": 184783900.0,
+          "2026-2027": 191044070.0,
+          "2027-2028": 207940340.0,
+          "2028-2029": 211936930.0
+        },
+        {
+          "Particulars": "Tax Expense:",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN
+        },
+        {
+          "Particulars": "-Current Tax",
+          "Note No.": NaN,
+          "2019-2020": 4617747.0,
+          "2020-2021": 7500000.0,
+          "2021-2022": 13600000.0,
+          "2022-2023": 7050000.0,
+          "2023-2024": 7000000.0,
+          "2024-2025": 51071441.33,
+          "2025-2026": 51406880.98,
+          "2026-2027": 53148460.274,
+          "2027-2028": 57849002.588,
+          "2028-2029": 58960853.926
+        },
+        {
+          "Particulars": "-Deferred Tax",
+          "Note No.": NaN,
+          "2019-2020": -31279.0,
+          "2020-2021": 368823.0,
+          "2021-2022": -591000.0,
+          "2022-2023": -1201000.0,
+          "2023-2024": -1625000.0,
+          "2024-2025": -1706250.0,
+          "2025-2026": -1876875.0,
+          "2026-2027": -2158406.25,
+          "2027-2028": -2590087.5,
+          "2028-2029": -3237609.375
+        },
+        {
+          "Particulars": "- Income Tax charge/(credit) for earlier years",
+          "Note No.": NaN,
+          "2019-2020": 890394.0,
+          "2020-2021": -60245.0,
+          "2021-2022": -702000.0,
+          "2022-2023": 0.0,
+          "2023-2024": 0.0,
+          "2024-2025": 0.0,
+          "2025-2026": 0.0,
+          "2026-2027": 0.0,
+          "2027-2028": 0.0,
+          "2028-2029": 0.0
+        },
+        {
+          "Particulars": "TOTAL",
+          "Note No.": NaN,
+          "2019-2020": 5476862.0,
+          "2020-2021": 7808578.0,
+          "2021-2022": 12307000.0,
+          "2022-2023": 5849000.0,
+          "2023-2024": 5375000.0,
+          "2024-2025": 49365191.33,
+          "2025-2026": 49530005.98,
+          "2026-2027": 50990054.024,
+          "2027-2028": 55258915.088,
+          "2028-2029": 55723244.551
+        },
+        {
+          "Particulars": "Profit for the year",
+          "Note No.": NaN,
+          "2019-2020": 9404682.0,
+          "2020-2021": 17703363.0,
+          "2021-2022": 37544000.0,
+          "2022-2023": 23147000.0,
+          "2023-2024": 18322000.0,
+          "2024-2025": 134212958.67,
+          "2025-2026": 135253894.02,
+          "2026-2027": 140054015.976,
+          "2027-2028": 152681424.912,
+          "2028-2029": 156213685.449
+        },
+        {
+          "Particulars": "Earnings per equity share",
+          "Note No.": NaN,
+          "2019-2020": NaN,
+          "2020-2021": NaN,
+          "2021-2022": NaN,
+          "2022-2023": NaN,
+          "2023-2024": NaN,
+          "2024-2025": NaN,
+          "2025-2026": NaN,
+          "2026-2027": NaN,
+          "2027-2028": NaN,
+          "2028-2029": NaN
+        }
+      ]
+    }
+  }
+}
+
+TEMPLATE_SCHEMA:
+{
+  "P&L": {
+    "label_header": "Sr no.",
+    "required_rows": [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI",
+      "VII",
+      "VIII",
+      "IX",
+      "X",
+      "XI",
+      "XII",
+      "XIII",
+      "XIV",
+      "XV"
+    ],
+    "year_headers": [
+      "2023-2024",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Sr no.",
+      "Particulars",
+      "2023-2024",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  },
+  "BS": {
+    "label_header": "Particulars",
+    "required_rows": [
+      "Assets",
+      "Non-current assets",
+      "(a) property, plant and equipment",
+      "(i) moveable",
+      "(ii) immoveable",
+      "- Land & Building",
+      "- Plant & Machinery",
+      "(b) capital work in progress",
+      "(c) investment property",
+      "(d) goodwill",
+      "(e) other intangible assets",
+      "(f) intangible assets under development",
+      "(g) biological assets other than bearer plants",
+      "(h) right of use of assets",
+      "(i) financial assets",
+      "(i)Investments in Subsidiary/JV/Associate",
+      "(ii)Other Non-Current Investments",
+      "(iii)long term loans and advances",
+      "(iv) deferred tax assets(net)",
+      "(j) other non-current assets",
+      "Other Non-Operating Assets",
+      "Deposits",
+      "Total non current assets",
+      "Current assets",
+      "(a) inventories",
+      "(b) financial assets",
+      "(i)Current investment",
+      "(ii) trade receivables",
+      "(iii) cash and cash equivalents",
+      "(iv) bank balance other than (iii)above",
+      "(v) short term loans & advances",
+      "(vii) current tax assets (net)",
+      "(c) other current assets",
+      "Total current assets",
+      "Total Assets",
+      "EQUITY AND LIABILITIES",
+      "Equity",
+      "(a) Equity share capital",
+      "(b) Preference share capital",
+      "(c) Equity Infusion",
+      "(d) Share Application Money Pending Allotment",
+      "(e) other equity",
+      "(i) Securities Premium",
+      "(ii) revaluation Reserve",
+      "(iii) General Reserves",
+      "(iv) Retained Earnings",
+      "Total Equity",
+      "Liabilities",
+      "Non-current liabilities",
+      "(a)financial liabilities",
+      "(i)borrowings",
+      "(ii) other financial liabilities",
+      "(iii) lease liabilities",
+      "(b) provision",
+      "(c) deferred tax liabilities(net)",
+      "(d) other non current liabilities",
+      "(e) other non operating liabilities",
+      "Total Non - current Liabilities",
+      "Current liabilities",
+      "(a) financial liabilities",
+      "(i) borrowings",
+      "(ii) trade payables",
+      "(iii) other financial liabilities(other than these specified in item (c))",
+      "(b) other current liabilities",
+      "(c) provisions",
+      "(d) current tax liabilities(net)",
+      "Total Current Liabilities",
+      "Total Equity and Liabilities",
+      "Check"
+    ],
+    "year_headers": [
+      "2023-2024",
+      "2024",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Particulars",
+      "2023-2024",
+      "20245-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  },
+  "Cash Flow": {
+    "label_header": "Sr No",
+    "required_rows": [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI"
+    ],
+    "year_headers": [
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ],
+    "headers": [
+      "Sr No",
+      "Particulars",
+      "2024-2025",
+      "2025-2026",
+      "2026-2027",
+      "2027-2028",
+      "2028-2029",
+      "2029-2030"
+    ]
+  }
+}
